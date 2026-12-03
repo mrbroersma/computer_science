@@ -40,6 +40,8 @@
 
 - Added the unit and lesson code to new student document names, for example `Student Name - U2L1 Program Your Partner`.
 
+- Added a Draw the Decision activity guide for Grade 6, Unit 2, Lesson 2. Students plan a recess decision, draw a flowchart, and test both paths with a partner.
+
 ## Workflow
 
 1. Make and preview site changes locally.

@@ -31,6 +31,7 @@ const grades = [
           {
             title: "Draw the Decision",
             question: "How can a diagram show a choice in an algorithm?",
+            guideKey: "g6-q2-l2",
             plan: [
               ["Start", "Make a list of the steps for choosing an indoor or outdoor recess activity."],
               ["Build", "Draw a flowchart. Start with “Is it raining?” Label the two paths Yes and No. Add an activity and an end point on each path."],
