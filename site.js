@@ -56,20 +56,19 @@ function home() {
 function gradePage(grade) {
   return breadcrumbs([], "Grade " + grade.number)
     + heading("Grade " + grade.number, grade.title, grade.summary)
-    + `<h2>Choose a unit</h2><ul class="rows">${grade.units.map(unit => `<li>
-      <a href="${unitPath(grade, unit)}"><span class="label">${unit.period}</span>
-        <strong>${unit.title}</strong><span class="meta">${unit.topics.length} topics</span></a>
-    </li>`).join("")}</ul>`;
+    + `<h2>Units</h2><ol class="rows">${grade.units.map((unit, index) => `<li>
+      <a href="${unitPath(grade, unit)}"><span class="label">Unit ${index + 1}</span>
+        <strong>${unit.title}</strong><span class="meta">${unit.topics.length} lessons</span></a>
+    </li>`).join("")}</ol>`;
 }
 
 function unitPage(grade, unit) {
   return breadcrumbs([["Grade " + grade.number, gradePath(grade)]], unit.title)
-    + heading(unit.period, unit.title, unit.summary)
-    + `<h2>Choose a topic</h2><ol class="rows">${unit.topics.map(topic => `<li>
-      <a href="${unitPath(grade, unit)}/${topicId(topic)}"><strong>${topicTitle(topic)}</strong>
-        <span class="meta">${[topic.meetingRange, topic.plan ? "Lesson available" : "Planned"].filter(Boolean).join(" · ")}</span></a>
-    </li>`).join("")}</ol>`
-    + (unit.flexTime ? `<p class="panel">${unit.flexTime}</p>` : "");
+    + heading(`Unit ${grade.units.indexOf(unit) + 1}`, unit.title, unit.summary)
+    + `<h2>Lessons</h2><ol class="rows">${unit.topics.map((topic, index) => `<li>
+      <a href="${unitPath(grade, unit)}/${topicId(topic)}"><span class="label">Lesson ${index + 1}</span>
+        <strong>${topicTitle(topic)}</strong>${topic.plan ? "" : '<span class="meta">Planned</span>'}</a>
+    </li>`).join("")}</ol>`;
 }
 
 function lessonPage(grade, unit, topic) {
@@ -78,7 +77,7 @@ function lessonPage(grade, unit, topic) {
   const header = breadcrumbs(parents, title)
     + heading(unit.title, title, typeof topic === "string" ? "" : topic.question);
   if (!topic.plan) {
-    return header + '<p class="panel">This topic is planned. Lesson directions and materials will be added here.</p>';
+    return header + '<p class="panel">This lesson is planned. Directions and materials will be added here.</p>';
   }
   const guide = topic.guideKey && guideWebAppUrl
     ? `<p class="guide-link"><a class="button" href="${guideWebAppUrl}?a=${encodeURIComponent(topic.guideKey)}" target="_blank" rel="noopener">Open my activity guide</a></p>`

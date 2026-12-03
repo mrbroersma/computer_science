@@ -6,15 +6,15 @@ const grades = [
     title: "Build, test, and explain",
     summary: "Practice typing, write your first programs, and learn how to find and fix bugs.",
     units: [
-      { id: "typing", period: "Quarter 1", title: "Typing and Chromebook Routines", topics: ["Typing accuracy and growth", "Organize your files", "Give precise instructions"] },
+      { id: "typing", title: "Typing and Chromebook Routines", topics: ["Getting Started on a Chromebook", "Typing Accuracy and Growth", "Organize Your Files", "Work in Google Docs", "Give Precise Instructions", "Digital Routines Challenge"] },
       {
-        id: "programmer", period: "Quarter 2", title: "Think Like a Programmer",
-        summary: "Turn an idea into steps, build it with code, and improve it after someone tries it. Six lessons span 16 class meetings, with two flex meetings at the end of the quarter.",
-        flexTime: "Meetings 17–18 are for catch-up, reteaching, or finishing the programming project.",
+        id: "programmer", title: "Think Like a Programmer",
+        summary: "Turn an idea into steps, build it with code, and improve it after someone tries it.",
+
         topics: [
           {
             title: "Program Your Partner",
-            meetingRange: "Meetings 1–2",
+
             question: "How do you write instructions a robot can follow exactly?",
             guideKey: "g6-q2-l1",
             routeActivity: true,
@@ -33,7 +33,7 @@ const grades = [
           },
           {
             title: "Draw the Decision",
-            meetingRange: "Meetings 3–4",
+
             question: "How can a diagram show a choice in an algorithm?",
             guideKey: "g6-q2-l2",
             plan: [
@@ -48,7 +48,7 @@ const grades = [
           },
           {
             title: "Make a Character Move",
-            meetingRange: "Meetings 5–7",
+
             question: "How does a program know when to start?",
             plan: [
               ["Start", "Open your class block editor and add a character."],
@@ -62,12 +62,12 @@ const grades = [
           },
           {
             title: "Use Loops to Repeat",
-            meetingRange: "Meetings 8–9",
+
             question: "How can a loop replace repeated instructions?"
           },
           {
             title: "Repeat, Decide, and Debug",
-            meetingRange: "Meetings 10–13",
+
             question: "When should code repeat, and when should it make a decision?",
             plan: [
               ["Plan", "Sketch a small maze with a start, walls, and a goal."],
@@ -81,13 +81,13 @@ const grades = [
           },
           {
             title: "Explain and Improve a Program",
-            meetingRange: "Meetings 14–16",
+
             question: "How can a test case help you find and explain a bug?"
           }
         ]
       },
-      { id: "games", period: "Quarter 3", title: "Make a Game That Keeps Score", topics: ["Store a score", "Win and reset", "Test and credit your game"] },
-      { id: "devices", period: "Quarter 4", title: "Color, Code, and Devices", topics: ["Binary pixels", "RGB and hexadecimal color", "Troubleshoot a device", "Design for the user"] }
+      { id: "games", title: "Make a Game That Keeps Score", topics: ["Plan a Game", "Store a Score", "Build the Game Loop", "Win and Reset", "Test and Credit Your Game", "Share the Game and Reflect"] },
+      { id: "devices", title: "Color, Code, and Devices", topics: ["Binary Pixels", "RGB and Hexadecimal Color", "Make a Digital Pixel Design", "Troubleshoot a Device", "Design for the User", "Share a Year-End Portfolio"] }
     ]
   },
   {
@@ -95,10 +95,10 @@ const grades = [
     title: "Investigate and design",
     summary: "Work with real data, see how messages travel, and design tools for other people.",
     units: [
-      { id: "data", period: "Quarter 1", title: "Data Detectives", topics: ["Ask a useful question", "Collect and clean data", "Make a chart and defend a claim"] },
-      { id: "networks", period: "Quarter 2", title: "How a Message Gets There", topics: ["Packets and protocols", "Protect a device and an account", "Model a private message"] },
-      { id: "design", period: "Quarter 3", title: "Design for More People", topics: ["Audit an interface", "Compare human and machine input", "Redesign one interaction"] },
-      { id: "tools", period: "Quarter 4", title: "Build a Tool for Someone Else", topics: ["Plan with pseudocode", "Make a reusable function", "Test with your audience", "Document and credit your work"] }
+      { id: "data", title: "Data Detectives", topics: ["Ask a Useful Question", "Plan and Collect Data", "Collect and Clean Data", "Summarize the Results", "Make a Chart and Defend a Claim", "Present a Data Story"] },
+      { id: "networks", title: "How a Message Gets There", topics: ["Map a Network", "Packets and Protocols", "Trace a Website Request", "Protect a Device and an Account", "Model a Private Message", "Diagnose a Message Problem"] },
+      { id: "design", title: "Design for More People", topics: ["Identify Users and Tasks", "Audit an Interface", "Compare Human and Machine Input", "Sketch a Redesign", "Redesign One Interaction", "Explain the Design Change"] },
+      { id: "tools", title: "Build a Tool for Someone Else", topics: ["Define the User’s Need", "Plan with Pseudocode", "Make a Reusable Function", "Build the Tool", "Test with Your Audience", "Document and Credit Your Work"] }
     ]
   },
   {
@@ -106,11 +106,11 @@ const grades = [
     title: "Build a system",
     summary: "Write more capable programs, work with devices and data, and build a project for a school audience.",
     units: [
-      { id: "studio", period: "Weeks 1–4", title: "Programming Studio", topics: ["Nested loops", "Compound conditions and expressions", "Functions with parameters", "Test and document a program"] },
-      { id: "hardware", period: "Weeks 5–8", title: "Physical Computing and Data", topics: ["Read a sensor", "Exchange readings between devices", "Clean and interpret data", "Troubleshoot the system"] },
-      { id: "choices", period: "Weeks 9–11", title: "Technology Choices", topics: ["Compare human and machine interpretation", "Investigate bias and accessibility", "Weigh privacy and security tradeoffs"] },
-      { id: "capstone", period: "Weeks 12–17", title: "Capstone for a School Audience", topics: ["Gather user input", "Plan and prototype", "Test with users", "Revise and document"] },
-      { id: "showcase", period: "Week 18", title: "Showcase and Catch-Up", topics: ["Demonstrate your project", "Reflect on your changes"] }
+      { id: "studio", title: "Programming Studio", topics: ["Nested loops", "Compound conditions and expressions", "Functions with parameters", "Test and document a program"] },
+      { id: "hardware", title: "Physical Computing and Data", topics: ["Read a sensor", "Exchange readings between devices", "Clean and interpret data", "Troubleshoot the system"] },
+      { id: "choices", title: "Technology Choices", topics: ["Compare human and machine interpretation", "Investigate bias and accessibility", "Weigh privacy and security tradeoffs"] },
+      { id: "capstone", title: "Capstone for a School Audience", topics: ["Gather user input", "Plan and prototype", "Test with users", "Revise and document"] },
+      { id: "showcase", title: "Showcase and Catch-Up", topics: ["Demonstrate your project", "Reflect on your changes"] }
     ]
   }
 ];

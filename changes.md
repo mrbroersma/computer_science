@@ -46,6 +46,8 @@
 
 - Aligned Grade 6 Quarter 2 with the year overview. The unit page shows meeting ranges for six lessons, including two planned lessons, and reserves meetings 17–18 for flex time.
 
+- Reorganized Grades 6–8 into numbered units and lessons in teaching order. Removed calendar pacing from the website and added the planned Grade 6 and 7 lessons from the course overviews.
+
 ## Workflow
 
 1. Make and preview site changes locally.
