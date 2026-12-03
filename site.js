@@ -67,8 +67,9 @@ function unitPage(grade, unit) {
     + heading(unit.period, unit.title, unit.summary)
     + `<h2>Choose a topic</h2><ol class="rows">${unit.topics.map(topic => `<li>
       <a href="${unitPath(grade, unit)}/${topicId(topic)}"><strong>${topicTitle(topic)}</strong>
-        <span class="meta">${typeof topic === "string" ? "Planned" : "Lesson available"}</span></a>
-    </li>`).join("")}</ol>`;
+        <span class="meta">${[topic.meetingRange, topic.plan ? "Lesson available" : "Planned"].filter(Boolean).join(" · ")}</span></a>
+    </li>`).join("")}</ol>`
+    + (unit.flexTime ? `<p class="panel">${unit.flexTime}</p>` : "");
 }
 
 function lessonPage(grade, unit, topic) {
@@ -76,7 +77,7 @@ function lessonPage(grade, unit, topic) {
   const title = topicTitle(topic);
   const header = breadcrumbs(parents, title)
     + heading(unit.title, title, typeof topic === "string" ? "" : topic.question);
-  if (typeof topic === "string") {
+  if (!topic.plan) {
     return header + '<p class="panel">This topic is planned. Lesson directions and materials will be added here.</p>';
   }
   const guide = topic.guideKey && guideWebAppUrl

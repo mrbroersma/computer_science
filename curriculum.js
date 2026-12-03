@@ -9,10 +9,12 @@ const grades = [
       { id: "typing", period: "Quarter 1", title: "Typing and Chromebook Routines", topics: ["Typing accuracy and growth", "Organize your files", "Give precise instructions"] },
       {
         id: "programmer", period: "Quarter 2", title: "Think Like a Programmer",
-        summary: "Turn an idea into steps, build it with code, and improve it after someone tries it.",
+        summary: "Turn an idea into steps, build it with code, and improve it after someone tries it. Six lessons span 16 class meetings, with two flex meetings at the end of the quarter.",
+        flexTime: "Meetings 17–18 are for catch-up, reteaching, or finishing the programming project.",
         topics: [
           {
             title: "Program Your Partner",
+            meetingRange: "Meetings 1–2",
             question: "How do you write instructions a robot can follow exactly?",
             guideKey: "g6-q2-l1",
             routeActivity: true,
@@ -31,6 +33,7 @@ const grades = [
           },
           {
             title: "Draw the Decision",
+            meetingRange: "Meetings 3–4",
             question: "How can a diagram show a choice in an algorithm?",
             guideKey: "g6-q2-l2",
             plan: [
@@ -45,6 +48,7 @@ const grades = [
           },
           {
             title: "Make a Character Move",
+            meetingRange: "Meetings 5–7",
             question: "How does a program know when to start?",
             plan: [
               ["Start", "Open your class block editor and add a character."],
@@ -57,7 +61,13 @@ const grades = [
             standards: ["6-8.PA.1", "6-8.PA.2"]
           },
           {
+            title: "Use Loops to Repeat",
+            meetingRange: "Meetings 8–9",
+            question: "How can a loop replace repeated instructions?"
+          },
+          {
             title: "Repeat, Decide, and Debug",
+            meetingRange: "Meetings 10–13",
             question: "When should code repeat, and when should it make a decision?",
             plan: [
               ["Plan", "Sketch a small maze with a start, walls, and a goal."],
@@ -68,6 +78,11 @@ const grades = [
             answer: "The character can reach the goal after the program starts. A loop lets the program keep checking as the character moves.",
             finish: ["My program uses a loop and a condition.", "I tried reaching the goal and hitting a wall.", "I can explain how I tested a change."],
             standards: ["6-8.PA.1", "6-8.PA.2"]
+          },
+          {
+            title: "Explain and Improve a Program",
+            meetingRange: "Meetings 14–16",
+            question: "How can a test case help you find and explain a bug?"
           }
         ]
       },
