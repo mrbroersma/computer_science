@@ -75,7 +75,7 @@ function lessonPage(grade, unit, topic) {
   const parents = [["Grade " + grade.number, gradePath(grade)], [unit.title, unitPath(grade, unit)]];
   const title = topicTitle(topic);
   const header = breadcrumbs(parents, title)
-    + heading(unit.title, title, typeof topic === "string" ? "" : topic.question);
+    + heading(unit.title, title, topic.question ?? topic.summary);
   if (!topic.plan) {
     return header + '<p class="panel">This lesson is planned. Directions and materials will be added here.</p>';
   }
@@ -103,7 +103,7 @@ function render(moveFocus = false) {
   const parts = hash.slice(2).split("/");
   const grade = grades.find(item => parts[0] === "grade-" + item.number);
   const unit = grade?.units.find(item => parts[1] === item.id);
-  const topic = unit?.topics.find(item => parts[2] === topicId(item));
+  const topic = parts[2] && unit?.topics.find(item => parts[2] === topicId(item) || parts[2] === item.legacySlug);
   const title = topic ? topicTitle(topic) : unit?.title ?? (grade ? "Grade " + grade.number : "");
   document.title = title ? title + " | " + homeTitle : homeTitle;
 

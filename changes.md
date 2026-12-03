@@ -48,6 +48,8 @@
 
 - Reorganized Grades 6–8 into numbered units and lessons in teaching order. Removed calendar pacing from the website and added the planned Grade 6 and 7 lessons from the course overviews.
 
+- Published the Grade 6 daily guide sequence with 72 lesson entries across four units. Planned lesson pages describe what students will do, and existing lesson materials and guide links remain available.
+
 ## Workflow
 
 1. Make and preview site changes locally.
