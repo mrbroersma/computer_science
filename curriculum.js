@@ -13,19 +13,20 @@ const grades = [
         topics: [
           {
             title: "Program Your Partner",
-            question: "How precise do instructions have to be for a computer to follow them?",
+            question: "How do you write instructions a robot can follow exactly?",
             guideKey: "g6-q2-l1",
             routeActivity: true,
             plan: [
               ["Warm-up and reading · 7 minutes", "Try the opening question and learn the four commands."],
-              ["Part 1 · 15 minutes", "Write a route from A5 to E2. Trade roles, follow each other’s instructions, then run your route in Test Your Route."],
-              ["Part 2 · 9 minutes", "Run the provided route in Test Your Route, swap two commands, and test again."],
+              ["Part 1 · 15 minutes", "Write a route from A5 to E2. Trade roles, follow each other’s instructions, then run your route in Test Your Route and record the result in your own guide."],
+              ["Part 2 · 9 minutes", "Run the provided route in Test Your Route, swap two commands, and test again. Record both result messages."],
+              ["Part 3 · 5 minutes", "Choose Practice 1 — Turn the corner. Record the commands you entered and the final result message in your guide."],
               ["Wrap up · 4 minutes", "Explain why the order of the commands mattered."]
             ],
             checkName: "Check: Test Your Directions",
             check: "Open this after you answer Question 3. Keep your first answer and add a note if you missed something.",
             answer: "Command 2, UP, tries to move from B5 onto the blocked square B4. Swap commands 2 and 3. The fixed route is RIGHT, RIGHT, UP, RIGHT, RIGHT, UP, UP. It avoids B4 and ends at E2.",
-            finish: ["Question 1 has a more precise instruction.", "Question 2 has your commands, your partner’s result, and the robot’s result.", "Question 3 identifies the bug and records a retest.", "Question 4 explains why the order mattered."],
+            finish: ["Question 1 has a more precise instruction.", "Question 2 has your commands, your partner’s ending square, and the website’s result message.", "Question 3 has both website messages and explains the swap.", "Question 4 has your Practice 1 commands and the final result message.", "Question 5 explains why the order mattered."],
             standards: ["6-8.DI.1", "6-8.PA.2"]
           },
           {

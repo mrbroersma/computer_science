@@ -42,6 +42,8 @@
 
 - Added a Draw the Decision activity guide for Grade 6, Unit 2, Lesson 2. Students plan a recess decision, draw a flowchart, and test both paths with a partner.
 
+- Updated Program Your Partner with a pageless guide, larger type, learning objectives, a vocabulary table, and space to record work on two required website routes. Aligned the lesson page with the revised guide and recorded the design guidelines in `AG_design.md`.
+
 ## Workflow
 
 1. Make and preview site changes locally.
