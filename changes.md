@@ -6,6 +6,12 @@
 - Reviewed the [CFDA site source](https://github.com/mrbroersma/cfda) as a design reference. Patterns to discuss include course → unit → lesson navigation, a prominent personal guide link, a timed class plan, self-checks, and a before-you-finish checklist.
 - Site implementation is pending a planning discussion.
 
+## 2026-12-02 · Local preview
+
+- Built the grades 6–8 home, grade, unit, and topic pages using the supplied Middle School logo and school blues.
+- Added four complete lesson pages for the Grade 6 programming pilot and marked the remaining lesson topics as planned.
+- Open index.html to preview the site. The prototype uses static JavaScript and has no build step.
+
 ## Workflow
 
 1. Make and preview site changes locally.

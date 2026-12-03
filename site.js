@@ -1,0 +1,114 @@
+"use strict";
+
+const content = document.querySelector("#content");
+const homeTitle = "Computer Science | DeMotte Christian Schools";
+const gradePath = grade => "#/grade-" + grade.number;
+const unitPath = (grade, unit) => gradePath(grade) + "/" + unit.id;
+const topicTitle = topic => typeof topic === "string" ? topic : topic.title;
+const topicId = topic => topicTitle(topic).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+
+function breadcrumbs(parents, current) {
+  const links = [["Home", "#/"], ...parents];
+  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>
+    ${links.map(([name, href]) => `<li><a href="${href}">${name}</a></li>`).join("")}
+    <li aria-current="page">${current}</li>
+  </ol></nav>`;
+}
+
+function heading(label, title, description = "") {
+  return `<div class="page-heading"><p class="label">${label}</p><h1>${title}</h1>
+    ${description ? `<p class="intro">${description}</p>` : ""}</div>`;
+}
+
+function home() {
+  return `<section class="hero">
+    <div class="hero-copy">
+      <p class="label">DeMotte Christian Middle School</p>
+      <h1>Computer<br>Science<span>.</span></h1>
+      <p>Find your lessons, assignments, and activity guides.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="code-window">
+        <div class="window-bar"><i></i><i></i><i></i></div>
+        <div class="code-lines"><i></i><i></i><i></i><i></i></div>
+        <span>{ }</span>
+      </div>
+    </div>
+  </section>
+  <section class="chooser" aria-labelledby="choose-grade">
+    <h2 id="choose-grade">Choose your grade</h2>
+    <div class="grade-grid">
+      ${grades.map(grade => `<article class="grade-card grade-${grade.number}">
+        <p class="label">Grade ${grade.number}</p>
+        <h3>${grade.title}</h3><p>${grade.summary}</p>
+        <a class="button" href="${gradePath(grade)}">Open Grade ${grade.number}</a>
+      </article>`).join("")}
+    </div>
+  </section>`;
+}
+
+function gradePage(grade) {
+  return breadcrumbs([], "Grade " + grade.number)
+    + heading("Grade " + grade.number, grade.title, grade.summary)
+    + `<h2>Choose a unit</h2><ul class="rows">${grade.units.map(unit => `<li>
+      <a href="${unitPath(grade, unit)}"><span class="label">${unit.period}</span>
+        <strong>${unit.title}</strong><span class="meta">${unit.topics.length} topics</span></a>
+    </li>`).join("")}</ul>`;
+}
+
+function unitPage(grade, unit) {
+  return breadcrumbs([["Grade " + grade.number, gradePath(grade)]], unit.title)
+    + heading(unit.period, unit.title, unit.summary)
+    + `<h2>Choose a topic</h2><ol class="rows">${unit.topics.map(topic => `<li>
+      <a href="${unitPath(grade, unit)}/${topicId(topic)}"><strong>${topicTitle(topic)}</strong>
+        <span class="meta">${typeof topic === "string" ? "Planned" : "Lesson available"}</span></a>
+    </li>`).join("")}</ol>`;
+}
+
+function lessonPage(grade, unit, topic) {
+  const parents = [["Grade " + grade.number, gradePath(grade)], [unit.title, unitPath(grade, unit)]];
+  const title = topicTitle(topic);
+  const header = breadcrumbs(parents, title)
+    + heading(unit.title, title, typeof topic === "string" ? "" : topic.question);
+  if (typeof topic === "string") {
+    return header + '<p class="panel">This topic is planned. Lesson directions and materials will be added here.</p>';
+  }
+  return header + `<div class="lesson-grid">
+    <section class="panel"><h2>Work through the lesson</h2><ol class="steps">
+      ${topic.plan.map(([name, instructions]) => `<li><strong>${name}</strong><p>${instructions}</p></li>`).join("")}
+    </ol></section>
+    <div>
+      <section class="panel"><h2>Check your understanding</h2><p>${topic.check}</p>
+        <details><summary>Show answer</summary><p>${topic.answer}</p></details>
+      </section>
+      <section class="panel"><h2>Before you finish</h2><ul class="finish">${topic.finish.map(item => `<li>${item}</li>`).join("")}</ul></section>
+    </div>
+  </div><p class="meta">Indiana standards practiced · ${topic.standards.join(", ")}</p>`;
+}
+
+function render(moveFocus = false) {
+  const hash = location.hash;
+  if (hash === "#content" && content.firstElementChild) return;
+  const parts = hash.slice(2).split("/");
+  const grade = grades.find(item => parts[0] === "grade-" + item.number);
+  const unit = grade?.units.find(item => parts[1] === item.id);
+  const topic = unit?.topics.find(item => parts[2] === topicId(item));
+  const title = topic ? topicTitle(topic) : unit?.title ?? (grade ? "Grade " + grade.number : "");
+  document.title = title ? title + " | " + homeTitle : homeTitle;
+
+  const unavailable = '<div class="page-heading"><h1>Page unavailable</h1><a href="#/">Return to Computer Science</a></div>';
+  if (!hash || hash === "#/" || hash === "#content") content.innerHTML = home();
+  else if (!hash.startsWith("#/")) content.innerHTML = unavailable;
+  else if (topic && parts.length === 3) content.innerHTML = lessonPage(grade, unit, topic);
+  else if (unit && parts.length === 2) content.innerHTML = unitPage(grade, unit);
+  else if (grade && parts.length === 1) content.innerHTML = gradePage(grade);
+  else content.innerHTML = unavailable;
+
+  if (moveFocus) {
+    content.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+render();
+window.addEventListener("hashchange", () => render(true));
