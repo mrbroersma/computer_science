@@ -1,3 +1,5 @@
+const guideWebAppUrl = "https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzbFMejt0eoHZ5VyjCDg1ZqWB5XvNC8V7-2oOq8iYImcwRpbBEMeIV5jUn0e_Hb8p0l/exec";
+
 const grades = [
   {
     number: 6,

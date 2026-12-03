@@ -79,7 +79,10 @@ function lessonPage(grade, unit, topic) {
   if (typeof topic === "string") {
     return header + '<p class="panel">This topic is planned. Lesson directions and materials will be added here.</p>';
   }
-  return header + `${topic.guideKey ? '<p class="guide-link meta">Activity guide access is pending setup.</p>' : ""}
+  const guide = topic.guideKey && guideWebAppUrl
+    ? `<p class="guide-link"><a class="button" href="${guideWebAppUrl}?a=${encodeURIComponent(topic.guideKey)}" target="_blank" rel="noopener">Open my activity guide</a></p>`
+    : "";
+  return header + `${guide}
   ${topic.routeActivity ? routeActivity() : ""}
   <div class="lesson-grid">
     <section class="panel"><h2>Work through the lesson</h2><ol class="steps">

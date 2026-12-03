@@ -28,6 +28,18 @@
 
 - Added a fourth homepage card linking directly to the existing CFDA site.
 
+## 2026-12-03 · Activity guide copy service
+
+- Added a single Apps Script project for Grade 6–8 guide copies and a website link that activates when the school deployment URL is configured.
+
+- Organized student copies by school year, grade, unit, and topic, with a semester level for Grade 8.
+
+- Added Google Classroom roster lookup by grade and semester, with the spreadsheet roster available for unconfigured classes.
+
+- Connected the Grade 6 Program Your Partner lesson to the school Apps Script deployment. The lesson now shows **Open my activity guide**. The pilot was verified with a second student.
+
+- Added the unit and lesson code to new student document names, for example `Student Name - U2L1 Program Your Partner`.
+
 ## Workflow
 
 1. Make and preview site changes locally.
