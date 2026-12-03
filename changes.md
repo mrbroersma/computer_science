@@ -12,6 +12,22 @@
 - Added four complete lesson pages for the Grade 6 programming pilot and marked the remaining lesson topics as planned.
 - Open index.html to preview the site. The prototype uses static JavaScript and has no build step.
 
+## 2026-12-02 · Grade 6 lesson draft
+
+- Added a local Program Your Partner guide preview, with a grid exercise, debugging task, and matching website check.
+
+## 2026-12-02 · Google Docs guide
+
+- Replaced the HTML guide preview with a native Google Docs master in the shared drive. The lesson has a draft assignment key for the future Apps Script connection.
+
+## 2026-12-03 · Test Your Route
+
+- Added a browser-based route tester to the Grade 6 pilot lesson and updated the Google Docs guide to use it for testing and debugging.
+
+- Added three selectable route challenges after the original guide route.
+
+- Added a fourth homepage card linking directly to the existing CFDA site.
+
 ## Workflow
 
 1. Make and preview site changes locally.

@@ -43,6 +43,12 @@ function home() {
         <h3>${grade.title}</h3><p>${grade.summary}</p>
         <a class="button" href="${gradePath(grade)}">Open Grade ${grade.number}</a>
       </article>`).join("")}
+      <article class="grade-card">
+        <p class="label">Grade 9</p>
+        <h3>CFDA</h3>
+        <p>Computing Foundations for a Digital Age</p>
+        <a class="button" href="https://cfda.dmcsemail.org/">Open CFDA</a>
+      </article>
     </div>
   </section>`;
 }
@@ -73,13 +79,15 @@ function lessonPage(grade, unit, topic) {
   if (typeof topic === "string") {
     return header + '<p class="panel">This topic is planned. Lesson directions and materials will be added here.</p>';
   }
-  return header + `<div class="lesson-grid">
+  return header + `${topic.guideKey ? '<p class="guide-link meta">Activity guide access is pending setup.</p>' : ""}
+  ${topic.routeActivity ? routeActivity() : ""}
+  <div class="lesson-grid">
     <section class="panel"><h2>Work through the lesson</h2><ol class="steps">
       ${topic.plan.map(([name, instructions]) => `<li><strong>${name}</strong><p>${instructions}</p></li>`).join("")}
     </ol></section>
     <div>
       <section class="panel"><h2>Check your understanding</h2><p>${topic.check}</p>
-        <details><summary>Show answer</summary><p>${topic.answer}</p></details>
+        <details><summary>${topic.checkName ?? "Show answer"}</summary><p>${topic.answer}</p></details>
       </section>
       <section class="panel"><h2>Before you finish</h2><ul class="finish">${topic.finish.map(item => `<li>${item}</li>`).join("")}</ul></section>
     </div>
@@ -103,6 +111,9 @@ function render(moveFocus = false) {
   else if (unit && parts.length === 2) content.innerHTML = unitPage(grade, unit);
   else if (grade && parts.length === 1) content.innerHTML = gradePage(grade);
   else content.innerHTML = unavailable;
+
+  const route = content.querySelector(".route-activity");
+  if (route) connectRouteActivity(route);
 
   if (moveFocus) {
     content.focus({ preventScroll: true });

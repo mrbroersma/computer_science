@@ -12,14 +12,18 @@ const grades = [
           {
             title: "Program Your Partner",
             question: "How precise do instructions have to be for a computer to follow them?",
+            guideKey: "g6-q2-l1",
+            routeActivity: true,
             plan: [
-              ["Warm up", "Write directions for moving from the classroom door to your seat."],
-              ["Try it", "Draw a 5 × 5 grid. Pick a start square and a goal. Write commands using only Up, Down, Left, and Right. Each command moves one square."],
-              ["Test and revise", "Trade instructions. Follow your partner’s commands exactly and mark the path. If the path leaves the grid or misses the goal, circle the first command that needs to change and try again."]
+              ["Warm-up and reading · 7 minutes", "Try the opening question and learn the four commands."],
+              ["Part 1 · 15 minutes", "Write a route from A5 to E2. Trade roles, follow each other’s instructions, then run your route in Test Your Route."],
+              ["Part 2 · 9 minutes", "Run the provided route in Test Your Route, swap two commands, and test again."],
+              ["Wrap up · 4 minutes", "Explain why the order of the commands mattered."]
             ],
-            check: "Starting at the center of the grid, where do Right, Up, Left take you?",
-            answer: "One square above the start. Right and Left cancel each other, so only the Up move changes the final position.",
-            finish: ["I wrote an ordered set of commands.", "Someone else tested my directions.", "I can explain one change I made or why the original directions worked."],
+            checkName: "Check: Test Your Directions",
+            check: "Open this after you answer Question 3. Keep your first answer and add a note if you missed something.",
+            answer: "Command 2, UP, tries to move from B5 onto the blocked square B4. Swap commands 2 and 3. The fixed route is RIGHT, RIGHT, UP, RIGHT, RIGHT, UP, UP. It avoids B4 and ends at E2.",
+            finish: ["Question 1 has a more precise instruction.", "Question 2 has your commands, your partner’s result, and the robot’s result.", "Question 3 identifies the bug and records a retest.", "Question 4 explains why the order mattered."],
             standards: ["6-8.DI.1", "6-8.PA.2"]
           },
           {

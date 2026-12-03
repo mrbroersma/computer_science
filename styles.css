@@ -57,7 +57,7 @@ h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); letter-spacing: -.025em; }
 .code-lines i:nth-child(even) { width: 67%; background: #a8c9ff; margin-left: 15%; }
 .code-window > span { position: absolute; bottom: 6%; right: 8%; color: #afd0ff; font: bold clamp(1.5rem, 4vw, 3.7rem) monospace; }
 .chooser { margin-top: 32px; }
-.grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.grade-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .grade-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 23px; border: 1px solid var(--line); border-top: 4px solid var(--blue); background: white; border-radius: 13px; }
 .grade-7 { border-top-color: #2f72c9; }
 .grade-8 { border-top-color: var(--navy); }
@@ -87,10 +87,12 @@ summary { color: var(--blue); font-weight: 700; cursor: pointer; }
 details p { margin-top: 5px; }
 @media (max-width: 780px) {
   .hero { grid-template-columns: 1fr .55fr; min-height: 280px; }
-  .grade-grid, .lesson-grid { grid-template-columns: 1fr; }
+  .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .wrap { width: calc(100% - 28px); }
+  .grade-grid { grid-template-columns: 1fr; }
   .masthead img { width: 100px; }
   .masthead { min-height: 64px; }
   .hero { display: block; min-height: 0; }
@@ -98,3 +100,22 @@ details p { margin-top: 5px; }
   .hero h1 { font-size: clamp(2.75rem, 13vw, 3.65rem); }
   .rows .meta { margin-left: 0; }
 }
+
+.guide-link { margin-bottom: 20px; }
+.guide-link .button { display: inline-block; }
+
+.route-activity { margin-bottom: 16px; --route-green: #1c6847; --route-pale: #ecf7ef; }
+.route-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px; margin-top: 12px; }
+.route-board { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
+.route-board th, .route-board td { border: 1px solid #a8bdb2; height: 42px; font-size: .88rem; }
+.route-board th, .route-board td[data-label="Goal"] { background: var(--route-pale); }
+.route-board td[data-label="Blocked"] { background: #f2e5e5; }
+.route-board td.route-visited { background: #d9eedf; }
+.route-board td.route-robot { color: white; font-weight: 700; background: var(--route-green); }
+.route-form textarea { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid #708677; border-radius: 6px; font: inherit; resize: vertical; }
+.route-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.route-buttons button { border: 1px solid var(--route-green); background: var(--route-green); cursor: pointer; font: inherit; font-weight: 700; }
+.route-buttons .route-reset { color: var(--route-green); background: white; }
+.route-buttons button:disabled { opacity: .6; cursor: default; }
+.route-status { margin-top: 8px; min-height: 3em; }
+@media (max-width: 620px) { .route-layout { grid-template-columns: 1fr; } }
