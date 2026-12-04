@@ -65,10 +65,13 @@ function gradePage(grade) {
 function unitPage(grade, unit) {
   return breadcrumbs([["Grade " + grade.number, gradePath(grade)]], unit.title)
     + heading(`Unit ${grade.units.indexOf(unit) + 1}`, unit.title, unit.summary)
-    + `<h2>Lessons</h2><ol class="rows">${unit.topics.map((topic, index) => `<li>
+    + `<h2>Lessons</h2><ol class="rows">${unit.topics.map((topic, index) => {
+      const status = [topic.assessment, topic.plan ? "" : "Planned"].filter(Boolean).join(" · ");
+      return `<li>
       <a href="${unitPath(grade, unit)}/${topicId(topic)}"><span class="label">Lesson ${index + 1}</span>
-        <strong>${topicTitle(topic)}</strong>${topic.plan ? "" : '<span class="meta">Planned</span>'}</a>
-    </li>`).join("")}</ol>`;
+        <strong>${topicTitle(topic)}</strong>${status ? `<span class="meta">${status}</span>` : ""}</a>
+    </li>`;
+    }).join("")}</ol>`;
 }
 
 function lessonPage(grade, unit, topic) {
@@ -102,8 +105,17 @@ function render(moveFocus = false) {
   if (hash === "#content" && content.firstElementChild) return;
   const parts = hash.slice(2).split("/");
   const grade = grades.find(item => parts[0] === "grade-" + item.number);
-  const unit = grade?.units.find(item => parts[1] === item.id);
-  const topic = parts[2] && unit?.topics.find(item => parts[2] === topicId(item) || parts[2] === item.legacySlug);
+  let unit = grade?.units.find(item => parts[1] === item.id);
+  const matchesTopic = item => parts[2] === topicId(item) || parts[2] === item.legacySlug;
+  let topic = parts[2] && unit?.topics.find(matchesTopic);
+  if (!topic && parts[2] && unit) {
+    const matchesMovedTopic = item => item.legacyUnit === parts[1] && matchesTopic(item);
+    const destination = grade.units.find(candidate => candidate.topics.some(matchesMovedTopic));
+    if (destination) {
+      unit = destination;
+      topic = unit.topics.find(matchesMovedTopic);
+    }
+  }
   const title = topic ? topicTitle(topic) : unit?.title ?? (grade ? "Grade " + grade.number : "");
   document.title = title ? title + " | " + homeTitle : homeTitle;
 

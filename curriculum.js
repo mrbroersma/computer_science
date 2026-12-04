@@ -7,7 +7,7 @@ const grades = [
     summary: "Practice typing, write your first programs, and learn how to find and fix bugs.",
     units: [
       {
-        id: "typing", title: "Typing and Chromebook Routines",
+        id: "typing", title: "Chromebook and Digital Work Skills",
         topics: [
           {
             title: "Open and Reopen Your Guide",
@@ -27,7 +27,8 @@ const grades = [
           },
           {
             title: "Use Chromebook Shortcuts",
-            summary: "Use copy, paste, undo, and tab switching in a short editing task and describe where each helped."
+            summary: "Use copy, paste, undo, and tab switching in a short editing task and describe where each helped. Quiz focus: Guide access, typing routines, and shortcuts.",
+            assessment: "Short quiz"
           },
           {
             title: "Check Typing Growth",
@@ -47,7 +48,8 @@ const grades = [
           },
           {
             title: "Format a Google Doc",
-            summary: "Create a readable document with a title, headings, and a short list."
+            summary: "Create a readable document with a title, headings, and a short list. Quiz focus: File names, folders, search, and document formatting.",
+            assessment: "Short quiz"
           },
           {
             title: "Add an Image and Caption",
@@ -62,31 +64,14 @@ const grades = [
             summary: "Capture only the needed area and add a label that explains what it shows."
           },
           {
-            title: "Give Precise Instructions",
-            summary: "Write numbered directions for a simple Chromebook task."
-          },
-          {
-            title: "Test and Revise Your Directions",
-            summary: "Have a partner follow your directions and record one point of confusion and your revision."
-          },
-          {
-            title: "Check Before You Click",
-            summary: "Review sample sign-in and sharing prompts and explain which actions you would take."
-          },
-          {
-            title: "Assemble a Digital Work Sample",
-            summary: "Use a checklist to organize, label, and review a small set of class files."
-          },
-          {
-            title: "Complete the Digital Routines Challenge",
-            summary: "Submit a correctly named document that combines typing, formatting, and precise directions.",
-            legacySlug: "digital-routines-challenge"
+            title: "Unit Test — Digital Work Skills",
+            summary: "Create and format a Doc from a prompt, add a labeled screenshot, then save and retrieve it from the requested folder.",
+            assessment: "Unit test"
           }
         ]
       },
       {
-        id: "programmer", title: "Think Like a Programmer",
-        summary: "Turn an idea into steps, build it with code, and improve it after someone tries it.",
+        id: "programmer", title: "Algorithms and Flowcharts",
         topics: [
           {
             title: "Program Your Partner",
@@ -123,8 +108,42 @@ const grades = [
             standards: ["6-8.DI.1", "6-8.DI.4"]
           },
           {
+            title: "Give Precise Instructions",
+            summary: "Write numbered directions for a simple Chromebook task.",
+            legacyUnit: "typing"
+          },
+          {
+            title: "Test and Revise Your Directions",
+            summary: "Have a partner follow your directions and record one point of confusion and your revision.",
+            legacyUnit: "typing"
+          },
+          {
+            title: "Trace an Unfamiliar Flowchart",
+            summary: "Follow each branch of a new flowchart and record where it ends. Quiz focus: Sequencing, precise commands, flowchart symbols, and branching.",
+            assessment: "Short quiz"
+          },
+          {
+            title: "Debug a Decision Diagram",
+            summary: "Find a missing or misleading label, repair the diagram, and show the result of a retest."
+          },
+          {
+            title: "Plan a Two-Decision Flowchart",
+            summary: "Build a diagram with two decisions and write test cases that reach different outcomes."
+          },
+          {
+            title: "Unit Test — Algorithms and Flowcharts",
+            summary: "Write precise steps for a new scenario, show a Yes/No decision in a flowchart, and trace both paths.",
+            assessment: "Unit test"
+          }
+        ]
+      },
+      {
+        id: "blocks", title: "Block Programming",
+        topics: [
+          {
             title: "Read a Block Program",
-            summary: "Predict what a short stack of blocks will do, run it, and compare the result."
+            summary: "Predict what a short stack of blocks will do, run it, and compare the result.",
+            legacyUnit: "programmer"
           },
           {
             title: "Make a Character Move",
@@ -138,35 +157,39 @@ const grades = [
             check: "Which block tells your program when to move?",
             answer: "The key-press event starts the stack. The movement block tells the character what to do next.",
             finish: ["My character has a consistent starting position.", "Two inputs cause different movements.", "I tested both inputs."],
-            standards: ["6-8.PA.1", "6-8.PA.2"]
+            standards: ["6-8.PA.1", "6-8.PA.2"],
+            legacyUnit: "programmer"
           },
           {
             title: "Add a Second Control",
-            summary: "Add a second key press and record the starting and ending position for each control."
+            summary: "Add a second key press and record the starting and ending position for each control.",
+            legacyUnit: "programmer"
           },
           {
             title: "Reset and Retest",
-            summary: "Make the program reset reliably and record what happens on two fresh runs."
-          },
-          {
-            title: "Spot Repeated Instructions",
-            summary: "Mark a repeated sequence and predict the result if it runs three times."
+            summary: "Make the program reset reliably and record what happens on two fresh runs.",
+            legacyUnit: "programmer"
           },
           {
             title: "Use Loops to Repeat",
-            summary: "Replace repeated blocks with a loop and compare the two outputs."
+            summary: "Replace repeated blocks with a loop and compare the two outputs. Quiz focus: Events, controls, reset behavior, and loops.",
+            assessment: "Short quiz",
+            legacyUnit: "programmer"
           },
           {
             title: "Build a Repeating Pattern",
-            summary: "Create a repeated path or drawing and show how changing the repeat count changes it."
+            summary: "Create a repeated path or drawing and show how changing the repeat count changes it.",
+            legacyUnit: "programmer"
           },
           {
             title: "Ask a Yes-or-No Question in Code",
-            summary: "Build an if statement and record an input that makes it run and one that does not."
+            summary: "Build an if statement and record an input that makes it run and one that does not.",
+            legacyUnit: "programmer"
           },
           {
             title: "Choose Between Two Actions",
-            summary: "Use if/else and produce a test result for each branch."
+            summary: "Use if/else and produce a test result for each branch.",
+            legacyUnit: "programmer"
           },
           {
             title: "Repeat, Decide, and Debug",
@@ -180,36 +203,27 @@ const grades = [
             check: "Why check for touching the goal inside a loop?",
             answer: "The character can reach the goal after the program starts. A loop lets the program keep checking as the character moves.",
             finish: ["My program uses a loop and a condition.", "I tried reaching the goal and hitting a wall.", "I can explain how I tested a change."],
-            standards: ["6-8.PA.1", "6-8.PA.2"]
+            standards: ["6-8.PA.1", "6-8.PA.2"],
+            legacyUnit: "programmer"
           },
           {
-            title: "Test the Wall and Goal Cases",
-            summary: "Record the expected and actual results for a wall collision and a goal arrival."
+            title: "Debug a Maze Program",
+            summary: "Test the wall and goal cases, find the first unexpected behavior, fix one bug, and record the retest. Quiz focus: Conditions, maze behavior, and debugging.",
+            assessment: "Short quiz"
           },
           {
-            title: "Find the First Wrong Step",
-            summary: "Trace the program until its behavior first differs from what you expected."
+            title: "Explain a Program Improvement",
+            summary: "Write a reproducible test case and use the result to justify a revision."
           },
           {
-            title: "Fix One Bug and Retest",
-            summary: "Show the original result, the change you made, and what the retest showed."
-          },
-          {
-            title: "Write a Test Case for a Partner",
-            summary: "Specify a starting state, input, and expected result, then record your partner’s test."
-          },
-          {
-            title: "Explain and Improve a Program",
-            summary: "Use a test result to justify one improvement and explain how it works."
-          },
-          {
-            title: "Programming Studio Check",
-            summary: "Submit a short program and evidence that its start event, loop, and decision work."
+            title: "Unit Test — Block Programming",
+            summary: "Complete or repair a short program that uses an event, a loop, and a condition. Submit two test results.",
+            assessment: "Unit test"
           }
         ]
       },
       {
-        id: "games", title: "Make a Game That Keeps Score",
+        id: "games", title: "Game Design and Scoring",
         topics: [
           {
             title: "Plan a Game",
@@ -228,12 +242,9 @@ const grades = [
             summary: "Use a condition to detect a hit and record a hit and a miss."
           },
           {
-            title: "Store a Score",
-            summary: "Create a score variable and show that it starts at zero."
-          },
-          {
-            title: "Award a Point",
-            summary: "Increase the score after a valid hit and document the result of three hits."
+            title: "Start and Update a Score",
+            summary: "Create a score variable, initialize it to zero, and verify it increases after a valid hit. Quiz focus: Game rules, controls, contact, and score variables.",
+            assessment: "Short quiz"
           },
           {
             title: "Prevent Double Scoring",
@@ -254,19 +265,16 @@ const grades = [
           },
           {
             title: "Show the Result to the Player",
-            summary: "Add a readable win message or visual cue and check when it appears."
+            summary: "Add a readable win message or visual cue and check when it appears. Quiz focus: Scoring, game state, win conditions, and feedback.",
+            assessment: "Short quiz"
           },
           {
             title: "Reset the Game",
             summary: "Reset score, player position, and target state and record what happens on a second round."
           },
           {
-            title: "Handle a Miss or Boundary",
-            summary: "Choose a response to a missed target or boundary and test that case."
-          },
-          {
-            title: "Write a Game Test Plan",
-            summary: "Create test cases for movement, score, win, and reset."
+            title: "Plan Tests for the Game",
+            summary: "Write cases for movement, score, win, and reset, including one miss or boundary case."
           },
           {
             title: "Test a Partner’s Game",
@@ -278,58 +286,85 @@ const grades = [
           },
           {
             title: "Write Directions and Credit Assets",
-            summary: "Add clear player instructions and credit borrowed images, sounds, or code.",
+            summary: "Add clear player instructions and credit borrowed images, sounds, or code. Quiz focus: Restart checks, playtesting, and asset credit.",
+            assessment: "Short quiz",
             legacySlug: "test-and-credit-your-game"
           },
           {
-            title: "Share the Game and Reflect",
-            summary: "Demonstrate a working round and submit evidence of a fix made after testing."
+            title: "Unit Test — Game Design and Scoring",
+            summary: "Demonstrate movement, one-point scoring, a win, and a clean restart. Submit a test record and explain one fix.",
+            assessment: "Unit test"
           }
         ]
       },
       {
-        id: "devices", title: "Color, Code, and Devices",
+        id: "pixels", title: "Pixels, Color, and Binary",
         topics: [
           {
             title: "Meet the Pixel",
-            summary: "Compare images at different sizes and explain why individual squares become visible."
+            summary: "Compare images at different sizes and explain why individual squares become visible.",
+            legacyUnit: "devices"
           },
           {
             title: "Read Binary Pixels",
             summary: "Decode a small black-and-white image from a grid of 0s and 1s.",
+            legacyUnit: "devices",
             legacySlug: "binary-pixels"
           },
           {
             title: "Encode Your Own Pixel Image",
-            summary: "Design a black-and-white icon and give a partner the encoding to reconstruct it."
+            summary: "Design a black-and-white icon and give a partner the encoding to reconstruct it.",
+            legacyUnit: "devices"
           },
           {
             title: "Compare Image Resolution",
-            summary: "Draw or compare two grids of the same image and explain what detail changed."
+            summary: "Draw or compare two grids of the same image and explain what detail changed.",
+            legacyUnit: "devices"
           },
           {
             title: "Mix RGB Colors",
-            summary: "Change one color channel at a time and record the values and resulting colors."
+            summary: "Change one color channel at a time and record the values and resulting colors. Quiz focus: Pixels, binary encoding, resolution, and RGB channels.",
+            assessment: "Short quiz",
+            legacyUnit: "devices"
           },
           {
             title: "Read Hexadecimal Color Codes",
-            summary: "Match hex color codes to RGB examples and verify your predictions with a color tool."
+            summary: "Match hex color codes to RGB examples and verify your predictions with a color tool.",
+            legacyUnit: "devices"
           },
           {
             title: "Build a Small Color Palette",
-            summary: "Create a limited set of colors and record the RGB or hex values for each."
+            summary: "Create a limited set of colors and record the RGB or hex values for each.",
+            legacyUnit: "devices"
           },
           {
             title: "Make a Digital Pixel Design",
-            summary: "Create a pixel image with your palette and provide a key someone else could use."
+            summary: "Create a pixel image with your palette and provide a key someone else could use.",
+            legacyUnit: "devices"
           },
           {
             title: "Explain How a Computer Stores Your Image",
-            summary: "Use your pixel grid and color key to explain how the image can be reconstructed."
+            summary: "Use your pixel grid and color key to explain how the image can be reconstructed.",
+            legacyUnit: "devices"
           },
+          {
+            title: "Unit Test — Pixels, Color, and Binary",
+            summary: "Decode a black-and-white image, encode a small design, and explain how an RGB or hex color value is used.",
+            assessment: "Unit test"
+          }
+        ]
+      },
+      {
+        id: "devices", title: "Devices, Troubleshooting, and Design",
+        topics: [
           {
             title: "Identify Inputs, Outputs, and Storage",
             summary: "Label example devices and explain what information goes in, out, or stays stored."
+          },
+          {
+            title: "Check Before You Click",
+            summary: "Review sample sign-in and sharing prompts and explain which actions you would take.",
+            legacyUnit: "typing"
           },
           {
             title: "Describe a Device Problem Clearly",
@@ -342,7 +377,8 @@ const grades = [
           },
           {
             title: "Write Troubleshooting Directions",
-            summary: "Create a short decision tree for a familiar classroom device issue."
+            summary: "Create a short decision tree for a familiar classroom device issue. Quiz focus: Device roles, safe choices, symptoms, and troubleshooting steps.",
+            assessment: "Short quiz"
           },
           {
             title: "Check Readability and Contrast",
@@ -357,12 +393,23 @@ const grades = [
             summary: "Have someone try the revised version and record where they succeeded or got stuck."
           },
           {
+            title: "Assemble a Digital Work Sample",
+            summary: "Use a checklist to organize, label, and review a small set of class files.",
+            legacyUnit: "typing"
+          },
+          {
             title: "Choose Work for a Portfolio",
-            summary: "Select examples from the year and annotate the skills each one shows."
+            summary: "Select examples from the year and annotate the skills each one shows. Quiz focus: Decision trees, readability, usability, and revision.",
+            assessment: "Short quiz"
           },
           {
             title: "Share a Year-End Portfolio",
             summary: "Present a work sample and explain how testing, feedback, or practice improved it."
+          },
+          {
+            title: "Unit Test — Troubleshooting and Design",
+            summary: "Work through a device problem, record your tests, and revise a short set of directions using a readability or usability criterion.",
+            assessment: "Unit test"
           }
         ]
       }

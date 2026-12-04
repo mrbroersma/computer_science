@@ -50,6 +50,8 @@
 
 - Published the Grade 6 daily guide sequence with 72 lesson entries across four units. Planned lesson pages describe what students will do, and existing lesson materials and guide links remain available.
 
+- Updated Grade 6 to match the six-unit overview, with 66 instructional entries, 11 short quizzes during lessons, and six unit-test entries. Kept the existing activity guide links and bookmarks for lessons that moved into the new units.
+
 ## Workflow
 
 1. Make and preview site changes locally.
