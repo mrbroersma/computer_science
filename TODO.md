@@ -1,12 +1,15 @@
 # CS Hub To-Do List
 
-Last updated 2026-12-04. Work through the phases in order. Grade 6 comes first. CFDA stays frozen until the end of second semester, except for the optional, no-code-change speed test in Phase 0.
+Last updated 2026-12-04. **Deadline: early January 2027.** Grade 6 (starting at Unit 2) and the new Grade 8 Semester 2 cohort both start on the new system then. Grade 7 is on hold while you finish your own plans. CFDA moves into the one script in summer 2027.
 
-## Decisions to make first
+## Decisions
 
-- [ ] **Where is Grade 6 right now?** Program Your Partner (Unit 2, Lesson 1) ran on Dec 3. The overview puts Unit 2 in weeks 5–10. Decide whether to compress Units 2–5 for the rest of this year or to carry Unit 1 (Digital Launch) into next year.
-- [ ] **When does the next Grade 8 cohort start?** If the Semester 2 cohort starts in January, its first unit has to be ready before Grade 7 work. That could move Grade 8 Unit 1 ahead of Phase 4.
+- [x] **Grade 6 in January** starts at Unit 2 Algorithms. Units 2–5 must fit in Semester 2 (~36 meetings), so they need compressing (see Phase 2).
+- [x] **Grade 8** Semester 2 cohort starts in January on the new system. Units 2 and 3 use Code.org AI Discoveries units (AI and Machine Learning Ch. 1; Creating Apps with Devices on micro:bit). Unit 1 Function Library is ours.
+- [x] **Grade 7**: on hold; build nothing unless asked. (Possible later swap: Unit 5 → AI Discoveries "The Design Process".)
 - [x] **Hosting for cs.dmcsemail.org.** Repo `mrbroersma/computer_science`; this folder is the repo. A GitHub Actions workflow publishes `General/website` on every push (set up 2026-12-04).
+- [ ] **Grade 6 compression**: choose how Units 2–5 shrink from ~62 meetings to ~36.
+- [ ] **First class dates** in January for Grade 6 and Grade 8.
 
 ---
 
@@ -60,7 +63,7 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 - [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA keeps `u<unit>l<lesson>`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
 - [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.
 
-## Phase 2: Grade 6 (first priority)
+## Phase 2: Grade 6 (ready for January, starting Unit 2)
 
 For each unit, the same checklist applies: **unit overview → lesson list → activity guide masters (General/AG_design.md) → registry rows → lesson pages → any web tools → quizzes → project and rubric → unit test → Classroom setup → test with a student account.**
 
@@ -109,7 +112,13 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Middle school grading page (like CFDA Grading) that writes draft grades to Classroom
 - [ ] Grade weights from the course overview set up in Classroom
 
-## Phase 3: Grade 8 (if the January cohort needs it; otherwise after Grade 7)
+## Phase 3: Grade 8 (ready for the January cohort; work alongside Phase 2)
+
+- [ ] Update the Grade 8 course overview: Unit 2 → Code.org AI and Machine Learning Ch. 1, Unit 3 → Code.org Creating Apps with Devices (micro:bit), with the final project framed as a smart school device
+- [ ] Unit 1 Function Library: unit overview, guides and lesson pages (MakeCode micro:bit, 10 meetings)
+- [ ] Unit 2 and Unit 3 unit overviews mapping each meeting to a Code.org lesson, plus our guides that wrap them (warm-up, keywords, evidence of Code.org work, wrap-up)
+- [ ] Fold Code.org "Lesson 0: Intro to App Lab" into the first Code.org meeting
+- [ ] Code.org class section for the cohort; Classroom IDs for Semester 2; set `SEMESTER` to 2
 
 - [ ] Confirm the meetings per week and the semester schedule (the overview assumes ~36 meetings, twice a week)
 - [ ] Decide whether to turn on Gemini for Grade 8 and update the AI policy wording
@@ -118,7 +127,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Set the `GRADE_8_SEMESTER` and `CLASSROOM_GRADE_8_SEMESTER_n` script properties
 - [ ] The remaining units, following the Phase 2 checklist
 
-## Phase 4: Grade 7
+## Phase 4: Grade 7 (on hold)
 
 - [ ] Unit overviews (CFDA format) from the Grade 7 course overview
 - [ ] Each unit following the Phase 2 checklist (guides, pages, tools, quizzes, projects, tests)
