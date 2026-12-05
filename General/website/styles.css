@@ -79,6 +79,11 @@ details.check[open] summary::after{content:"Close ▴"}
 ul.finish{padding-left:0;list-style:none}
 ul.finish li{padding-left:30px;position:relative;margin:8px 0}
 ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);font-size:19px;line-height:1.3}
+.resources{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.resources li{background:var(--light);border-radius:10px;padding:10px 14px}
+.resources a{font-weight:700;text-decoration:none}
+.resources a:hover{text-decoration:underline}
+.resources .small{display:block}
 .note{background:var(--light);border-left:5px solid var(--main);border-radius:8px;padding:12px 14px;margin:14px 0}
 
 /* Test Your Route (Grade 6 Unit 2 Lesson 1) */

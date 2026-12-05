@@ -67,6 +67,7 @@ CFDA puts one tag, in bold 9 pt capitals in the unit color, above every question
 
 ## Writing
 
+- **Get students doing, not just reading.** Wherever a real website or app fits, send students to it to build or test the idea: our lesson-page tools, Blockly Games, Code.org, Scratch, MakeCode, Google apps. Prefer free sites with no account (or the school Google login) that run on Chromebooks. The guide's questions then collect evidence from that work: the level reached, a screenshot (Ctrl + Shift + Show windows, then Ctrl + V into the box), a share link, or what happened when they ran it. Test the site on a student Chromebook before the lesson.
 - Write to students in short, concrete sentences. Name buttons, menus and blocks exactly as they appear on screen.
 - For a new computer task, give numbered steps at the point of use: where to click, what to make, how to save it, and what to check before moving on.
 - When a guide needs a website tool (like the route tester), say where it is on the lesson page and what to record from it: the input used, the result shown, and what changed after a retry. Those go in **Before You Finish**.
@@ -78,7 +79,7 @@ CFDA puts one tag, in bold 9 pt capitals in the unit color, above every question
 1. Write a lesson file in `General/guides/` (copy `g6-u2-l1.py`) and run `python3 -I General/guides/<key>.py`. `guide.py` applies every style above, numbers the questions and picks the unit colors. `General/guide_template.html` shows each piece if you'd rather build by hand.
 2. Upload it to Drive as a Google Doc (Drive `create_file` from the HTML, converted to `application/vnd.google-apps.document`) in the lesson's planning folder.
 3. Set margins to 0.5 in (Docs API `updateDocumentStyle`, or File › Page setup) and check the result in Docs: banner colors, box borders and the checklist.
-4. Add the registry row (Key, Course, Unit, Lesson, Title, TemplateId = the Doc's ID, Open FALSE, Mode solo) and the lesson in `grades/g<N>.js` with the same key, checks named as the guide names them, and the guide's Parts as its `plan`.
+4. Add the registry row (Key, Course, Unit, Lesson, Title, TemplateId = the Doc's ID, Open FALSE, Mode solo) and the lesson in `grades/g<N>.js` with the same key, checks named as the guide names them, the guide's Parts as its `plan`, and every outside website the guide uses in `resources` (shown on the lesson page as **Websites for this lesson**).
 
 ## Before opening a guide to students
 

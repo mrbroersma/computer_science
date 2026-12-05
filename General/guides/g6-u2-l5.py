@@ -87,15 +87,22 @@ g.question('Write the backpack directions as pseudocode.',
 g.callout('✅ CHECK YOUR ANSWER', [
     f'When Question {g.q} is done (not before), open the Lesson 5 page and click <b>Check: Backpack Pseudocode</b>. Yours doesn’t have to match word for word. Check that it has the same loop, the same decision, and the steps in the same order.'])
 
-g.banner('Part 3 — Trace a Partner’s Plan')
+g.banner('Part 3 — Decisions in a Real Game')
+g.p('Back to <b>Blockly Games Maze</b>. The later levels add decision blocks: <b>if path ahead</b> and <b>if … else</b>. These are the same IF … ELSE decisions you just wrote in pseudocode.')
 g.steps([
-    'On your own, choose an everyday task: making a snack, getting ready for bed or feeding a pet.',
-    'Write pseudocode for it. It must have at least one <b>REPEAT</b> and one <b>IF … ELSE</b>.',
-    'Trade with your partner. Trace your partner’s pseudocode line by line. Tell them about any step that was unclear or that could go wrong.',
-    'Fix your own pseudocode based on what your partner found.'])
-g.question('My pseudocode (after the fix).', 'My task is… REPEAT … IF …', lines=8)
-g.question('What did your partner find unclear in your pseudocode? How did you fix it?',
-           'My partner said… so I changed…')
+    'Go to <b>blockly.games/maze</b>. Start at the first level you haven’t solved yet and keep going. Levels 6 to 9 use decisions.',
+    'Before you build each level, say your plan out loud to your partner: “Repeat until the goal. If there’s a path to the left, turn left…”',
+    'When you solve your highest level, take a screenshot of your blocks (<b>Ctrl + Shift + Show windows</b>) and paste it under Question 4.',
+    'Write that solution as pseudocode in Question 4. Then trade with your partner: trace their pseudocode in their maze. Does it reach the goal?'])
+g.q += 1
+g.p(f'<b>{g.q}.</b> My best Blockly Maze level.')
+g.table(None, [
+    ['<b>Highest level I solved</b>', ''],
+    ['<b>Screenshot of my blocks</b>', ''],
+    ['<b>The same solution as pseudocode</b>', ''],
+], widths=[35, 65])
+g.question('Your partner traced your pseudocode. Did it reach the goal? What was unclear, and how did you fix it?',
+           'When my partner traced it… The unclear part was… I changed…')
 
 g.banner('Wrap Up')
 g.question('Why do programmers write pseudocode before they write real code? Use something from today in your answer.',
@@ -108,11 +115,11 @@ g.callout('BEFORE YOU FINISH', checklist=[
     'Warm-up: Question 1 names an input, an output and a decision.',
     'Part 1: Question 2 has all three outputs, checked.',
     'Part 2: Question 3 has backpack pseudocode with a REPEAT and an IF … ELSE, checked.',
-    'Part 3: Question 4 has your own pseudocode, and Question 5 explains one fix.',
+    'Part 3: Question 4 has your highest Blockly Maze level, a screenshot and the same solution as pseudocode. Question 5 explains what your partner found.',
     'Wrap Up: Question 6 uses something from today.'])
 
 g.callout('DONE EARLY?', [
-    'Add an INPUT to your Part 3 pseudocode, like “INPUT how hungry you are” or “INPUT what day it is.” Use the input in your IF. Trace it with two different inputs.'])
-g.response('My new INPUT… Trace with input 1… Trace with input 2…', lines=3)
+    'Try level 10 of Blockly Games Maze. It’s the hardest one. Hint: think about which direction to check first. Write the pseudocode for your solution below, even if it isn’t finished yet.'])
+g.response('Level 10 plan: REPEAT UNTIL the goal…', lines=4)
 
 g.build('g6-u2-l5')

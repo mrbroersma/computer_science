@@ -117,7 +117,8 @@ g.callout('BEFORE YOU FINISH', checklist=[
     'Wrap Up: Question 5 uses a square from the grid.'])
 
 g.callout('DONE EARLY?', [
-    'In Test Your Route, try <b>Practice 2 — Find a detour</b> and <b>Practice 3 — Through the gap</b>. Before each run, predict where the robot will stop. Record your route and whether your prediction was right.'])
-g.response('Practice 2 route… My prediction… Practice 3 route… My prediction…', lines=2)
+    'In Test Your Route, try <b>Practice 2 — Find a detour</b> and <b>Practice 3 — Through the gap</b>. Before each run, predict where the robot will stop.',
+    'Then go to <b>blockly.games/maze</b> and try levels 1 to 3. Instead of typing commands, you snap blocks together. Record how far you got.'])
+g.response('Practice 2 route… Practice 3 route… Highest Blockly Maze level…', lines=2)
 
 g.build('g6-u2-l1')

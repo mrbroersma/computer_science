@@ -7,6 +7,7 @@
 //   plan    [part, ...]: the guide's parts, in order
 //   checks  [{ label, when, html }]: answers students open after trying on their own
 //   finish  checklist for the end of the lesson
+//   resources [{ title, url, text }]: outside websites the guide sends students to
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
 
 SITE.grades.push({
@@ -36,6 +37,7 @@ SITE.grades.push({
       lessons: [
         {
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', extra: 'route',
+          resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Done Early: snap blocks together to move through a maze. Try levels 1 to 3.' }],
           q: 'How do you write instructions a robot can follow exactly?',
           plan: ['Warm-up: Go to the Door', 'Read This First: Commands and Order', 'Part 1: Write and Test a Route', 'Part 2: Find the Bug', 'Part 3: Turn the Corner', 'Wrap Up'],
           checks: [{
@@ -67,6 +69,7 @@ SITE.grades.push({
         },
         {
           n: 3, title: 'Break It Down', key: 'g6-u2-l3', status: 'ready',
+          resources: [{ title: 'Google Slides', url: 'https://slides.google.com', text: 'Part 3: your partner follows your steps to make the welcome sign.' }],
           q: 'How do you solve a problem that’s too big to solve at once?',
           plan: ['Warm-up: A Big Job', 'Read This First: One Piece at a Time', 'Part 1: Break Down the Game Afternoon', 'Part 2: Put It in Order', 'Part 3: Precise Steps', 'Wrap Up'],
           checks: [{
@@ -83,8 +86,9 @@ SITE.grades.push({
         },
         {
           n: 4, title: 'Say It Again', key: 'g6-u2-l4', status: 'ready', extra: 'loops',
+          resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: solve levels 1 to 5 using repeat until.' }],
           q: 'How can a short set of instructions do a lot of work?',
-          plan: ['Warm-up: Twenty Jumping Jacks', 'Read This First: Loops', 'Part 1: Spot the Pattern', 'Part 2: Loop the Staircase', 'Part 3: Big Steps', 'Wrap Up'],
+          plan: ['Warm-up: Twenty Jumping Jacks', 'Read This First: Loops', 'Part 1: Spot the Pattern', 'Part 2: Loop the Staircase', 'Part 3: Loops in a Real Game', 'Wrap Up'],
           checks: [{
             label: 'Check: Spot the Pattern', when: 'after Question 2',
             html: '<table><tr><th>Route</th><th>Pattern</th><th>Loop</th></tr><tr><td>A</td><td>DOWN</td><td><b>REPEAT 3 DOWN</b></td></tr><tr><td>B</td><td>UP RIGHT</td><td><b>REPEAT 4 [UP RIGHT]</b></td></tr><tr><td>C</td><td>RIGHT RIGHT DOWN</td><td><b>REPEAT 3 [RIGHT RIGHT DOWN]</b></td></tr><tr><td>D</td><td>LEFT UP UP</td><td><b>REPEAT 2 [LEFT UP UP]</b></td></tr></table><p>To check a loop, count the moves: the number of moves in the pattern times the repeat number should equal the number of moves in the long route. Route C has 3 moves in the pattern, repeated 3 times: 9 moves.</p>'
@@ -93,14 +97,15 @@ SITE.grades.push({
             'Warm-up: Question 1 is answered.',
             'Part 1: Question 2 has a pattern and a loop for all four routes, and you opened the check.',
             'Part 2: Question 3 has both versions of the Staircase route and the website message.',
-            'Part 3: Question 4 has your Big Steps loop and the website message.',
+            'Part 3: Question 4 has your highest Blockly Maze level and a screenshot of your level 5 blocks.',
             'Wrap Up: Question 5 compares fixing a loop with fixing the long version.'
           ]
         },
         {
           n: 5, title: 'Plan Like a Programmer', key: 'g6-u2-l5', status: 'ready',
+          resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: levels 6 to 9 add if and if-else decisions. Level 10 is the challenge.' }],
           q: 'How do programmers plan before they code?',
-          plan: ['Warm-up: What Goes In, What Comes Out', 'Read This First: Pseudocode', 'Part 1: Trace the Ticket Booth', 'Part 2: Pack the Backpack', 'Part 3: Trace a Partner’s Plan', 'Wrap Up'],
+          plan: ['Warm-up: What Goes In, What Comes Out', 'Read This First: Pseudocode', 'Part 1: Trace the Ticket Booth', 'Part 2: Pack the Backpack', 'Part 3: Decisions in a Real Game', 'Wrap Up'],
           checks: [{
             label: 'Check: Ticket Booth', when: 'after Question 2',
             html: '<table><tr><th>Age</th><th>Under 12?</th><th>Output</th></tr><tr><td>8</td><td>Yes</td><td>Ticket: $3</td></tr><tr><td>12</td><td><b>No</b></td><td><b>Ticket: $5</b></td></tr><tr><td>30</td><td>No</td><td>Ticket: $5</td></tr></table><p>Age 12 is the tricky one. 12 is not <i>under</i> 12, so the ELSE path runs. A computer follows the words exactly. If the theater wanted 12-year-olds to pay $3, the pseudocode would need to say “12 or under.” Inputs right at the edge are great test cases.</p>'
@@ -112,7 +117,7 @@ SITE.grades.push({
             'Warm-up: Question 1 names an input, an output and a decision.',
             'Part 1: Question 2 has all three outputs, checked.',
             'Part 2: Question 3 has backpack pseudocode with a REPEAT and an IF … ELSE, checked.',
-            'Part 3: Question 4 has your own pseudocode, and Question 5 explains one fix.',
+            'Part 3: Question 4 has your highest Blockly Maze level, a screenshot and the same solution as pseudocode. Question 5 explains what your partner found.',
             'Wrap Up: Question 6 uses something from today.'
           ]
         }

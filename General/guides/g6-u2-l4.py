@@ -1,5 +1,6 @@
 # Grade 6 · Unit 2 · Lesson 4: Say It Again. Build: python3 -I g6-u2-l4.py
-# Uses the "loops" route tester (Loop 1 — Staircase, Loop 2 — Big steps) in route-activity.js.
+# Uses the "loops" route tester (Loop 1 — Staircase, Loop 2 — Big steps) in route-activity.js
+# and Blockly Games Maze levels 1-5 (blockly.games/maze).
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guide import Guide
@@ -70,16 +71,19 @@ g.table(None, [
     ['<b>Number of moves the robot made</b>', ''],
 ], widths=[40, 60])
 
-g.banner('Part 3 — Big Steps')
+g.banner('Part 3 — Loops in a Real Game')
+g.p('<b>Blockly Games Maze</b> is a free coding game. You snap blocks together to move a character through a maze. It uses a different kind of loop: <b>repeat until</b> keeps repeating until the character reaches the goal, instead of a set number of times.')
 g.steps([
-    'In Test Your Route, choose <b>Loop 2 — Big steps</b>. This staircase has bigger steps.',
-    'Find the pattern, write a loop and click <b>Run route</b>. Change it until the robot reaches the goal.'])
+    'Open a new tab and go to <b>blockly.games/maze</b>. You don’t need an account.',
+    'Do levels 1 to 5. Drag blocks into the workspace, snap them together and click <b>Run Program</b>. If the character crashes, click <b>Reset</b>, change your blocks and try again.',
+    'On each level, try to use as few blocks as you can. Look for the pattern and use <b>repeat until</b>.',
+    'When you solve level 5, take a screenshot of your blocks: press <b>Ctrl + Shift + Show windows</b> and drag a box around them. The screenshot is copied, so click in the box under Question 4 and press <b>Ctrl + V</b>.'])
 g.q += 1
-g.p(f'<b>{g.q}.</b> Record your Big Steps route.')
+g.p(f'<b>{g.q}.</b> Record your Blockly Maze work.')
 g.table(None, [
-    ['<b>My loop</b>', ''],
-    ['<b>Website message</b>', ''],
-    ['<b>One change I made (if I retried)</b>', ''],
+    ['<b>Highest level I solved</b>', ''],
+    ['<b>The level where a loop helped most, and why</b>', ''],
+    ['<b>My level 5 blocks (paste your screenshot)</b>', ''],
 ], widths=[40, 60])
 g.callout('DID YOU KNOW?', [
     'A video game redraws the screen about 60 times every second. It does this with a loop that runs the whole time you play. Without loops, a game would need millions of copies of the same instructions.'])
@@ -92,11 +96,11 @@ g.callout('BEFORE YOU FINISH', checklist=[
     'Warm-up: Question 1 is answered.',
     'Part 1: Question 2 has a pattern and a loop for all four routes, and you opened the check.',
     'Part 2: Question 3 has both versions of the Staircase route and the website message.',
-    'Part 3: Question 4 has your Big Steps loop and the website message.',
+    'Part 3: Question 4 has your highest Blockly Maze level and a screenshot of your level 5 blocks.',
     'Wrap Up: Question 5 compares fixing a loop with fixing the long version.'])
 
 g.callout('DONE EARLY?', [
-    'In Test Your Route, choose <b>Practice 3 — Through the gap</b>. Can you reach the goal using at least one loop? Write your route below.'])
-g.response('My Practice 3 route with a loop… Website message…')
+    'In Test Your Route on the Lesson 4 page, choose <b>Loop 2 — Big steps</b>. Find the pattern and solve it with one loop. Then keep going in Blockly Games Maze: how far can you get?'])
+g.response('My Big Steps loop… Website message… Highest Blockly level…')
 
 g.build('g6-u2-l4')
