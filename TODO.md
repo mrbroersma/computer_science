@@ -6,7 +6,7 @@ Last updated 2026-12-04. Work through the phases in order. Grade 6 comes first. 
 
 - [ ] **Where is Grade 6 right now?** Program Your Partner (Unit 2, Lesson 1) ran on Dec 3. The overview puts Unit 2 in weeks 5–10. Decide whether to compress Units 2–5 for the rest of this year or to carry Unit 1 (Digital Launch) into next year.
 - [ ] **When does the next Grade 8 cohort start?** If the Semester 2 cohort starts in January, its first unit has to be ready before Grade 7 work. That could move Grade 8 Unit 1 ahead of Phase 4.
-- [ ] **Hosting for cs.dmcsemail.org.** Use the same setup as CFDA (GitHub repo, then the published site). This folder is not a git repository yet, but the workflow in changes.md assumes it is.
+- [x] **Hosting for cs.dmcsemail.org.** Repo `mrbroersma/computer_science`; this folder is the repo. A GitHub Actions workflow publishes `General/website` on every push (set up 2026-12-04).
 
 ---
 
@@ -52,10 +52,10 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 
 ## Phase 1: Foundation for the hub site
 
-- [ ] Run `git init`, create the GitHub repo, and push the current site (matching CFDA's repo setup).
+- [x] Repo connected: this folder is `mrbroersma/computer_science`, pushing from this ThinkPad over SSH.
 - [ ] Restyle the site to match CFDA's design (layout, lesson page pattern, guide button, class plan, self-checks, before-you-finish checklist). Remove the leftover Codex-built style.
 - [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
-- [ ] Set up hosting and DNS for cs.dmcsemail.org and verify that the published site loads.
+- [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
 - [ ] Rebuild `General/website/curriculum.js` from the course overviews. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
 - [ ] Keep the existing guide keys (`g6-q2-l1`, `g6-q2-l2`) unchanged so existing student copies still reopen. Choose a key scheme for new lessons (for example `g6u2l3`) and record it in the README.
 - [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.

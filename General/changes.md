@@ -61,9 +61,15 @@
 
 - Deployed with clasp as version 3, then version 4: deleting a copy or a lesson folder in Drive is now safe. The script checks that a remembered copy still exists, and makes a new copy or folder when one was deleted.
 
+## 2026-12-04 · Repo and publishing
+
+- Made the whole `cs_website` folder the `mrbroersma/computer_science` repo, organized into grade folders, `CFDA` and `General`. The old history is kept.
+- The site now publishes from `General/website` through a GitHub Actions workflow (`.github/workflows/pages.yml`). Pages source is set to GitHub Actions. PDFs, zips and Word files stay out of the public repo.
+
 ## Workflow
 
-1. Make and preview site changes locally.
+1. Make and preview site changes in `General/website`.
 2. Add a dated entry here describing the user-facing change and any setup or verification details someone needs later.
-3. Commit the site files and this log together, then push to GitHub.
-4. Check the published site after deployment when hosting is configured.
+3. Commit and push to `main`. Changes under `General/website` publish to cs.dmcsemail.org within a minute or two.
+4. Check the published site after the Publish website run finishes.
+5. Apps Script changes deploy separately with clasp from `General/apps-script`.
