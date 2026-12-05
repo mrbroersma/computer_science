@@ -57,10 +57,11 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 ## Phase 1: Foundation for the hub site
 
 - [x] Repo connected: this folder is `mrbroersma/computer_science`, pushing from this ThinkPad over SSH.
-- [ ] Restyle the site to match CFDA's design (layout, lesson page pattern, guide button, class plan, self-checks, before-you-finish checklist). Remove the leftover Codex-built style.
+- [x] Restyle the site to match CFDA's design (2026-12-04): CFDA's CSS, header with logo and breadcrumbs, unit colors, lesson page steps. Data now lives in `course.js` and `grades/g6.js`, `grades/g8.js`; `curriculum.js` removed.
+- [ ] Publish a "Website" tab (key, open) from the middle school registry as CSV and put its URL in `STATUS_URL` in `course.js`. Until then every lesson shows "Not open yet". Visit `#/preview` on a teacher Chromebook to see closed lessons.
 - [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
 - [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
-- [ ] Rebuild `General/website/curriculum.js` from the course overviews. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
+- [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
 - [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA keeps `u<unit>l<lesson>`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
 - [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.
 
@@ -104,7 +105,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Arcade Day plan (35–36): game gallery page and peer play sheet
 
 ### Unit 1: Digital Launch (8 meetings; next year's start)
-- [ ] Review the unit overview. Use the typing, Drive and Docs lessons now in curriculum.js
+- [ ] Review the unit overview. Use the typing, Drive and Docs lessons from the old curriculum.js (in git history)
 - [ ] New Student Survival Guide project and rubric
 - [ ] Typing baseline tracker that students revisit all year
 

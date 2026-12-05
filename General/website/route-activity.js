@@ -47,8 +47,9 @@ function routeBoard(challenge) {
 }
 
 function routeActivity() {
-  return `<section class="panel route-activity" aria-labelledby="route-heading">
-    <h2 id="route-heading">Test Your Route</h2>
+  return `<div class="route-activity" aria-labelledby="route-heading">
+    <h3 id="route-heading">Test Your Route</h3>
+    <p>Your guide tells you when to use this. Type your commands, run the route and copy the result message into your guide.</p>
     <label for="route-challenge">Choose a route</label>
     <select id="route-challenge">
       ${routeChallenges.map((challenge, index) => `<option value="${index}">${challenge.name}</option>`).join("")}
@@ -61,13 +62,13 @@ function routeActivity() {
         <p id="route-help">Use UP, DOWN, LEFT, and RIGHT. Separate commands with spaces, commas, or a new line.</p>
         <textarea id="route-commands" rows="4" maxlength="500" aria-describedby="route-help" spellcheck="false"></textarea>
         <div class="route-buttons">
-          <button class="button" type="submit">Run route</button>
-          <button class="button route-reset" type="button">Reset robot</button>
+          <button class="btn" type="submit">Run route</button>
+          <button class="btn ghost route-reset" type="button">Reset robot</button>
         </div>
         <p class="route-status" role="status">Robot at A5.</p>
       </form>
     </div>
-  </section>`;
+  </div>`;
 }
 
 function connectRouteActivity(panel) {
@@ -145,3 +146,8 @@ function connectRouteActivity(panel) {
   selector.addEventListener("change", loadChallenge);
   loadChallenge();
 }
+
+// Interactive tools a lesson can show with extra: '<name>' (see grades/g6.js).
+const EXTRAS = {
+  route: { html: routeActivity, connect: root => connectRouteActivity(root.querySelector(".route-activity")) }
+};

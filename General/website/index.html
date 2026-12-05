@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Computer science lessons for grades 6–8 at DeMotte Christian Schools.">
-  <title>Computer Science | DeMotte Christian Schools</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="curriculum.js" defer></script>
-  <script src="route-activity.js" defer></script>
-  <script src="site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer science lessons for grades 6 to 8 at DeMotte Christian Middle School.">
+<title>Computer Science · DeMotte Christian Middle School</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="top">
-    <div class="wrap masthead">
-      <a href="#/" aria-label="Computer Science home"><img src="assets/middle-school-white.png" alt="DeMotte Christian Middle School"></a>
-      <span>Computer Science</span>
-    </div>
-  </header>
-  <main class="wrap" id="content" tabindex="-1"></main>
-  <footer class="wrap">DeMotte Christian Middle School</footer>
-  <noscript>Enable JavaScript to browse the lessons.</noscript>
+<a class="skip" href="#app" onclick="document.getElementById('app').focus();return false">Skip to content</a>
+<header class="top"><div class="in"><a class="logo" href="#/" aria-label="Computer Science home"><img src="assets/ms-logo-white.png" alt="DeMotte Christian Middle School"></a><nav class="crumbs" aria-label="You are here"><ol id="crumbs"></ol></nav></div></header>
+<main id="app" tabindex="-1"></main>
+<footer id="foot"></footer>
+<noscript><p style="max-width:960px;margin:0 auto;padding:16px">Turn on JavaScript to see the lessons.</p></noscript>
+<script src="course.js"></script>
+<script src="grades/g6.js"></script>
+<script src="grades/g8.js"></script>
+<script src="route-activity.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

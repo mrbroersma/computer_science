@@ -47,7 +47,7 @@ From Apps Script, run `listMyClassroomCourses` as the deploying teacher and view
 1. Create a standalone Apps Script project while signed in to the school account. Add `Code.gs`, `Admin.html` (File → New → HTML, name it `Admin`), and the manifest. Keep the Advanced Drive and Classroom services enabled.
 2. In Project Settings, set script properties `REGISTRY_ID`, `STUDENT_WORK_FOLDER_ID`, `SCHOOL_DOMAIN` (for example, `dmcsemail.org`), and `TERM` (the school-year folder name, exactly `2026–27` for the current setup). Set `SEMESTER` to `1` or `2`; semester courses (Grade 8, and CFDA later) use it. The older name `GRADE_8_SEMESTER` still works. Optionally set `TEACHER_EMAIL` if the teacher is different from the deploying account. Use a restricted student-work folder where students do not inherit access to each other's files. The deploying account needs permission to copy the templates, create files in the destination, and share individual copies.
 3. Deploy as a web app that executes as the deploying account with domain-only access. After any code change, use **Deploy → Manage deployments → Edit → New version** so the live URL runs the new code. The URL stays the same.
-4. Set `guideWebAppUrl` in `General/website/curriculum.js` to the deployed `/exec` URL. Add lessons by setting their `guideKey` and creating matching registry rows.
+4. Set `SCRIPT_URL` in `General/website/course.js` to the deployed `/exec` URL. Add lessons in `General/website/grades/g<N>.js` with a `key` that matches a registry row.
 
 ## Teacher page and Prepare copies
 

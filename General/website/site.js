@@ -1,140 +1,207 @@
-"use strict";
+// Pages for cs.dmcsemail.org. Same layout as the CFDA site: Home › Grade › Unit › Lesson.
+// Addresses: #/ · #/g6 · #/g6/u2 · #/g6/u2/l1. Visit #/preview on a teacher Chromebook to see lessons before they open.
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  SITE.grades.sort((a, b) => a.n - b.n);
 
-const content = document.querySelector("#content");
-const homeTitle = "Computer Science | DeMotte Christian Schools";
-const gradePath = grade => "#/grade-" + grade.number;
-const unitPath = (grade, unit) => gradePath(grade) + "/" + unit.id;
-const topicTitle = topic => typeof topic === "string" ? topic : topic.title;
-const topicId = topic => topicTitle(topic).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const preview = () => store.get('csPreview') === '1';
 
-function breadcrumbs(parents, current) {
-  const links = [["Home", "#/"], ...parents];
-  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>
-    ${links.map(([name, href]) => `<li><a href="${href}">${name}</a></li>`).join("")}
-    <li aria-current="page">${current}</li>
-  </ol></nav>`;
-}
-
-function heading(label, title, description = "") {
-  return `<div class="page-heading"><p class="label">${label}</p><h1>${title}</h1>
-    ${description ? `<p class="intro">${description}</p>` : ""}</div>`;
-}
-
-function home() {
-  return `<section class="hero">
-    <div class="hero-copy">
-      <p class="label">DeMotte Christian Middle School</p>
-      <h1>Computer<br>Science<span>.</span></h1>
-      <p>Find your lessons, assignments, and activity guides.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="code-window">
-        <div class="window-bar"><i></i><i></i><i></i></div>
-        <div class="code-lines"><i></i><i></i><i></i><i></i></div>
-        <span>{ }</span>
-      </div>
-    </div>
-  </section>
-  <section class="chooser" aria-labelledby="choose-grade">
-    <h2 id="choose-grade">Choose your grade</h2>
-    <div class="grade-grid">
-      ${grades.map(grade => `<article class="grade-card grade-${grade.number}">
-        <p class="label">Grade ${grade.number}</p>
-        <h3>${grade.title}</h3><p>${grade.summary}</p>
-        <a class="button" href="${gradePath(grade)}">Open Grade ${grade.number}</a>
-      </article>`).join("")}
-      <article class="grade-card">
-        <p class="label">Grade 9</p>
-        <h3>CFDA</h3>
-        <p>Computing Foundations for a Digital Age</p>
-        <a class="button" href="https://cfda.dmcsemail.org/">Open CFDA</a>
-      </article>
-    </div>
-  </section>`;
-}
-
-function gradePage(grade) {
-  return breadcrumbs([], "Grade " + grade.number)
-    + heading("Grade " + grade.number, grade.title, grade.summary)
-    + `<h2>Units</h2><ol class="rows">${grade.units.map((unit, index) => `<li>
-      <a href="${unitPath(grade, unit)}"><span class="label">Unit ${index + 1}</span>
-        <strong>${unit.title}</strong><span class="meta">${unit.topics.length} lessons</span></a>
-    </li>`).join("")}</ol>`;
-}
-
-function unitPage(grade, unit) {
-  return breadcrumbs([["Grade " + grade.number, gradePath(grade)]], unit.title)
-    + heading(`Unit ${grade.units.indexOf(unit) + 1}`, unit.title, unit.summary)
-    + `<h2>Lessons</h2><ol class="rows">${unit.topics.map((topic, index) => {
-      const status = [topic.assessment, topic.plan ? "" : "Planned"].filter(Boolean).join(" · ");
-      return `<li>
-      <a href="${unitPath(grade, unit)}/${topicId(topic)}"><span class="label">Lesson ${index + 1}</span>
-        <strong>${topicTitle(topic)}</strong>${status ? `<span class="meta">${status}</span>` : ""}</a>
-    </li>`;
-    }).join("")}</ol>`;
-}
-
-function lessonPage(grade, unit, topic) {
-  const parents = [["Grade " + grade.number, gradePath(grade)], [unit.title, unitPath(grade, unit)]];
-  const title = topicTitle(topic);
-  const header = breadcrumbs(parents, title)
-    + heading(unit.title, title, topic.question ?? topic.summary);
-  if (!topic.plan) {
-    return header + '<p class="panel">This lesson is planned. Directions and materials will be added here.</p>';
+  // Breadcrumbs: each part is [short label, long label (hidden on small screens), link]. The last part is the current page.
+  function crumbs(parts) {
+    const all = [['CS', '', '#/']].concat(parts);
+    document.getElementById('crumbs').innerHTML = all.map((p, i) => {
+      const label = esc(p[0]) + (p[1] ? `<span class="long">: ${esc(p[1])}</span>` : '');
+      return i === all.length - 1 && all.length > 1
+        ? `<li><span aria-current="page">${label}</span></li>`
+        : `<li><a href="${p[2]}">${label}</a></li>`;
+    }).join('');
   }
-  const guide = topic.guideKey && guideWebAppUrl
-    ? `<p class="guide-link"><a class="button" href="${guideWebAppUrl}?a=${encodeURIComponent(topic.guideKey)}" target="_blank" rel="noopener">Open my activity guide</a></p>`
-    : "";
-  return header + `${guide}
-  ${topic.routeActivity ? routeActivity() : ""}
-  <div class="lesson-grid">
-    <section class="panel"><h2>Work through the lesson</h2><ol class="steps">
-      ${topic.plan.map(([name, instructions]) => `<li><strong>${name}</strong><p>${instructions}</p></li>`).join("")}
-    </ol></section>
-    <div>
-      <section class="panel"><h2>Check your understanding</h2><p>${topic.check}</p>
-        <details><summary>${topic.checkName ?? "Show answer"}</summary><p>${topic.answer}</p></details>
-      </section>
-      <section class="panel"><h2>Before you finish</h2><ul class="finish">${topic.finish.map(item => `<li>${item}</li>`).join("")}</ul></section>
-    </div>
-  </div><p class="meta">Indiana standards practiced · ${topic.standards.join(", ")}</p>`;
-}
 
-function render(moveFocus = false) {
-  const hash = location.hash;
-  if (hash === "#content" && content.firstElementChild) return;
-  const parts = hash.slice(2).split("/");
-  const grade = grades.find(item => parts[0] === "grade-" + item.number);
-  let unit = grade?.units.find(item => parts[1] === item.id);
-  const matchesTopic = item => parts[2] === topicId(item) || parts[2] === item.legacySlug;
-  let topic = parts[2] && unit?.topics.find(matchesTopic);
-  if (!topic && parts[2] && unit) {
-    const matchesMovedTopic = item => item.legacyUnit === parts[1] && matchesTopic(item);
-    const destination = grade.units.find(candidate => candidate.topics.some(matchesMovedTopic));
-    if (destination) {
-      unit = destination;
-      topic = unit.topics.find(matchesMovedTopic);
+  // Which lessons are open, from the registry's published "Website" tab (STATUS_URL in course.js).
+  // No STATUS_URL: nothing is open. Sheet unreachable: show everything that's built, like CFDA.
+  let OPEN = {};
+  async function loadStatus() {
+    if (!STATUS_URL) return;
+    try {
+      const r = await fetch(STATUS_URL + (STATUS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) { OPEN = null; return; }
+      const map = {};
+      (await r.text()).split(/\r?\n/).slice(1).forEach(line => {
+        const [key, open] = line.split(',').map(x => x.replace(/"/g, '').trim());
+        if (key) map[key.toLowerCase()] = (open || '').toUpperCase() === 'TRUE';
+      });
+      OPEN = map;
+    } catch (e) { OPEN = null; }
+  }
+  const isOpen = key => preview() || OPEN === null || OPEN[String(key).toLowerCase()] === true;
+  const statusOf = l => l.status === 'soon' ? 'soon' : (isOpen(l.key) ? l.status : 'closed');
+  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
+
+  function theme(u) {
+    const c = (u && THEMES[u.theme]) || { main: '#0048B0', light: '#E6EEF9', dark: '#0B1F44' };
+    const r = document.documentElement.style;
+    r.setProperty('--main', c.main); r.setProperty('--light', c.light); r.setProperty('--dark', c.dark);
+  }
+  const unitStyle = u => { const c = THEMES[u.theme]; return c ? `style="--main:${c.main};--light:${c.light}"` : ''; };
+  const g = n => '#/g' + n;
+
+  function previewNote() {
+    return preview() ? `<div class="note">Preview mode is on for this Chromebook, so lessons show before they open. <a href="#/preview">Turn it off</a></div>` : '';
+  }
+
+  function home() {
+    theme(null); crumbs([]);
+    document.title = SITE.title + ' · ' + SITE.school;
+    const row = gr => `<li><a href="${g(gr.n)}"><span class="n">${gr.n}</span><span class="t"><b>${esc(gr.title)}</b>
+      <span class="small">${esc(gr.question)}</span><span class="small proj">${esc(gr.facts)}</span></span></a></li>`;
+    const soon = SITE.soon.filter(s => !SITE.grades.some(gr => gr.n === s.n)).map(s => ({ ...s, soon: true }));
+    const rows = SITE.grades.concat(soon).sort((a, b) => a.n - b.n).map(gr => gr.soon
+      ? `<li><span class="off"><span class="n">${gr.n}</span><span class="t"><b>${esc(gr.title)}</b><span class="small">${esc(gr.text)}</span></span><span class="pill soon">Coming soon</span></span></li>`
+      : row(gr)).join('');
+    app.innerHTML = `
+      <div class="hero home"><img src="assets/ms-logo-white.png" alt="DeMotte Christian Middle School">
+        <div class="words"><h1>${esc(SITE.title)}</h1>
+        <div class="q">Pick your grade, then your unit and today’s lesson. Each lesson page tells you exactly what to do.</div></div></div>
+      ${previewNote()}
+      <h2>Middle school</h2>
+      <ul class="lessons units">${rows}</ul>
+      <h2>High school</h2>
+      <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">9</span><span class="t"><b>${esc(SITE.cfda.title)} ↗</b>
+        <span class="small">${esc(SITE.cfda.text)}</span></span></a></li></ul>`;
+  }
+
+  function grade(gr) {
+    theme(null); crumbs([['Grade ' + gr.n, '', g(gr.n)]]);
+    document.title = gr.title;
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Grade ${gr.n}</div><h1>${esc(gr.title)}</h1><div class="q">${esc(gr.question)}</div></div>
+      ${previewNote()}
+      <div class="card"><p class="eyebrow" style="color:var(--main)">${esc(gr.facts)}</p>${gr.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      <h2>Units</h2>
+      <ul class="lessons units">${gr.units.map(u => `
+        <li><a href="${g(gr.n)}/u${u.n}" ${unitStyle(u)}><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
+        <span class="small">${esc(u.question)}</span><span class="small proj">${[u.project ? 'Project: ' + u.project.title : '', u.length].filter(Boolean).map(esc).join(' · ')}</span></span></a></li>`).join('')}
+      </ul>
+      <h2>How your grade works</h2>
+      <table><tr><th>Category</th><th>Weight</th><th>What counts</th></tr>
+        ${gr.grading.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>
+      <h2>What you need</h2>
+      <ul class="finish">${gr.needs.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+      <h2>Using AI in this class</h2>
+      <div class="note">${esc(gr.ai)}</div>`;
+  }
+
+  function unit(gr, u) {
+    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, `${g(gr.n)}/u${u.n}`]]);
+    document.title = `Grade ${gr.n} Unit ${u.n}: ${u.title}`;
+    const pill = l => ({
+      ready: '<span class="pill ready">Ready</span>',
+      teacher: '<span class="pill teacher">With your teacher</span>',
+      closed: '<span class="pill closed">Not open yet</span>',
+      soon: '<span class="pill soon">Coming soon</span>'
+    })[statusOf(l)];
+    const p = u.project;
+    const projOpen = p && p.status !== 'soon' && isOpen(p.key);
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>${esc(u.title)}</h1><div class="q">${esc(u.question)}</div></div>
+      ${previewNote()}
+      <p>${esc(u.blurb)}</p>
+      ${p ? `<div class="card step"><div class="num">★</div><div><h3>Unit project: ${esc(p.title)}</h3>
+        <p class="small">${esc(p.text)}</p>
+        ${projOpen ? `<a class="btn ghost" href="${startUrl(p.key)}" target="_blank" rel="noopener">Open my project guide</a>`
+                   : `<span class="locked">${p.status === 'soon' ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
+      <h2>Lessons</h2>
+      ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
+      <ul class="lessons">${u.lessons.map(l => {
+        const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
+        const st = statusOf(l);
+        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="${g(gr.n)}/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
+      }).join('')}</ul>
+      <p><a href="${g(gr.n)}">← All Grade ${gr.n} units</a></p>`;
+  }
+
+  function lesson(gr, u, l) {
+    const base = `${g(gr.n)}/u${u.n}`;
+    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Lesson ' + l.n, l.title, `${base}/l${l.n}`]]);
+    document.title = `Lesson ${l.n}: ${l.title}`;
+    const plan = l.plan || [];
+    const timed = plan.length && plan.every(p => p[1] != null);
+    const total = plan.reduce((a, p) => a + (p[1] || 0), 0);
+    const checks = (l.checks || []).map((c, i) => `
+      <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
+        <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
+        <button class="btn" data-show="${i}">Yes, show me</button></div>
+        <div class="answer" id="a${i}" hidden>${c.html}</div></details>`).join('');
+    let step = 1;
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n} · Lesson ${l.n}${l.status === 'teacher' ? ' · With your teacher' : ''}</div>
+      <h1>${esc(l.title)}</h1>${l.q ? `<div class="q">${esc(l.q)}</div>` : ''}</div>
+      ${previewNote()}
+      ${l.status === 'teacher' ? `<div class="note">Your teacher runs today’s lesson. Open your guide and follow along.</div>` : ''}
+
+      <div class="card step"><div class="num">${step++}</div><div>
+        <h3>Sit with your partner and open your guide</h3>
+        <p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>
+        <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
+        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>
+      </div></div>
+
+      ${plan.length ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>Work through the guide in order</h3>
+        <p>Partner A reads each step out loud. Partner B keeps time. Switch at each Part.</p>
+        <table class="plan"><tr><th>Part</th>${timed ? '<th>Time</th>' : ''}</tr>
+        ${plan.map(p => `<tr><td>${esc(p[0])}</td>${timed ? `<td>${p[1]} min</td>` : ''}</tr>`).join('')}
+        ${timed ? `<tr><td><b>Total</b></td><td><b>${total} min</b></td></tr>` : ''}</table>
+        <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
+      </div></div>` : ''}
+
+      ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}
+
+      ${checks ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>Check your answers</h3>
+        <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
+        ${checks}</div></div>` : ''}
+
+      ${l.finish ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
+
+      <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
+    app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('g' + b.dataset.show).hidden = true;
+      document.getElementById('a' + b.dataset.show).hidden = false;
+    }));
+    if (l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra]) EXTRAS[l.extra].connect(app);
+  }
+
+  function route() {
+    const h = location.hash;
+    if (h === '#/preview') {
+      store.set('csPreview', preview() ? null : '1');
+      location.replace('#/');
+      return;
     }
-  }
-  const title = topic ? topicTitle(topic) : unit?.title ?? (grade ? "Grade " + grade.number : "");
-  document.title = title ? title + " | " + homeTitle : homeTitle;
-
-  const unavailable = '<div class="page-heading"><h1>Page unavailable</h1><a href="#/">Return to Computer Science</a></div>';
-  if (!hash || hash === "#/" || hash === "#content") content.innerHTML = home();
-  else if (!hash.startsWith("#/")) content.innerHTML = unavailable;
-  else if (topic && parts.length === 3) content.innerHTML = lessonPage(grade, unit, topic);
-  else if (unit && parts.length === 2) content.innerHTML = unitPage(grade, unit);
-  else if (grade && parts.length === 1) content.innerHTML = gradePage(grade);
-  else content.innerHTML = unavailable;
-
-  const route = content.querySelector(".route-activity");
-  if (route) connectRouteActivity(route);
-
-  if (moveFocus) {
-    content.focus({ preventScroll: true });
+    // Old addresses from the first version of the site (#/grade-6/...) go to the grade page.
+    const old = h.match(/^#\/grade-(\d)/);
+    if (old) { location.replace('#/g' + old[1]); return; }
+    const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/l(\d+))?)?\/?$/);
+    const gr = m && SITE.grades.find(x => x.n === +m[1]);
+    const u = gr && m[2] && gr.units.find(x => x.n === +m[2]);
+    const l = u && m[3] && u.lessons.find(x => x.n === +m[3]);
+    if (!gr) home();
+    else if (!m[2] || !u) grade(gr);
+    else if (l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher')) lesson(gr, u, l);
+    else unit(gr, u);
     window.scrollTo(0, 0);
   }
-}
 
-render();
-window.addEventListener("hashchange", () => render(true));
+  document.getElementById('foot').textContent = SITE.title + ' · ' + SITE.school;
+  window.addEventListener('hashchange', route);
+  loadStatus().then(route);
+})();
