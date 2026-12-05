@@ -4,14 +4,15 @@ One school-owned Apps Script deployment and one private registry spreadsheet ser
 
 ## Private spreadsheet
 
-Create these tabs with the headers shown. Headers are matched by name, so column order doesn't matter. Do not publish the spreadsheet or share it with students.
+Create these tabs with the headers shown. Headers are matched by name, so column order doesn't matter. Do not share the spreadsheet with students or publish it, except for the Website tab (see below).
 
 | Tab | Header row |
 | --- | --- |
 | Courses | Course, Name, Folder, Semesters, Classroom, Classroom S2 |
-| Assignments | Key, Course, Unit, Lesson, Title, TemplateId, Mode, Open |
+| Assignments | Key, Course, Unit, Lesson, Title, TemplateId, Open, Mode |
 | Roster | Email, Name, Course, Semester |
 | Copies | Term, Key, Email, FileId |
+| Website | key, open (filled by a formula; see below) |
 
 **Courses**: one row per course.
 
@@ -28,15 +29,23 @@ Create these tabs with the headers shown. Headers are matched by name, so column
 
 **Assignments**: one row per guide.
 
-| Key | Course | Unit | Lesson | Title | TemplateId | Mode | Open |
+| Key | Course | Unit | Lesson | Title | TemplateId | Open | Mode |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| g6-u2-l1 | 6 | 2 | 1 | Program Your Partner | master Doc ID | solo | TRUE |
+| g6-u2-l1 | 6 | 2 | 1 | Program Your Partner | master Doc ID | TRUE | solo |
 
-Name keys `g<grade>-u<unit>-l<lesson>`, like `g6-u2-l3`. Keep keys unique across all courses, stable once students have copies, and lowercase. Mode is `solo` (or blank). `group` is reserved for CFDA's group guides, which move over in the summer; until then, group rows are listed but can't be opened or prepared. Use a checkbox or the literal TRUE in Open to allow new copies. Closing a guide blocks new copies, but students can still reopen their existing work for the current term. An older registry with a **Grade** column in place of **Course** still works.
+Name keys `<course>-u<unit>-l<lesson>`: `g6-u2-l3` for Grade 6, and `cfda-u1-l1` for CFDA once it moves over. A unit project has no lesson number: key `g8-u1-project`, Lesson left blank. It sorts after the unit's lessons on the teacher page and gets its own folder named after its Title. Keep keys unique across all courses, stable once students have copies, and lowercase. Mode is `solo` (or blank). `group` is reserved for CFDA's group guides, which move over in the summer; until then, group rows are listed but can't be opened or prepared. Use a checkbox or the literal TRUE in Open to allow new copies. Closing a guide blocks new copies, but students can still reopen their existing work for the current term. An older registry with a **Grade** column in place of **Course** still works.
 
 **Roster**: only for courses without Classroom IDs. One row per student per course. Fill Semester (1 or 2) only for semester courses. A Grade column works in place of Course.
 
 **Copies**: start with headers only. The script adds a row for every copy as your record. Reopening uses the key stored on each copy, not this tab.
+
+**Website**: tells cs.dmcsemail.org which lessons are open. It has the same format as CFDA's Website tab, so the CFDA site can read it after the move. Row 1 is `key | open | | note`. A2 holds one formula, and the script never reads this tab:
+
+```
+=IFERROR(FILTER({LOWER(Assignments!A2:A), IF(UPPER(TO_TEXT(Assignments!G2:G))="TRUE","TRUE","FALSE")}, Assignments!A2:A<>""))
+```
+
+It assumes Key is column A and Open is column G of Assignments; fix the formula if you move those columns. Publish **only this tab** to the web as CSV (File › Share › Publish to web) and put the link in `STATUS_URL` in `General/website/course.js`. Publishing one tab doesn't expose the rest of the spreadsheet.
 
 ## Use Google Classroom for the roster
 
@@ -75,7 +84,9 @@ The template stays in the lesson's planning folder. Student copies go under Stud
 
 Built for a new school year, so 2026–27 CFDA copies don't need to reopen in the combined script.
 
-1. Add a Courses row: `CFDA | CFDA | CFDA | TRUE | Semester 1 IDs | Semester 2 IDs`.
-2. Copy CFDA's Registry rows into Assignments with Course `CFDA`, its `short` name as Title, and its `mode` as Mode.
-3. Port CFDA's extra features into this script: group copies (Group.html), Claude review grading and the grade box, Classroom draft grades, and quizzes. Grading reads copies by `csKey`, `csTerm` and `m0…m3`.
-4. Point cfda.dmcsemail.org's Start links at this web app URL (`?a=<key>`), test with a student account, then retire the old CFDA deployment.
+1. Add a Courses row: `cfda | CFDA | CFDA | TRUE | Semester 1 IDs | Semester 2 IDs`. Course code `cfda` was chosen 2026-12-04.
+2. Copy CFDA's Registry rows into Assignments with Course `cfda`, its `short` name as Title, and its `mode` as Mode. Rename keys to the shared scheme: `u1l1` → `cfda-u1-l1`, `u1project` → `cfda-u1-project`, `exam` → `cfda-exam`. A new school year means no old copies depend on the old keys.
+3. Update the keys in CFDA's site (`units/*.js`, `quizzes.js`, `exam.js`) to match. Point its `SCRIPT_URL` at this web app and its `STATUS_URL` at this registry's published Website tab.
+4. Open and close CFDA lessons on the teacher page, not with the Unit tab checkboxes in CFDA's registry.
+5. Port CFDA's extra features into this script: group copies (Group.html), Claude review grading and the grade box, Classroom draft grades, and quizzes. Grading reads copies by `csKey`, `csTerm` and `m0…m3`. Point the CFDA lesson review skill at this registry's Claude Review tab.
+6. Test with a student account, then retire the old CFDA deployment.

@@ -58,7 +58,8 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 
 - [x] Repo connected: this folder is `mrbroersma/computer_science`, pushing from this ThinkPad over SSH.
 - [x] Restyle the site to match CFDA's design (2026-12-04): CFDA's CSS, header with logo and breadcrumbs, unit colors, lesson page steps. Data now lives in `course.js` and `grades/g6.js`, `grades/g8.js`; `curriculum.js` removed.
-- [ ] Publish a "Website" tab (key, open) from the middle school registry as CSV and put its URL in `STATUS_URL` in `course.js`. Until then every lesson shows "Not open yet". Visit `#/preview` on a teacher Chromebook to see closed lessons.
+- [x] Website tab (key, open) added to the middle school registry, CFDA's format, filled by a formula (2026-12-04)
+- [ ] **You:** publish only the Website tab as CSV (File › Share › Publish to web); then put its URL in `STATUS_URL` in `course.js`. Until then every lesson shows "Not open yet". Visit `#/preview` on a teacher Chromebook to see closed lessons.
 - [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
 - [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
 - [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
