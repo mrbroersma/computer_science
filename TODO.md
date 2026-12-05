@@ -8,8 +8,8 @@ Last updated 2026-12-04. **Deadline: early January 2027.** Grade 6 (starting at 
 - [x] **Grade 8** Semester 2 cohort starts in January on the new system. Units 2 and 3 use Code.org AI Discoveries units (AI and Machine Learning Ch. 1; Creating Apps with Devices on micro:bit). Unit 1 Function Library is ours.
 - [x] **Grade 7**: on hold; build nothing unless asked. (Possible later swap: Unit 5 → AI Discoveries "The Design Process".)
 - [x] **Hosting for cs.dmcsemail.org.** Repo `mrbroersma/computer_science`; this folder is the repo. A GitHub Actions workflow publishes `General/website` on every push (set up 2026-12-04).
-- [ ] **Grade 6 compression**: choose how Units 2–5 shrink from ~62 meetings to ~36.
-- [ ] **First class dates** in January for Grade 6 and Grade 8.
+- [x] **Grade 6 compression (Option B, this semester)**: U2 9 · U3 11 · U4 Pixels folded into U5 as 3 lessons · U5 14 · Arcade Day 2 = 36 meetings. Next year runs the full overview.
+- [x] **Start**: week of Jan 4, 2027 for Grades 6 and 8. No date-by-date pacing needed, just a ready sequence.
 
 ---
 
