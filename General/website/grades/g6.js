@@ -37,17 +37,17 @@ SITE.grades.push({
         {
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', extra: 'route',
           q: 'How do you write instructions a robot can follow exactly?',
-          plan: ['Warm-up and reading', 'Part 1: Write and test a route', 'Part 2: Swap two commands', 'Part 3: Turn the corner', 'Wrap up'],
+          plan: ['Warm-up: Go to the Door', 'Read This First: Commands and Order', 'Part 1: Write and Test a Route', 'Part 2: Find the Bug', 'Part 3: Turn the Corner', 'Wrap Up'],
           checks: [{
             label: 'Check: Test Your Directions', when: 'after Question 3',
             html: '<p>Command 2, UP, tries to move from B5 onto the blocked square B4. Swap commands 2 and 3.</p><p>The fixed route is <b>RIGHT, RIGHT, UP, RIGHT, RIGHT, UP, UP</b>. It avoids B4 and ends at E2.</p>'
           }],
           finish: [
-            'Question 1 has a more precise instruction.',
-            'Question 2 has your commands, your partner’s ending square and the website’s result message.',
-            'Question 3 has both website messages and explains the swap.',
-            'Question 4 has your Practice 1 commands and the final result message.',
-            'Question 5 explains why the order mattered.'
+            'Warm-up: Question 1 has a more precise instruction.',
+            'Part 1: Question 2 has your commands, where your partner said the robot stopped, and the website message.',
+            'Part 2: Question 3 has both website messages and the two steps you swapped, and you opened the check.',
+            'Part 3: Question 4 has your Practice 1 commands and the final website message.',
+            'Wrap Up: Question 5 uses a square from the grid.'
           ]
         },
         {

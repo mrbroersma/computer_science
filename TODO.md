@@ -64,6 +64,7 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 - [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
 - [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized.
 - [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA becomes `cfda-u<unit>-l<lesson>` when it moves over in summer 2027; projects are `<course>-u<unit>-project`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
+- [x] Guide format: `General/AG_design.md` rewritten to CFDA's format (no times), with `General/guide_template.html` and a template Doc in the course overview folder (2026-12-04).
 - [x] Middle school registry: Settings (school year, semester; script v6 reads it), Courses, Assignments, Roster, Copies, Website (2026-12-04). Log and Grades tabs come with the grading work.
 
 ## Phase 2: Grade 6 (ready for January, starting Unit 2)
@@ -74,7 +75,8 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [x] Unit overview
 - [x] L1 Program Your Partner guide, lesson page, and route tester
 - [x] L2 Draw the Decision guide
-- [ ] Bring Draw the Decision up to the current AG_design.md standard (pageless, 13 pt, objectives, keywords table)
+- [x] Program Your Partner rebuilt in the CFDA format (2026-12-04; `General/guides/g6-u2-l1.py`, registry points to the new Doc)
+- [ ] Rebuild Draw the Decision in the CFDA format
 - [ ] Write the remaining Unit 2 guides from the unit overview
 - [ ] Help Desk Flowchart project guide and rubric
 - [ ] Unit 2 quiz(es) and unit test (Google Forms, as with the CFDA Quiz Bank)

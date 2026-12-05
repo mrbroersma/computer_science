@@ -3,3 +3,6 @@
 *.zip
 *.docx
 .DS_Store
+
+# Built guide HTML (rebuild with python3 -I General/guides/<key>.py)
+General/guides/*.html
