@@ -80,23 +80,33 @@ function doGet(event) {
 
 
 // ===== Settings and registry =====
-// Script properties: REGISTRY_ID, STUDENT_WORK_FOLDER_ID, SCHOOL_DOMAIN, TERM (school year, like 2026–27),
-// SEMESTER (1 or 2, used by semester courses), and optionally TEACHER_EMAIL.
+// Script properties: REGISTRY_ID, STUDENT_WORK_FOLDER_ID, SCHOOL_DOMAIN, and optionally TEACHER_EMAIL.
+// The school year and semester come from the registry's Settings tab (Setting | Value), so the teacher can
+// change them in the sheet. The TERM and SEMESTER script properties are only a fallback for blank cells.
+let settingsMemo_ = null;
 function settings_() {
+  if (settingsMemo_) return settingsMemo_;
   const s = PropertiesService.getScriptProperties().getProperties();
-  if (!s.REGISTRY_ID || !s.STUDENT_WORK_FOLDER_ID || !s.SCHOOL_DOMAIN || !s.TERM) {
-    throw new Error('Set REGISTRY_ID, STUDENT_WORK_FOLDER_ID, SCHOOL_DOMAIN and TERM in Project Settings.');
+  if (!s.REGISTRY_ID || !s.STUDENT_WORK_FOLDER_ID || !s.SCHOOL_DOMAIN) {
+    throw new Error('Set REGISTRY_ID, STUDENT_WORK_FOLDER_ID and SCHOOL_DOMAIN in Project Settings.');
   }
-  s.SEMESTER = s.SEMESTER || s.GRADE_8_SEMESTER || '';    // GRADE_8_SEMESTER is the older name
+  const tab = {};
+  try {
+    rows_('Settings', 60, s.REGISTRY_ID).forEach(row => { tab[row.Setting] = (row.Value || '').replace(/["']/g, '').trim(); });
+  } catch (err) { /* no Settings tab: use the script properties */ }
+  s.TERM = tab['School year'] || s.TERM || '';
+  s.SEMESTER = tab['Semester'] || s.SEMESTER || s.GRADE_8_SEMESTER || '';   // GRADE_8_SEMESTER is the older name
+  if (!s.TERM) throw new Error('Fill in School year on the registry\'s Settings tab.');
+  settingsMemo_ = s;
   return s;
 }
 
 // Rows of a registry tab as objects keyed by header, cached briefly.
-function rows_(name, seconds) {
+function rows_(name, seconds, registryId) {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('tab_' + name);
   if (hit) return JSON.parse(hit);
-  const sheet = SpreadsheetApp.openById(settings_().REGISTRY_ID).getSheetByName(name);
+  const sheet = SpreadsheetApp.openById(registryId || settings_().REGISTRY_ID).getSheetByName(name);
   if (!sheet) throw new Error('Missing sheet: ' + name);
   const [headers, ...values] = sheet.getDataRange().getDisplayValues();
   const rows = values.filter(row => row[0].trim()).map(row =>
@@ -118,7 +128,7 @@ function course_(code) {
   const row = rows_('Courses', REGISTRY_SECONDS).find(r => r.Course.toUpperCase() === String(code).toUpperCase());
   if (!row) throw new Error('Course ' + code + ' is not in the Courses tab.');
   const semesters = String(row.Semesters).toUpperCase() === 'TRUE';
-  if (semesters && !/^[12]$/.test(settings.SEMESTER)) throw new Error('Set the SEMESTER script property to 1 or 2.');
+  if (semesters && !/^[12]$/.test(settings.SEMESTER)) throw new Error('Set Semester to 1 or 2 on the registry\'s Settings tab.');
   const semester = semesters ? settings.SEMESTER : '';
   // Classroom IDs from the Courses tab, or from script properties like CLASSROOM_GRADE_6 and
   // CLASSROOM_GRADE_8_SEMESTER_1 (where earlier versions kept them) when the cell is blank.

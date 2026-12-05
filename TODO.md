@@ -59,12 +59,12 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 - [x] Repo connected: this folder is `mrbroersma/computer_science`, pushing from this ThinkPad over SSH.
 - [x] Restyle the site to match CFDA's design (2026-12-04): CFDA's CSS, header with logo and breadcrumbs, unit colors, lesson page steps. Data now lives in `course.js` and `grades/g6.js`, `grades/g8.js`; `curriculum.js` removed.
 - [x] Website tab (key, open) added to the middle school registry, CFDA's format, filled by a formula (2026-12-04)
-- [x] Website tab published as CSV and set as `STATUS_URL` in `course.js` (2026-12-04). Until then every lesson shows "Not open yet". Visit `#/preview` on a teacher Chromebook to see closed lessons.
-- [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
+- [x] Website tab published as CSV and set as `STATUS_URL` in `course.js` (2026-12-04). Visit `#/preview` on a teacher Chromebook to see closed lessons.
+- [x] Hub home page: Grade 6, Grade 7 (coming soon), Grade 8, and CFDA linking to cfda.dmcsemail.org (built with the restyle).
 - [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
-- [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
-- [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA keeps `u<unit>l<lesson>`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
-- [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.
+- [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized.
+- [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA becomes `cfda-u<unit>-l<lesson>` when it moves over in summer 2027; projects are `<course>-u<unit>-project`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
+- [x] Middle school registry: Settings (school year, semester; script v6 reads it), Courses, Assignments, Roster, Copies, Website (2026-12-04). Log and Grades tabs come with the grading work.
 
 ## Phase 2: Grade 6 (ready for January, starting Unit 2)
 
@@ -112,7 +112,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 
 ### Grade 6 grading and review
 - [ ] Middle school version of the `cfda-lesson-review` skill (percent, comments, flags → Claude Review tab)
-- [ ] Middle school grading page (like CFDA Grading) that writes draft grades to Classroom
+- [ ] Middle school grading page (like CFDA Grading) that writes draft grades to Classroom. Add the registry's Grades and Log tabs with it.
 - [ ] Grade weights from the course overview set up in Classroom
 
 ## Phase 3: Grade 8 (ready for the January cohort; work alongside Phase 2)
@@ -123,13 +123,12 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Unit 1 Function Library: guides and lesson pages (MakeCode micro:bit, 14 meetings)
 - [ ] Unit 2 and Unit 3 unit overviews mapping each meeting to a Code.org lesson, plus our guides that wrap them (warm-up, keywords, evidence of Code.org work, wrap-up)
 - [ ] Fold Code.org "Lesson 0: Intro to App Lab" into the first Code.org meeting
-- [ ] Code.org class section for the cohort; Classroom IDs for Semester 2; set `SEMESTER` to 2
+- [ ] Code.org class section for the cohort; Classroom IDs for Semester 2 in the Courses tab (Classroom S2); set Semester to 2 on the Settings tab
 
 - [x] Meetings: 4 days a week, 45 minutes, about 72 meetings
 - [ ] Decide whether to turn on Gemini for Grade 8 and update the AI policy wording
 - [ ] Unit overviews (CFDA format) from the Grade 8 course overview
 - [ ] Unit 1 guides, pages, quiz and project ready before the cohort's first day
-- [ ] Set the `GRADE_8_SEMESTER` and `CLASSROOM_GRADE_8_SEMESTER_n` script properties
 - [ ] The remaining units, following the Phase 2 checklist
 
 ## Phase 4: Grade 7 (on hold)
@@ -157,5 +156,5 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Make sure existing CFDA copies still reopen (same `cfda` / `term` / user-tag keys) and existing Classroom assignments keep receiving grades
 - [ ] Switch cfda.dmcsemail.org's Start links to the combined web app URL, then retire the old CFDA deployment
 - [ ] Restyle any CFDA pieces you want to change
-- [ ] Term rollover for 2027–28: TERM properties, Settings B1, new Classroom course IDs, roster refresh, and archiving 2026–27 student work
+- [ ] Term rollover for 2027–28: School year on both registries' Settings tabs, new Classroom course IDs, roster refresh, and archiving 2026–27 student work
 - [ ] Review Grade 6 Units 2–5 based on how this year went, and revise the guides before next year

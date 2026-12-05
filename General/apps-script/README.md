@@ -8,11 +8,21 @@ Create these tabs with the headers shown. Headers are matched by name, so column
 
 | Tab | Header row |
 | --- | --- |
+| Settings | Setting, Value, What it does |
 | Courses | Course, Name, Folder, Semesters, Classroom, Classroom S2 |
 | Assignments | Key, Course, Unit, Lesson, Title, TemplateId, Open, Mode |
 | Roster | Email, Name, Course, Semester |
 | Copies | Term, Key, Email, FileId |
 | Website | key, open (filled by a formula; see below) |
+
+**Settings**: the school year and semester, which the teacher changes here instead of in Project Settings. Read within a minute of a change.
+
+| Setting | Value | What it does |
+| --- | --- | --- |
+| School year | 2026-2027 | The year folder in Student Work. Must match the existing folder's name exactly. |
+| Semester | 1 | 1 or 2, for semester courses (Grade 8, and CFDA later) |
+
+Rows below these hold the new-semester and new-year checklists; the script ignores them.
 
 **Courses**: one row per course.
 
@@ -24,7 +34,7 @@ Create these tabs with the headers shown. Headers are matched by name, so column
 
 - **Course** is the short code used in the Assignments and Roster tabs.
 - **Name** is shown on the teacher page. **Folder** is the course folder's name in Student Work. Leave it blank to use Name. Keep `Grade 6` for Grade 6 so existing copies stay in the same folder.
-- **Semesters** is TRUE when a new group of students takes the course each semester. Those courses use the `SEMESTER` script property, get a Semester 1 or Semester 2 folder, and keep separate copies each semester.
+- **Semesters** is TRUE when a new group of students takes the course each semester. Those courses use **Semester** from the Settings tab, get a Semester 1 or Semester 2 folder, and keep separate copies each semester.
 - **Classroom** holds comma-separated Google Classroom course IDs (Semester 1 for semester courses). **Classroom S2** holds Semester 2 IDs. When a cell is blank, the script uses the matching script property from earlier versions (`CLASSROOM_GRADE_6`, `CLASSROOM_GRADE_8_SEMESTER_1`, …). With neither, it uses the Roster tab for that course.
 
 **Assignments**: one row per guide.
@@ -54,7 +64,7 @@ From Apps Script, run `listMyClassroomCourses` as the deploying teacher and view
 ## Deploy
 
 1. Create a standalone Apps Script project while signed in to the school account. Add `Code.gs`, `Admin.html` (File → New → HTML, name it `Admin`), and the manifest. Keep the Advanced Drive and Classroom services enabled.
-2. In Project Settings, set script properties `REGISTRY_ID`, `STUDENT_WORK_FOLDER_ID`, `SCHOOL_DOMAIN` (for example, `dmcsemail.org`), and `TERM` (the school-year folder name, exactly `2026–27` for the current setup). Set `SEMESTER` to `1` or `2`; semester courses (Grade 8, and CFDA later) use it. The older name `GRADE_8_SEMESTER` still works. Optionally set `TEACHER_EMAIL` if the teacher is different from the deploying account. Use a restricted student-work folder where students do not inherit access to each other's files. The deploying account needs permission to copy the templates, create files in the destination, and share individual copies.
+2. In Project Settings, set script properties `REGISTRY_ID`, `STUDENT_WORK_FOLDER_ID`, `SCHOOL_DOMAIN` (for example, `dmcsemail.org`), The school year and semester come from the registry's Settings tab. The `TERM` and `SEMESTER` script properties (and the older `GRADE_8_SEMESTER`) are used only when those cells are blank. Optionally set `TEACHER_EMAIL` if the teacher is different from the deploying account. Use a restricted student-work folder where students do not inherit access to each other's files. The deploying account needs permission to copy the templates, create files in the destination, and share individual copies.
 3. Deploy as a web app that executes as the deploying account with domain-only access. After any code change, use **Deploy → Manage deployments → Edit → New version** so the live URL runs the new code. The URL stays the same.
 4. Set `SCRIPT_URL` in `General/website/course.js` to the deployed `/exec` URL. Add lessons in `General/website/grades/g<N>.js` with a `key` that matches a registry row.
 
