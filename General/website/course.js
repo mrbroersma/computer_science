@@ -5,8 +5,8 @@
 const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzbFMejt0eoHZ5VyjCDg1ZqWB5XvNC8V7-2oOq8iYImcwRpbBEMeIV5jUn0e_Hb8p0l/exec';
 
 // Which lessons are open, as a CSV with columns key,open (the registry's "Website" tab, published to the web).
-// Leave it empty until that tab is published: then every lesson shows "Not open yet".
-const STATUS_URL = '';
+// If it's empty, every lesson shows "Not open yet".
+const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS3Y6aJuPCsq3oookTnhnZ8WrRMWppMpDOjgdkTgL8hQom_gaMC6QbSFi6jKtg7VKR9tTEBIHD56Of2/pub?gid=7001&single=true&output=csv';
 
 // Unit color themes, the same six CFDA uses.
 const THEMES = {
