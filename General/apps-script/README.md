@@ -30,9 +30,9 @@ Create these tabs with the headers shown. Headers are matched by name, so column
 
 | Key | Course | Unit | Lesson | Title | TemplateId | Mode | Open |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| g6-q2-l1 | 6 | 2 | 1 | Program Your Partner | master Doc ID | solo | TRUE |
+| g6-u2-l1 | 6 | 2 | 1 | Program Your Partner | master Doc ID | solo | TRUE |
 
-Keep keys unique across all courses, stable across terms, and lowercase. Mode is `solo` (or blank). `group` is reserved for CFDA's group guides, which move over in the summer; until then, group rows are listed but can't be opened or prepared. Use a checkbox or the literal TRUE in Open to allow new copies. Closing a guide blocks new copies, but students can still reopen their existing work for the current term. An older registry with a **Grade** column in place of **Course** still works.
+Name keys `g<grade>-u<unit>-l<lesson>`, like `g6-u2-l3`. Keep keys unique across all courses, stable once students have copies, and lowercase. Mode is `solo` (or blank). `group` is reserved for CFDA's group guides, which move over in the summer; until then, group rows are listed but can't be opened or prepared. Use a checkbox or the literal TRUE in Open to allow new copies. Closing a guide blocks new copies, but students can still reopen their existing work for the current term. An older registry with a **Grade** column in place of **Course** still works.
 
 **Roster**: only for courses without Classroom IDs. One row per student per course. Fill Semester (1 or 2) only for semester courses. A Grade column works in place of Course.
 

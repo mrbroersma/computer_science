@@ -77,7 +77,7 @@ const grades = [
             title: "Program Your Partner",
 
             question: "How do you write instructions a robot can follow exactly?",
-            guideKey: "g6-q2-l1",
+            guideKey: "g6-u2-l1",
             routeActivity: true,
             plan: [
               ["Warm-up and reading · 7 minutes", "Try the opening question and learn the four commands."],
@@ -96,7 +96,7 @@ const grades = [
             title: "Draw the Decision",
 
             question: "How can a diagram show a choice in an algorithm?",
-            guideKey: "g6-q2-l2",
+            guideKey: "g6-u2-l2",
             plan: [
               ["Start", "Make a list of the steps for choosing an indoor or outdoor recess activity."],
               ["Build", "Draw a flowchart. Start with “Is it raining?” Label the two paths Yes and No. Add an activity and an end point on each path."],

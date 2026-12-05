@@ -57,7 +57,7 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 - [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
 - [x] Hosting and DNS: cs.dmcsemail.org publishes `General/website` through GitHub Actions; verified live 2026-12-04.
 - [ ] Rebuild `General/website/curriculum.js` from the course overviews. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
-- [ ] Keep the existing guide keys (`g6-q2-l1`, `g6-q2-l2`) unchanged so existing student copies still reopen. Choose a key scheme for new lessons (for example `g6u2l3`) and record it in the README.
+- [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA keeps `u<unit>l<lesson>`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
 - [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.
 
 ## Phase 2: Grade 6 (first priority)
