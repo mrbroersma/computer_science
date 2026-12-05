@@ -4,7 +4,7 @@
 //   key     the registry key; the guide button opens SCRIPT_URL?a=<key>
 //   status  'ready' (students run it), 'teacher' (teacher runs it) or 'soon' (not built yet)
 //   q       the lesson's question
-//   plan    [[part, minutes], ...]; minutes may be null
+//   plan    [part, ...]: the guide's parts, in order
 //   checks  [{ label, when, html }]: answers students open after trying on their own
 //   finish  checklist for the end of the lesson
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
@@ -37,7 +37,7 @@ SITE.grades.push({
         {
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', extra: 'route',
           q: 'How do you write instructions a robot can follow exactly?',
-          plan: [['Warm-up and reading', 7], ['Part 1: Write and test a route', 15], ['Part 2: Swap two commands', 9], ['Part 3: Turn the corner', 5], ['Wrap up', 4]],
+          plan: ['Warm-up and reading', 'Part 1: Write and test a route', 'Part 2: Swap two commands', 'Part 3: Turn the corner', 'Wrap up'],
           checks: [{
             label: 'Check: Test Your Directions', when: 'after Question 3',
             html: '<p>Command 2, UP, tries to move from B5 onto the blocked square B4. Swap commands 2 and 3.</p><p>The fixed route is <b>RIGHT, RIGHT, UP, RIGHT, RIGHT, UP, UP</b>. It avoids B4 and ends at E2.</p>'
@@ -53,7 +53,7 @@ SITE.grades.push({
         {
           n: 2, title: 'Draw the Decision', key: 'g6-u2-l2', status: 'ready',
           q: 'How can a diagram show a choice in an algorithm?',
-          plan: [['Start: list the steps for choosing a recess activity', null], ['Build: draw a flowchart that starts with “Is it raining?”', null], ['Test: trace a rainy day and a dry day on a partner’s flowchart', null]],
+          plan: ['Start: list the steps for choosing a recess activity', 'Build: draw a flowchart that starts with “Is it raining?”', 'Test: trace a rainy day and a dry day on a partner’s flowchart'],
           checks: [{
             label: 'Check: Decision paths', when: 'after you draw your flowchart',
             html: '<p>A yes-or-no decision has <b>two labeled paths</b>, one for Yes and one for No. Each path leads to an activity and an end.</p>'

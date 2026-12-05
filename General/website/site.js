@@ -72,7 +72,7 @@
       <h2>Middle school</h2>
       <ul class="lessons units">${rows}</ul>
       <h2>High school</h2>
-      <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">9</span><span class="t"><b>${esc(SITE.cfda.title)} ↗</b>
+      <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">HS</span><span class="t"><b>${esc(SITE.cfda.title)} ↗</b>
         <span class="small">${esc(SITE.cfda.text)}</span></span></a></li></ul>`;
   }
 
@@ -131,8 +131,6 @@
     theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Lesson ' + l.n, l.title, `${base}/l${l.n}`]]);
     document.title = `Lesson ${l.n}: ${l.title}`;
     const plan = l.plan || [];
-    const timed = plan.length && plan.every(p => p[1] != null);
-    const total = plan.reduce((a, p) => a + (p[1] || 0), 0);
     const checks = (l.checks || []).map((c, i) => `
       <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
         <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
@@ -154,10 +152,9 @@
 
       ${plan.length ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>Work through the guide in order</h3>
-        <p>Partner A reads each step out loud. Partner B keeps time. Switch at each Part.</p>
-        <table class="plan"><tr><th>Part</th>${timed ? '<th>Time</th>' : ''}</tr>
-        ${plan.map(p => `<tr><td>${esc(p[0])}</td>${timed ? `<td>${p[1]} min</td>` : ''}</tr>`).join('')}
-        ${timed ? `<tr><td><b>Total</b></td><td><b>${total} min</b></td></tr>` : ''}</table>
+        <p>Partner A reads each step out loud. Switch readers at each Part.</p>
+        <table class="plan"><tr><th>Part</th></tr>
+        ${plan.map(p => `<tr><td>${esc(p)}</td></tr>`).join('')}</table>
         <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
       </div></div>` : ''}
 

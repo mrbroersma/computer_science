@@ -27,7 +27,7 @@ const SITE = {
   // Shown on the home page after the middle school grades.
   cfda: {
     title: 'CFDA: Computing Foundations for a Digital Age',
-    text: 'High school computer science. Grade 9, one semester.',
+    text: 'High school computer science. One semester.',
     url: 'https://cfda.dmcsemail.org/'
   }
 };
