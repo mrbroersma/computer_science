@@ -10,6 +10,7 @@ Last updated 2026-12-04. **Deadline: early January 2027.** Grade 6 (starting at 
 - [x] **Hosting for cs.dmcsemail.org.** Repo `mrbroersma/computer_science`; this folder is the repo. A GitHub Actions workflow publishes `General/website` on every push (set up 2026-12-04).
 - [x] **Grade 6 compression (Option B, this semester)**: U2 9 · U3 11 · U4 Pixels folded into U5 as 3 lessons · U5 14 · Arcade Day 2 = 36 meetings. Next year runs the full overview.
 - [x] **Start**: week of Jan 4, 2027 for Grades 6 and 8. No date-by-date pacing needed, just a ready sequence.
+- [x] **Scope and sequence, Grade 6 to CFDA** (approved 2026-12-04): `General/scope_and_sequence.md`, plus a Google Doc copy in the course overview folder. Each topic has one home course; middle school builds, CFDA explains and judges. Proposed: G8 = U1 Code Studio 14 · U2 Machines That Learn 12 (selected Code.org AI/ML lessons) · U3 Apps with Devices 16 (Code.org 7b) · U4 Smart School Device capstone 24 · showcase 6. G7 U1/U2/U4 trimmed where CFDA U5/U3/U4 overlap.
 
 ---
 
@@ -114,13 +115,15 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 
 ## Phase 3: Grade 8 (ready for the January cohort; work alongside Phase 2)
 
-- [ ] Update the Grade 8 course overview: Unit 2 → Code.org AI and Machine Learning Ch. 1, Unit 3 → Code.org Creating Apps with Devices (micro:bit), with the final project framed as a smart school device
-- [ ] Unit 1 Function Library: unit overview, guides and lesson pages (MakeCode micro:bit, 10 meetings)
+- [x] Grade 8 course overview rewritten for 4 days a week, 72 meetings, 4 units (2026-12-04)
+- [ ] Pick the Code.org AI and Machine Learning lessons for Unit 2 (about 12 meetings: train a model in AI Lab and build it into an app; skip what CFDA Unit 1 covers)
+- [x] Unit 1 Code Studio overview expanded to 14 lessons (2026-12-04)
+- [ ] Unit 1 Function Library: guides and lesson pages (MakeCode micro:bit, 14 meetings)
 - [ ] Unit 2 and Unit 3 unit overviews mapping each meeting to a Code.org lesson, plus our guides that wrap them (warm-up, keywords, evidence of Code.org work, wrap-up)
 - [ ] Fold Code.org "Lesson 0: Intro to App Lab" into the first Code.org meeting
 - [ ] Code.org class section for the cohort; Classroom IDs for Semester 2; set `SEMESTER` to 2
 
-- [ ] Confirm the meetings per week and the semester schedule (the overview assumes ~36 meetings, twice a week)
+- [x] Meetings: 4 days a week, 45 minutes, about 72 meetings
 - [ ] Decide whether to turn on Gemini for Grade 8 and update the AI policy wording
 - [ ] Unit overviews (CFDA format) from the Grade 8 course overview
 - [ ] Unit 1 guides, pages, quiz and project ready before the cohort's first day
@@ -128,6 +131,8 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] The remaining units, following the Phase 2 checklist
 
 ## Phase 4: Grade 7 (on hold)
+
+- [ ] When Grade 7 resumes, apply the scope and sequence changes to its overview: U1 project → sensor experiment (measuring, accuracy, calibration); U2 drop the internet route trace; U4 personal choices only
 
 - [ ] Unit overviews (CFDA format) from the Grade 7 course overview
 - [ ] Each unit following the Phase 2 checklist (guides, pages, tools, quizzes, projects, tests)

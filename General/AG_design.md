@@ -1,3 +1,5 @@
+## OLD and DEPRECATED - Now look at CFDA activity guides for style ##
+
 # Activity guide design guidelines
 
 Use the Grade 6 [Program Your Partner master guide](https://docs.google.com/document/d/17qUoBJ74FuzSLxxdBhistL8DKuZx5mReoTUELtjN5P0/edit) as the current reference for new Computer Science activity guides. [Draw the Decision](https://docs.google.com/document/d/1UaMpk7oFcWlwZ1PgJGR3Vc651oOjn5H9WzHigbgQlqM/edit) is an earlier example of applying the format to a flowchart lesson.
