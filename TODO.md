@@ -65,7 +65,7 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 - [x] ~~Rebuild `General/website/curriculum.js` from the course overviews.~~ Replaced by `grades/*.js`; add lessons there as each unit's lessons are finalized.
 - [x] Key scheme: `g<grade>-u<unit>-l<lesson>` (for example `g6-u2-l3`); CFDA becomes `cfda-u<unit>-l<lesson>` when it moves over in summer 2027; projects are `<course>-u<unit>-project`. Renamed g6-q2-l1/l2 to g6-u2-l1/l2 on 2026-12-04 (nothing had been taught).
 - [x] Guide format: `General/AG_design.md` rewritten to CFDA's format (no times), with `General/guide_template.html` and a template Doc in the course overview folder (2026-12-04).
-- [x] Middle school registry: Settings (school year, semester; script v6 reads it), Courses, Assignments, Roster, Copies, Website (2026-12-04). Log and Grades tabs come with the grading work.
+- [x] Middle school registry: Settings (school year, semester; script v6 reads it), Courses, Assignments, Roster, Copies, Website (2026-12-04). Assignments split into Grade 6, Grade 7, Grade 8 tabs (script v7, 2026-12-05). Log and Grades tabs come with the grading work.
 
 ## Phase 2: Grade 6 (ready for January, starting Unit 2)
 

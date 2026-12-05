@@ -101,23 +101,31 @@ function settings_() {
   return s;
 }
 
-// Rows of a registry tab as objects keyed by header, cached briefly.
-function rows_(name, seconds, registryId) {
+// Rows of a registry tab as objects keyed by header, cached briefly. With optional, a missing
+// tab gives no rows (and that is cached too) instead of an error.
+let registryMemo_ = null;
+function rows_(name, seconds, registryId, optional) {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('tab_' + name);
   if (hit) return JSON.parse(hit);
-  const sheet = SpreadsheetApp.openById(registryId || settings_().REGISTRY_ID).getSheetByName(name);
-  if (!sheet) throw new Error('Missing sheet: ' + name);
-  const [headers, ...values] = sheet.getDataRange().getDisplayValues();
-  const rows = values.filter(row => row[0].trim()).map(row =>
-    Object.fromEntries(headers.map((header, index) => [header.trim(), row[index].trim()])));
+  if (registryId) registryMemo_ = null;
+  const book = registryMemo_ || SpreadsheetApp.openById(registryId || settings_().REGISTRY_ID);
+  if (!registryId) registryMemo_ = book;
+  const sheet = book.getSheetByName(name);
+  if (!sheet && !optional) throw new Error('Missing sheet: ' + name);
+  let rows = [];
+  if (sheet) {
+    const [headers, ...values] = sheet.getDataRange().getDisplayValues();
+    rows = values.filter(row => row[0].trim()).map(row =>
+      Object.fromEntries(headers.map((header, index) => [header.trim(), row[index].trim()])));
+  }
   try { cache.put('tab_' + name, JSON.stringify(rows), seconds); } catch (err) { /* too big to cache */ }
   return rows;
 }
 
 // Courses tab: Course | Name | Folder | Semesters | Classroom | Classroom S2
-//   Course      the code used in the Assignments and Roster tabs: 6, 7, 8, CFDA
-//   Name        shown on the teacher page, like Grade 6
+//   Course      the code used in the Roster tab: 6, 7, 8, CFDA
+//   Name        shown on the teacher page, like Grade 6. Also the name of the course's guides tab
 //   Folder      the course's folder under the school year in Student Work (defaults to Name)
 //   Semesters   TRUE when a new group of students takes the course each semester (Grade 8, CFDA)
 //   Classroom   Google Classroom course IDs, comma-separated (Semester 1 for semester courses)
@@ -142,10 +150,29 @@ function course_(code) {
   };
 }
 
-// Assignments tab: Key | Course | Unit | Lesson | Title | TemplateId | Mode | Open
-// (A Grade column works in place of Course. Mode is solo or group; blank means solo.)
+// One tab of guides per course, named like the course's Name in the Courses tab ("Grade 6", "Grade 7",
+// "Grade 8", later "CFDA"): Key | Unit | Lesson | Title | TemplateId | Open | Mode
+// The tab sets the course. Mode is solo or group; blank means solo. An older single Assignments tab
+// (with a Course or Grade column) is still read, after the course tabs.
+function assignmentTabs_() {
+  return rows_('Courses', REGISTRY_SECONDS).map(c => ({ tab: c.Name || c.Course, course: c.Course }));
+}
+
+function assignmentRows_() {
+  const seen = {};
+  const out = [];
+  const add = row => {
+    const key = row.Key.toLowerCase();
+    if (!seen[key]) { seen[key] = true; out.push(row); }
+  };
+  assignmentTabs_().forEach(t =>
+    rows_(t.tab, REGISTRY_SECONDS, null, true).forEach(row => add(Object.assign({}, row, { Course: t.course }))));
+  rows_('Assignments', REGISTRY_SECONDS, null, true).forEach(add);
+  return out;
+}
+
 function assignment_(key) {
-  const row = rows_('Assignments', REGISTRY_SECONDS).find(r => r.Key.toLowerCase() === key);
+  const row = assignmentRows_().find(r => r.Key.toLowerCase() === key);
   return row ? toAssignment_(row) : null;
 }
 
@@ -380,12 +407,13 @@ function adminPage_(email) {
 function listAssignmentsForAdmin() {
   requireTeacher_();
   const cache = CacheService.getScriptCache();
-  cache.removeAll(['tab_Assignments', 'tab_Courses']);
+  cache.remove('tab_Courses');
+  cache.removeAll(['tab_Assignments'].concat(assignmentTabs_().map(t => 'tab_' + t.tab)));
   const props = PropertiesService.getScriptProperties().getProperties();
   const courses = rows_('Courses', REGISTRY_SECONDS).map(r => ({ code: r.Course, name: r.Name || r.Course }));
   const problems = [];
   const lessons = [];
-  rows_('Assignments', REGISTRY_SECONDS).forEach(row => {
+  assignmentRows_().forEach(row => {
     let a;
     try { a = toAssignment_(row); } catch (err) { problems.push(row.Key + ': ' + err.message); return; }
     if (!a) { problems.push(row.Key + ': missing Course, Unit, Title or TemplateId.'); return; }
