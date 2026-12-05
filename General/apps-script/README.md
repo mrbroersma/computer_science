@@ -1,0 +1,81 @@
+# Computer Science activity guide copy service
+
+One school-owned Apps Script deployment and one private registry spreadsheet serve every course. Grades 6, 7 and 8 use it now. CFDA moves over in the summer of 2027 as one more row in the Courses tab (see **Moving CFDA over** below). Each website lesson passes an assignment key. The registry selects the template and course, and the course roster supplies the student's name and verifies enrollment.
+
+## Private spreadsheet
+
+Create these tabs with the headers shown. Headers are matched by name, so column order doesn't matter. Do not publish the spreadsheet or share it with students.
+
+| Tab | Header row |
+| --- | --- |
+| Courses | Course, Name, Folder, Semesters, Classroom, Classroom S2 |
+| Assignments | Key, Course, Unit, Lesson, Title, TemplateId, Mode, Open |
+| Roster | Email, Name, Course, Semester |
+| Copies | Term, Key, Email, FileId |
+
+**Courses**: one row per course.
+
+| Course | Name | Folder | Semesters | Classroom | Classroom S2 |
+| --- | --- | --- | --- | --- | --- |
+| 6 | Grade 6 | | FALSE | Classroom course IDs | |
+| 7 | Grade 7 | | FALSE | Classroom course IDs | |
+| 8 | Grade 8 | | TRUE | Semester 1 IDs | Semester 2 IDs |
+
+- **Course** is the short code used in the Assignments and Roster tabs.
+- **Name** is shown on the teacher page. **Folder** is the course folder's name in Student Work. Leave it blank to use Name. Keep `Grade 6` for Grade 6 so existing copies stay in the same folder.
+- **Semesters** is TRUE when a new group of students takes the course each semester. Those courses use the `SEMESTER` script property, get a Semester 1 or Semester 2 folder, and keep separate copies each semester.
+- **Classroom** holds comma-separated Google Classroom course IDs (Semester 1 for semester courses). **Classroom S2** holds Semester 2 IDs. When a cell is blank, the script uses the matching script property from earlier versions (`CLASSROOM_GRADE_6`, `CLASSROOM_GRADE_8_SEMESTER_1`, …). With neither, it uses the Roster tab for that course.
+
+**Assignments**: one row per guide.
+
+| Key | Course | Unit | Lesson | Title | TemplateId | Mode | Open |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| g6-q2-l1 | 6 | 2 | 1 | Program Your Partner | master Doc ID | solo | TRUE |
+
+Keep keys unique across all courses, stable across terms, and lowercase. Mode is `solo` (or blank). `group` is reserved for CFDA's group guides, which move over in the summer; until then, group rows are listed but can't be opened or prepared. Use a checkbox or the literal TRUE in Open to allow new copies. Closing a guide blocks new copies, but students can still reopen their existing work for the current term. An older registry with a **Grade** column in place of **Course** still works.
+
+**Roster**: only for courses without Classroom IDs. One row per student per course. Fill Semester (1 or 2) only for semester courses. A Grade column works in place of Course.
+
+**Copies**: start with headers only. The script adds a row for every copy as your record. Reopening uses the key stored on each copy, not this tab.
+
+## Use Google Classroom for the roster
+
+From Apps Script, run `listMyClassroomCourses` as the deploying teacher and view the execution log for course IDs. Paste them into the Courses tab. A course with Classroom IDs checks Classroom enrollment and uses the Classroom display name. Class lists are cached for 30 minutes, and a student added in the last 30 minutes is checked against the live list. If Classroom access fails for a configured course, check the deploying teacher's permissions and review the execution log.
+
+## Deploy
+
+1. Create a standalone Apps Script project while signed in to the school account. Add `Code.gs`, `Admin.html` (File → New → HTML, name it `Admin`), and the manifest. Keep the Advanced Drive and Classroom services enabled.
+2. In Project Settings, set script properties `REGISTRY_ID`, `STUDENT_WORK_FOLDER_ID`, `SCHOOL_DOMAIN` (for example, `dmcsemail.org`), and `TERM` (the school-year folder name, exactly `2026–27` for the current setup). Set `SEMESTER` to `1` or `2`; semester courses (Grade 8, and CFDA later) use it. The older name `GRADE_8_SEMESTER` still works. Optionally set `TEACHER_EMAIL` if the teacher is different from the deploying account. Use a restricted student-work folder where students do not inherit access to each other's files. The deploying account needs permission to copy the templates, create files in the destination, and share individual copies.
+3. Deploy as a web app that executes as the deploying account with domain-only access. After any code change, use **Deploy → Manage deployments → Edit → New version** so the live URL runs the new code. The URL stays the same.
+4. Set `guideWebAppUrl` in `General/website/curriculum.js` to the deployed `/exec` URL. Add lessons by setting their `guideKey` and creating matching registry rows.
+
+## Teacher page and Prepare copies
+
+Open `<web app URL>?admin` while signed in as the deploying account (or `TEACHER_EMAIL`). Everyone else sees "Teachers only", and the page's server functions check again, so students can't run them from the browser console.
+
+The page has a tab for each course in the Courses tab and lists its lessons with their Open status and how many copies exist this term. **Prepare copies** makes every rostered student's copy ahead of class, so students who click **Open my activity guide** get their guide right away. Students who already have a copy are skipped, so a second click fills in new students or anyone missed. It stops before Google's 6-minute limit and asks you to click again if needed. Prepare copies close to when you teach a lesson: a prepared copy opens even while the lesson is closed.
+
+## How it stays fast
+
+- Students never wait on each other. Only two clicks from the same student (a double click or two tabs) wait for each other.
+- A copy opened or prepared in the last 6 hours opens without any Drive search. Older copies are found with one search of the Student Work drive, using the key stored on each copy. Copies made by earlier versions of the script still reopen.
+- The Assignments tab is cached for a minute, class rosters for 30 minutes, and each lesson folder's ID permanently. A student added to Classroom in the last 30 minutes is checked against the live roster.
+- Writing the Copies record never blocks a student. Prepare copies writes all its records at once.
+
+## Test before class
+
+1. Open a lesson link with a rostered test account. Check the copy's name and folder, that the student and teacher can edit it, and that the link reopens the same Doc.
+2. Confirm that an account without a roster row is denied and that a second test student cannot see the first student's copy.
+3. Click **Prepare copies** for that lesson, then open the lesson link with another test account. It should open the prepared copy right away and not create a second one.
+4. Load test: open the same lesson link with several accounts at the same moment and note how long each one takes.
+
+The template stays in the lesson's planning folder. Student copies go under Student Work → school year → course folder → unit → topic. Semester courses add Semester 1 or Semester 2 between the course and unit folders, and keep separate copies per semester. Each copy stores its course, assignment key, term and student email (`m0`, the same field CFDA's grading uses), so grading can find copies without the Copies tab. A Lesson value of 1 gives the topic folder the name `Lesson 1 - <Title>`. Older keys ending in `-l1` use the same name when the Lesson column is blank. Other assignments use their title. Folders are created the first time a copy is made for a lesson.
+
+## Moving CFDA over (summer 2027)
+
+Built for a new school year, so 2026–27 CFDA copies don't need to reopen in the combined script.
+
+1. Add a Courses row: `CFDA | CFDA | CFDA | TRUE | Semester 1 IDs | Semester 2 IDs`.
+2. Copy CFDA's Registry rows into Assignments with Course `CFDA`, its `short` name as Title, and its `mode` as Mode.
+3. Port CFDA's extra features into this script: group copies (Group.html), Claude review grading and the grade box, Classroom draft grades, and quizzes. Grading reads copies by `csKey`, `csTerm` and `m0…m3`.
+4. Point cfda.dmcsemail.org's Start links at this web app URL (`?a=<key>`), test with a student account, then retire the old CFDA deployment.

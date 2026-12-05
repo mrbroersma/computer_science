@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+ body{font-family:Arial,sans-serif;background:#f5f7fb;color:#1d2330;margin:0}
+ header{background:#0B1F44;color:#fff;padding:16px 20px;border-bottom:4px solid #0048B0}
+ header h1{margin:0;font-size:20px}
+ main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+ p{line-height:1.5}
+ table{border-collapse:collapse;width:100%;background:#fff}
+ th,td{border:1px solid #dfe2ea;padding:8px 10px;text-align:left;vertical-align:middle;font-size:15px}
+ th{background:#0B1F44;color:#fff}
+ button{background:#0048B0;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+ button:disabled{opacity:.5;cursor:default}
+ .pill{font-size:12px;font-weight:bold;border-radius:99px;padding:2px 8px}
+ .open{background:#E8F4EC;color:#2E8B57}.closed{background:#eef0f4;color:#5d6475}
+ .res{font-size:13px;color:#333}
+ .err{color:#B00020}
+ a{color:#0048B0}
+ .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;border-bottom:3px solid #0B1F44}
+ .tab{background:#e3e8f2;color:#0B1F44;border-radius:8px 8px 0 0;padding:10px 16px;font-size:15px}
+ .tab.on{background:#0B1F44;color:#fff}
+ .tab .ct{font-weight:normal;font-size:12px;opacity:.8;margin-left:6px}
+ .panel table{border-top:0}
+ .units{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;border:1px solid #dfe2ea;border-top:0}
+ .unit{background:#eef1f7;color:#0B1F44;border:1px solid #cfd6e4;border-radius:99px;padding:6px 12px;font-size:14px}
+ .unit.on{background:#0048B0;color:#fff;border-color:#0048B0}
+ .unit .ct{font-weight:normal;font-size:12px;opacity:.8;margin-left:4px}
+ .empty{padding:14px;background:#fff;border:1px solid #dfe2ea}
+</style>
+</head>
+<body>
+<header><h1>CS Activity Guides · <?= term ?></h1></header>
+<main>
+<p>Click <b>Prepare copies</b> the night before or the morning of a lesson to make every student’s copy ahead of time.
+   Students still open their guide from the class website, and it opens right away. Students who already have a copy are skipped,
+   so you can click it again for new students. Turn lessons on and off with the <b>Open</b> column in the
+   <a href="<?= sheetUrl ?>" target="_blank">registry</a>.</p>
+<p class="res">A prepared copy opens even while its lesson is closed, so prepare copies close to when you teach the lesson.</p>
+<div id="problems"></div>
+<div class="tabs" id="tabs"></div>
+<div class="units" id="units" hidden></div>
+<div class="panel" id="panel"><div class="empty">Loading…</div></div>
+</main>
+<script>
+var COURSES = [], LIST = [], CUR = null, UNIT = {}, RESULTS = {};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function load(){try{return JSON.parse(localStorage.getItem('csTabs'))||{};}catch(e){return {};}}
+function save(){try{localStorage.setItem('csTabs',JSON.stringify({course:CUR,unit:UNIT}));}catch(e){}}
+function byCode(c){return COURSES.filter(function(x){return x.code===c;})[0];}
+function lessonsOf(c){return LIST.filter(function(a){return a.course===c;});}
+function unitsOf(c){
+  var u=[]; lessonsOf(c).forEach(function(a){if(u.indexOf(a.unit)===-1) u.push(a.unit);});
+  return u.sort(function(x,y){return x-y;});
+}
+
+function setup(data){
+  COURSES = data.courses; LIST = data.lessons;
+  if(data.problems.length){
+    document.getElementById('problems').innerHTML='<p class="err">Registry rows to fix: '+data.problems.map(esc).join('<br>')+'</p>';
+  }
+  if(!COURSES.length){document.getElementById('panel').innerHTML='<div class="empty">Add your courses to the Courses tab of the registry.</div>';return;}
+  var st = load(); UNIT = st.unit || {};
+  show(byCode(st.course) ? st.course : COURSES[0].code);
+}
+
+// Course tabs. Each course remembers the unit you last looked at; the first visit opens the
+// last unit with an open lesson (the one you're teaching), or the first unit.
+function show(c){
+  CUR = c;
+  document.getElementById('tabs').innerHTML = COURSES.map(function(x){
+    var n = lessonsOf(x.code).filter(function(a){return a.open;}).length;
+    return '<button class="tab'+(x.code===c?' on':'')+'" onclick="show(\''+esc(x.code)+'\')">'+esc(x.name)+
+           '<span class="ct">'+n+' open</span></button>';
+  }).join('');
+  var units = unitsOf(c);
+  if(units.indexOf(UNIT[c])===-1){
+    var withOpen = units.filter(function(u){return lessonsOf(c).some(function(a){return a.unit===u && a.open;});});
+    UNIT[c] = withOpen.length ? withOpen[withOpen.length-1] : units[0];
+  }
+  showUnit(UNIT[c]);
+}
+
+function showUnit(u){
+  UNIT[CUR] = u; save();
+  var units = unitsOf(CUR), box = document.getElementById('units');
+  box.hidden = !units.length;
+  box.innerHTML = units.map(function(x){
+    var n = lessonsOf(CUR).filter(function(a){return a.unit===x && a.open;}).length;
+    return '<button class="unit'+(x===u?' on':'')+'" onclick="showUnit('+x+')">Unit '+x+
+           (n?'<span class="ct">'+n+' open</span>':'')+'</button>';
+  }).join('');
+  var rows = lessonsOf(CUR).filter(function(a){return a.unit===u;})
+    .sort(function(a,b){return a.lesson-b.lesson;});
+  if(!rows.length){document.getElementById('panel').innerHTML='<div class="empty">No lessons for this course in the registry yet.</div>';return;}
+  document.getElementById('panel').innerHTML =
+    '<table><tr><th>Lesson</th><th>Status</th><th>Copies this term</th><th></th></tr>'+
+    rows.map(function(a){
+      var r = RESULTS[a.key] || {cls:'res', html:''};
+      return '<tr><td>'+esc(a.title)+'<div class="'+r.cls+'" id="r_'+a.key+'">'+r.html+'</div></td>'+
+        '<td><span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span></td>'+
+        '<td>'+a.copies+'</td>'+
+        '<td>'+(a.solo?'<button '+(r.busy?'disabled':'')+' onclick="prep(this,\''+a.key+'\')">Prepare copies</button>':'<span class="res">Group guide</span>')+'</td></tr>';
+    }).join('')+'</table>';
+}
+
+function redraw(){ showUnit(UNIT[CUR]); }
+
+function note(key, cls, html, busy){
+  RESULTS[key] = {cls:cls, html:html, busy:!!busy};
+  var el = document.getElementById('r_'+key);
+  if(el){el.className=cls; el.innerHTML=html;}
+}
+
+function prep(btn,key){
+  btn.disabled=true;
+  note(key,'res','Preparing copies… (a few seconds per student)',true);
+  google.script.run.withSuccessHandler(function(s){
+    LIST.forEach(function(a){ if(a.key===key) a.copies += s.made; });
+    note(key,'res','Prepared '+s.made+' new · '+s.already+' already had one'+
+      (s.problems.length?'<br><span class="err">'+s.problems.map(esc).join('<br>')+'</span>':''));
+    redraw();
+  }).withFailureHandler(function(e){
+    note(key,'res err',esc(e.message)); redraw();
+  }).prepareCopies(key);
+}
+
+google.script.run.withSuccessHandler(setup).withFailureHandler(function(e){
+  document.getElementById('panel').innerHTML='<div class="empty err">'+esc(e.message)+'</div>';
+}).listAssignmentsForAdmin();
+</script>
+</body>
+</html>

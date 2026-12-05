@@ -1,0 +1,145 @@
+# CS Hub To-Do List
+
+Last updated 2026-12-04. Work through the phases in order. Grade 6 comes first. CFDA stays frozen until the end of second semester, except for the optional, no-code-change speed test in Phase 0.
+
+## Decisions to make first
+
+- [ ] **Where is Grade 6 right now?** Program Your Partner (Unit 2, Lesson 1) ran on Dec 3. The overview puts Unit 2 in weeks 5–10. Decide whether to compress Units 2–5 for the rest of this year or to carry Unit 1 (Digital Launch) into next year.
+- [ ] **When does the next Grade 8 cohort start?** If the Semester 2 cohort starts in January, its first unit has to be ready before Grade 7 work. That could move Grade 8 Unit 1 ahead of Phase 4.
+- [ ] **Hosting for cs.dmcsemail.org.** Use the same setup as CFDA (GitHub repo, then the published site). This folder is not a git repository yet, but the workflow in changes.md assumes it is.
+
+---
+
+## Phase 0: Make guide copies fast (before Grade 6 uses them class-wide)
+
+### Why the copies are slow, and whether multiple scripts would help
+
+Splitting into several scripts helps much less than it seems. Every deployment runs as your account, so they all share one set of per-user limits: about 30 simultaneous Apps Script executions and one Drive write-rate quota. The real costs are the steps each student waits through at click time:
+
+1. Drive search for an existing copy (CFDA searches **all drives**, which is the slowest kind of search)
+2. Copying the Doc (usually 3–8 seconds, longer for guides with many images)
+3. A directory lookup for the student's name
+4. Sharing the copy with the student
+5. Opening the Registry spreadsheet and adding a Log row (spreadsheet writes queue behind each other when 25 students click at once)
+
+**The middle school script is worse.** `General/apps-script/Code.gs` takes a **script-wide lock** in `doGet`. One student's copy has to finish before the next student's copy starts. With a class of 25, the last student can wait minutes or see "Guide is busy." It also re-reads the whole Copies sheet, re-pages the Classroom roster, and searches Drive for five folder levels on every click.
+
+**The biggest fix is to make copies before class.** A "Prepare copies" button or a nightly trigger creates every rostered student's copy for the next lesson. Students who click during class then get a quick lookup and a link. **Long-term goal: one script for everything.** Grades 6–8 and CFDA share one Apps Script, one registry and one teacher page. Until CFDA merges in at the end of second semester, the middle school script is built so CFDA can slot in as another course.
+
+### Middle school copy service (code written 2026-12-04; paste in and test)
+
+- [x] Remove the script-wide lock. Students never wait on each other.
+- [x] Cache the Assignments tab (1 min), class rosters (30 min) and lesson folder IDs (permanent).
+- [x] Find existing copies with one Drive search scoped to the Student Work drive. Copies opened or prepared in the last 6 hours skip the search entirely.
+- [x] Copies record never blocks a student; Prepare copies writes records in one batch.
+- [x] **Prepare copies** button on the teacher page (`?admin`), teacher-only, safe to click again.
+- [x] README updated (`General/apps-script/README.md`).
+- [x] Script is course-based (Courses tab: 6, 7, 8, later CFDA) so CFDA can move over in the summer.
+- [x] Courses tab and Mode column added to the Computer Science Assignment Registry (Classroom IDs stay in the script properties; the script still reads them).
+- [x] Deployed 2026-12-04 with clasp as version 3 on the live URL (roll back: `clasp deploy -i <id> -V 2`).
+- [ ] Test with a test student: open, reopen, denied account, Prepare copies then open (README → Test before class).
+- [ ] Load test: open one lesson link with ~5 accounts at the same moment and note the times.
+- [ ] Optional later: a nightly trigger that prepares copies for lessons marked `Prepare = TRUE`.
+
+### CFDA
+
+- [ ] In the CFDA Apps Script project, open **Executions** and check yesterday's run times. Confirm which step was slow before changing anything.
+- [x] **Prepare copies** button written (`CFDA/apps-script/Prepare.gs` + `Admin.html`). Paste it in, deploy a new version, and test on one lesson. Decided: copies are *not* attached in Classroom, so students still open guides from the website.
+- [ ] Paste in Prepare.gs and Admin.html, deploy a new version, and test on one lesson.
+- [ ] Note the end-of-semester fixes in Phase 6.
+
+---
+
+## Phase 1: Foundation for the hub site
+
+- [ ] Run `git init`, create the GitHub repo, and push the current site (matching CFDA's repo setup).
+- [ ] Restyle the site to match CFDA's design (layout, lesson page pattern, guide button, class plan, self-checks, before-you-finish checklist). Remove the leftover Codex-built style.
+- [ ] Build the hub home page with four cards: Grade 6, Grade 7, Grade 8, CFDA (link to cfda.dmcsemail.org).
+- [ ] Set up hosting and DNS for cs.dmcsemail.org and verify that the published site loads.
+- [ ] Rebuild `General/website/curriculum.js` from the course overviews. Grade 6 currently has **six units and 66 entries**, but the overview has **five units, about 72 meetings, and catch-up blocks**.
+- [ ] Keep the existing guide keys (`g6-q2-l1`, `g6-q2-l2`) unchanged so existing student copies still reopen. Choose a key scheme for new lessons (for example `g6u2l3`) and record it in the README.
+- [ ] Set up a middle school Registry sheet laid out like the CFDA Registry (key, unit, lesson, title, templateId, mode, short, open), with tabs for Settings/term, Log and Grades.
+
+## Phase 2: Grade 6 (first priority)
+
+For each unit, the same checklist applies: **unit overview → lesson list → activity guide masters (General/AG_design.md) → registry rows → lesson pages → any web tools → quizzes → project and rubric → unit test → Classroom setup → test with a student account.**
+
+### Unit 2: Algorithms and Flowcharts (in progress; 12 meetings; green)
+- [x] Unit overview
+- [x] L1 Program Your Partner guide, lesson page, and route tester
+- [x] L2 Draw the Decision guide
+- [ ] Bring Draw the Decision up to the current AG_design.md standard (pageless, 13 pt, objectives, keywords table)
+- [ ] Write the remaining Unit 2 guides from the unit overview
+- [ ] Help Desk Flowchart project guide and rubric
+- [ ] Unit 2 quiz(es) and unit test (Google Forms, as with the CFDA Quiz Bank)
+- [ ] Lesson pages for each lesson, with guide buttons wired to registry keys
+
+### Unit 3: Coding Stories in Scratch (14 meetings)
+- [ ] Review the unit overview and lesson list
+- [ ] Activity guides: events, loops, if/else, variables, remix and credit, comments
+- [ ] Scratch starter projects and example links on the lesson pages
+- [ ] Interactive Story project guide, rubric, and playtest sheet
+- [ ] Quizzes and unit test
+- [ ] Decide how students submit Scratch work (share link in the guide, or a Scratch class studio)
+
+### Catch-up block (week 18, 2 meetings)
+- [ ] Catch-up page listing what to finish and how to check progress
+
+### Unit 4: Pixels, Color and Binary / Sprite Studio (10 meetings)
+- [ ] Review the unit overview and lesson list
+- [ ] Web tools on lesson pages: pixel grid, binary/RGB/hex converter, "how a computer sees an image" demo (like the route tester)
+- [ ] Activity guides and Sprite Studio project with a color key and an encode/rebuild partner task
+- [ ] Quizzes and unit test
+- [ ] Make sure the sprites can be imported into MakeCode Arcade for Unit 5
+
+### Unit 5: Game Design in MakeCode Arcade (22 meetings)
+- [ ] Review the unit overview and lesson list
+- [ ] Activity guides: controls, score, win/lose, restart, test cases, playtesting, credits screen
+- [ ] Arcade Game project guide, rubric, test-case template, and playtest form
+- [ ] Quizzes and unit test
+- [ ] Arcade Day plan (35–36): game gallery page and peer play sheet
+
+### Unit 1: Digital Launch (8 meetings; next year's start)
+- [ ] Review the unit overview. Use the typing, Drive and Docs lessons now in curriculum.js
+- [ ] New Student Survival Guide project and rubric
+- [ ] Typing baseline tracker that students revisit all year
+
+### Grade 6 grading and review
+- [ ] Middle school version of the `cfda-lesson-review` skill (percent, comments, flags → Claude Review tab)
+- [ ] Middle school grading page (like CFDA Grading) that writes draft grades to Classroom
+- [ ] Grade weights from the course overview set up in Classroom
+
+## Phase 3: Grade 8 (if the January cohort needs it; otherwise after Grade 7)
+
+- [ ] Confirm the meetings per week and the semester schedule (the overview assumes ~36 meetings, twice a week)
+- [ ] Decide whether to turn on Gemini for Grade 8 and update the AI policy wording
+- [ ] Unit overviews (CFDA format) from the Grade 8 course overview
+- [ ] Unit 1 guides, pages, quiz and project ready before the cohort's first day
+- [ ] Set the `GRADE_8_SEMESTER` and `CLASSROOM_GRADE_8_SEMESTER_n` script properties
+- [ ] The remaining units, following the Phase 2 checklist
+
+## Phase 4: Grade 7
+
+- [ ] Unit overviews (CFDA format) from the Grade 7 course overview
+- [ ] Each unit following the Phase 2 checklist (guides, pages, tools, quizzes, projects, tests)
+- [ ] Set the `CLASSROOM_GRADE_7` property and test the copy service with a Grade 7 account
+- [ ] Have everything ready for the start of next school year at the latest
+
+## Phase 5: Polish and maintenance
+
+- [ ] Accessibility pass on the site (contrast, keyboard use, alt text) and the guides (13 pt minimum)
+- [ ] Teacher-only page: links to the registry, grading pages, Drive folders, and the Prepare copies button
+- [ ] AI concepts woven into Grades 6–7 where they fit (Unit 4 image recognition is already planned)
+- [ ] Indiana CS standards alignment table for each grade (from the standards PDF)
+- [ ] Keep changes.md updated with each change
+
+## Phase 6: End of second semester (CFDA, and the move to the next school year)
+
+- [ ] Apply the speed fixes to CFDA: scope `findCopy_` to the single drive, take Log writes off the click path, keep the pre-maker, and consider caching name lookups longer
+- [ ] **Merge CFDA into the one script.** Make the middle school script course-based (6, 7, 8, CFDA) instead of grade-based, then bring over CFDA's group copies, Claude review grading, Classroom draft grades, quizzes and per-semester terms
+- [ ] Move CFDA's registry rows, Settings, Grades and Roster tabs into the combined registry, or point the script at both
+- [ ] Make sure existing CFDA copies still reopen (same `cfda` / `term` / user-tag keys) and existing Classroom assignments keep receiving grades
+- [ ] Switch cfda.dmcsemail.org's Start links to the combined web app URL, then retire the old CFDA deployment
+- [ ] Restyle any CFDA pieces you want to change
+- [ ] Term rollover for 2027–28: TERM properties, Settings B1, new Classroom course IDs, roster refresh, and archiving 2026–27 student work
+- [ ] Review Grade 6 Units 2–5 based on how this year went, and revise the guides before next year

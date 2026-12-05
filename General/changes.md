@@ -52,6 +52,15 @@
 
 - Updated Grade 6 to match the six-unit overview, with 66 instructional entries, 11 short quizzes during lessons, and six unit-test entries. Kept the existing activity guide links and bookmarks for lessons that moved into the new units.
 
+## 2026-12-04 · Faster guide copies
+
+- Rewrote the Grade 6–8 copy service so students no longer take turns. The registry, class rosters and lesson folder IDs are cached, and existing copies are found with one search of the Student Work drive. Copies made by the earlier version still reopen.
+- Added a teacher page at `<web app URL>?admin` with a **Prepare copies** button that makes every rostered student's copy before class. Only the deploying account or `TEACHER_EMAIL` can use it.
+- Made the script course-based so it can serve CFDA too. Courses (Grade 6, 7, 8, and CFDA in summer 2027) are rows in a new Courses tab that holds each course's name, folder, semester setting and Classroom IDs.
+- Setup: add the Courses tab, move Classroom IDs from the `CLASSROOM_GRADE_*` script properties into it, add `Admin.html`, replace `Code.gs`, and deploy a new version. See the README's Test before class steps.
+
+- Deployed with clasp as version 3, then version 4: deleting a copy or a lesson folder in Drive is now safe. The script checks that a remembered copy still exists, and makes a new copy or folder when one was deleted.
+
 ## Workflow
 
 1. Make and preview site changes locally.

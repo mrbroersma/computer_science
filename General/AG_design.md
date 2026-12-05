@@ -19,6 +19,7 @@ Use the Grade 6 [Program Your Partner master guide](https://docs.google.com/docu
 - Use native Google Docs heading styles. Follow the reference guide’s visual pattern with dark headings, colored rules, and pale response boxes in the unit’s color. Use one-cell tables for response boxes so the space expands as students type. Apply the response-box shading and border to the table cell. Keep blank paragraphs above and below the box free of colored borders and highlighting.
 - Number the questions students answer. Put each response box directly below its question. Use short sentence starters or field labels that show what to record. For drawings or photos, provide a labeled insertion space.
 - Write directly to students in short, concrete directions. Name any buttons or controls as they appear on the lesson page. Keep the guide usable by a student who is working through the lesson independently.
+- For a new computer task, give numbered directions at the point of use. Start with where to click, name the actual menus and tools, and explain how to create, save, and revise the finished work. Tell students where it should appear and what to check before moving on.
 - Use the reference timing as a starting point. **Program Your Partner** uses 3 minutes for the warm-up, 4 for reading, 15 for the original route, 9 for debugging and retesting, 5 for the second route, and 4 for wrap-up. Adjust the time and partner roles to fit the task.
 
 ## Unit colors

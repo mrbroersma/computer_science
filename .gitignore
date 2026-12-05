@@ -1,0 +1,5 @@
+# The repo is public. Keep reference files, student data and binaries in Google Drive, not here.
+*.pdf
+*.zip
+*.docx
+.DS_Store

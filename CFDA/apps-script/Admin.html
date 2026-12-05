@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+ body{font-family:Arial,sans-serif;background:#f5f7fb;color:#1d2330;margin:0}
+ header{background:#0B1F44;color:#fff;padding:16px 20px;border-bottom:4px solid #0048B0}
+ header h1{margin:0;font-size:20px}
+ main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+ p{line-height:1.5}
+ table{border-collapse:collapse;width:100%;background:#fff}
+ th,td{border:1px solid #dfe2ea;padding:8px 10px;text-align:left;vertical-align:middle;font-size:15px}
+ th{background:#0B1F44;color:#fff}
+ button{background:#0048B0;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+ button:disabled{opacity:.5;cursor:default}
+ .pill{font-size:12px;font-weight:bold;border-radius:99px;padding:2px 8px}
+ .open{background:#E8F4EC;color:#2E8B57}.closed{background:#eef0f4;color:#5d6475}
+ .res{font-size:13px;color:#333}
+ .err{color:#B00020}
+ a{color:#0048B0}
+ .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;border-bottom:3px solid #0B1F44}
+ .tab{background:#e3e8f2;color:#0B1F44;border-radius:8px 8px 0 0;padding:10px 16px;font-size:15px}
+ .tab.on{background:#0B1F44;color:#fff}
+ .tab .ct{font-weight:normal;font-size:12px;opacity:.8;margin-left:6px}
+ .panel table{border-top:0}
+ .empty{padding:14px;background:#fff;border:1px solid #dfe2ea}
+ .prep{background:#fff;color:#0048B0;border:2px solid #0048B0;margin:0 6px 4px 0}
+</style>
+</head>
+<body>
+<header><h1>CFDA Grading · <?= term ?></h1></header>
+<main>
+<p>Click <b>Grade now</b> to check every student copy of an assignment. Grades go in the box at the top of each guide and in the
+   <a href="<?= sheetUrl ?>" target="_blank">Grades <?= term ?></a> tab. Grades of 70% and up stay the same on later runs.
+   Type a number in the <b>Override %</b> column to change a student’s grade, then click Grade now again to update their guide.</p>
+<p>Click <b>Prepare copies</b> the night before or the morning of a lesson to make every student’s copy ahead of time.
+   Students who click Start then get their guide right away. Students who already have a copy are skipped.</p>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="panel"><div class="empty">Loading…</div></div>
+</main>
+<script>
+var LIST = [], UNITS = [], CUR = null, RESULTS = {};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function unitOf(a){var m=/^u(\d+)/.exec(a.key);return m?+m[1]:0;}
+function lessonOf(a){var m=/l(\d+)$/.exec(a.key);return m?+m[1]:999;}   // projects sort last
+function isLesson(a){return /^u\d+l\d+$/.test(a.key);}                  // lessons can be prepared; quizzes and projects can't
+function save(u){try{localStorage.setItem('cfdaTab',u);}catch(e){}}
+function saved(){try{return +localStorage.getItem('cfdaTab');}catch(e){return 0;}}
+
+function setup(list){
+  LIST = list;
+  list.forEach(function(a){var u=unitOf(a); if(UNITS.indexOf(u)===-1) UNITS.push(u);});
+  UNITS.sort(function(a,b){return a-b;});
+  if(!UNITS.length){document.getElementById('panel').innerHTML='<div class="empty">No assignments in the Registry yet.</div>';return;}
+  var last = saved();
+  if(UNITS.indexOf(last)===-1){            // first visit: open the last unit that has an open lesson
+    var withOpen = UNITS.filter(function(u){return list.some(function(a){return unitOf(a)===u && a.open;});});
+    last = withOpen.length ? withOpen[withOpen.length-1] : UNITS[0];
+  }
+  show(last);
+}
+
+function show(u){
+  CUR = u; save(u);
+  document.getElementById('tabs').innerHTML = UNITS.map(function(x){
+    var n = LIST.filter(function(a){return unitOf(a)===x && a.copies;}).length;
+    return '<button class="tab'+(x===u?' on':'')+'" onclick="show('+x+')">'+(x?'Unit '+x:'Other')+
+           '<span class="ct">'+n+' with copies</span></button>';
+  }).join('');
+  var rows = LIST.filter(function(a){return unitOf(a)===u;})
+    .sort(function(a,b){return lessonOf(a)-lessonOf(b);});
+  document.getElementById('panel').innerHTML =
+    '<table><tr><th>Assignment</th><th>Status</th><th>Copies this term</th><th></th></tr>'+
+    rows.map(function(a){
+      var r = RESULTS[a.key] || {cls:'res', html:''};
+      return '<tr><td>'+esc(a.title)+'<div class="'+r.cls+'" id="r_'+a.key+'">'+r.html+'</div></td>'+
+        '<td><span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span></td>'+
+        '<td>'+a.copies+'</td>'+
+        '<td>'+
+          (isLesson(a)?'<button class="prep" '+(r.busy?'disabled':'')+' onclick="prep(this,\''+a.key+'\')">Prepare copies</button>':'')+
+          '<button '+(a.copies && !r.busy?'':'disabled')+' onclick="grade(this,\''+a.key+'\')">Grade now</button>'+
+        '</td></tr>';
+    }).join('')+'</table>';
+}
+
+function note(key, cls, html, busy){
+  RESULTS[key] = {cls:cls, html:html, busy:!!busy};
+  var el = document.getElementById('r_'+key);
+  if(el){el.className=cls; el.innerHTML=html;}
+}
+
+function grade(btn,key){
+  btn.disabled=true;
+  note(key,'res','Grading… (about 2 seconds per student)',true);
+  google.script.run.withSuccessHandler(function(s){
+    note(key,'res','Graded '+s.graded+' · kept '+s.kept+' (already 70%+) · overridden '+s.overridden+' · not started '+(s.notStarted||0)+
+      (s.problems.length?'<br><span class="err">'+s.problems.map(esc).join('<br>')+'</span>':''));
+    show(CUR);
+  }).withFailureHandler(function(e){
+    note(key,'res err',esc(e.message)); show(CUR);
+  }).gradeAssignment(key);
+}
+
+// Prepare copies: makes every rostered student's copy ahead of class (Prepare.gs).
+function prep(btn,key){
+  btn.disabled=true;
+  note(key,'res','Preparing copies… (a few seconds per student)',true);
+  google.script.run.withSuccessHandler(function(s){
+    LIST.forEach(function(a){ if(a.key===key) a.copies += s.made; });
+    note(key,'res','Prepared '+s.made+' new · '+s.already+' already had one'+
+      (s.problems.length?'<br><span class="err">'+s.problems.map(esc).join('<br>')+'</span>':''));
+    show(CUR);
+  }).withFailureHandler(function(e){
+    note(key,'res err',esc(e.message)); show(CUR);
+  }).prepareCopies(key);
+}
+
+google.script.run.withSuccessHandler(setup).withFailureHandler(function(e){
+  document.getElementById('panel').innerHTML='<div class="empty err">'+esc(e.message)+'</div>';
+}).listAssignmentsForAdmin();
+</script>
+</body>
+</html>
