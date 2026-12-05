@@ -53,12 +53,68 @@ SITE.grades.push({
         {
           n: 2, title: 'Draw the Decision', key: 'g6-u2-l2', status: 'ready',
           q: 'How can a diagram show a choice in an algorithm?',
-          plan: ['Start: list the steps for choosing a recess activity', 'Build: draw a flowchart that starts with “Is it raining?”', 'Test: trace a rainy day and a dry day on a partner’s flowchart'],
+          plan: ['Warm-up: Rainy Day, Dry Day', 'Read This First: Shapes With Jobs', 'Part 1: Draw the Recess Decision', 'Part 2: Test Both Paths', 'Wrap Up'],
           checks: [{
-            label: 'Check: Decision paths', when: 'after you draw your flowchart',
-            html: '<p>A yes-or-no decision has <b>two labeled paths</b>, one for Yes and one for No. Each path leads to an activity and an end.</p>'
+            label: 'Check: Decision Paths', when: 'after Question 3',
+            html: '<p>A working recess flowchart has:</p><ul><li>An oval <b>Start</b> at the top and an oval <b>End</b> at the bottom.</li><li>A diamond with the question <b>Is it raining?</b></li><li><b>Two arrows</b> leaving the diamond, one labeled <b>Yes</b> and one labeled <b>No</b>.</li><li>A rectangle activity on each path, and an arrow from each activity to End.</li></ul><p>Trace it: Start → Is it raining? → <b>Yes</b> → your rainy-day activity → End. Then Start → Is it raining? → <b>No</b> → your dry-day activity → End. If either trace gets stuck or has to guess which way to go, something is missing.</p>'
           }],
-          finish: ['My flowchart has a start and an end.', 'Both decisions lead somewhere.', 'I tested both paths.']
+          finish: [
+            'Warm-up: Question 1 has a rainy-day and a dry-day activity.',
+            'Part 1: Question 2 has your flowchart with Start, End, a diamond and two labeled paths.',
+            'Part 2: Question 3 shows where each test ended up and what you changed, and you opened the check.',
+            'Wrap Up: Question 4 uses one path from your flowchart.'
+          ]
+        },
+        {
+          n: 3, title: 'Break It Down', key: 'g6-u2-l3', status: 'ready',
+          q: 'How do you solve a problem that’s too big to solve at once?',
+          plan: ['Warm-up: A Big Job', 'Read This First: One Piece at a Time', 'Part 1: Break Down the Game Afternoon', 'Part 2: Put It in Order', 'Part 3: Precise Steps', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Order Matters', when: 'after Questions 3 and 4',
+            html: '<p>Your list can be different. Here is one plan that works:</p><table><tr><th>Order</th><th>Subtask</th><th>Has to happen after…</th></tr><tr><td>1</td><td>Pick a date and get permission</td><td>Nothing. It comes first.</td></tr><tr><td>2</td><td>Choose the games</td><td>1</td></tr><tr><td>3</td><td>Make a list of supplies</td><td>2</td></tr><tr><td>4</td><td>Gather the supplies</td><td>3</td></tr><tr><td>5</td><td>Make a welcome sign</td><td>1 (any time before the event)</td></tr><tr><td>6</td><td>Set up the gym</td><td>4</td></tr><tr><td>7</td><td>Run the games</td><td>6</td></tr><tr><td>8</td><td>Clean up</td><td>7</td></tr></table><p><b>Order matters</b> when one subtask needs something another one makes: you can’t gather supplies until you know which games you’re playing. <b>Order doesn’t matter</b> when two subtasks don’t depend on each other: the welcome sign can be made before or after the supplies are gathered.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 names a big job and its smaller jobs.',
+            'Part 1: Question 2 lists at least 6 subtasks.',
+            'Part 2: Question 3 puts them in order, Question 4 explains when order matters, and you opened the check.',
+            'Part 3: Question 5 has your sign steps, and Question 6 explains one fix.',
+            'Wrap Up: Question 7 uses the game afternoon.'
+          ]
+        },
+        {
+          n: 4, title: 'Say It Again', key: 'g6-u2-l4', status: 'ready', extra: 'loops',
+          q: 'How can a short set of instructions do a lot of work?',
+          plan: ['Warm-up: Twenty Jumping Jacks', 'Read This First: Loops', 'Part 1: Spot the Pattern', 'Part 2: Loop the Staircase', 'Part 3: Big Steps', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Spot the Pattern', when: 'after Question 2',
+            html: '<table><tr><th>Route</th><th>Pattern</th><th>Loop</th></tr><tr><td>A</td><td>DOWN</td><td><b>REPEAT 3 DOWN</b></td></tr><tr><td>B</td><td>UP RIGHT</td><td><b>REPEAT 4 [UP RIGHT]</b></td></tr><tr><td>C</td><td>RIGHT RIGHT DOWN</td><td><b>REPEAT 3 [RIGHT RIGHT DOWN]</b></td></tr><tr><td>D</td><td>LEFT UP UP</td><td><b>REPEAT 2 [LEFT UP UP]</b></td></tr></table><p>To check a loop, count the moves: the number of moves in the pattern times the repeat number should equal the number of moves in the long route. Route C has 3 moves in the pattern, repeated 3 times: 9 moves.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 has a pattern and a loop for all four routes, and you opened the check.',
+            'Part 2: Question 3 has both versions of the Staircase route and the website message.',
+            'Part 3: Question 4 has your Big Steps loop and the website message.',
+            'Wrap Up: Question 5 compares fixing a loop with fixing the long version.'
+          ]
+        },
+        {
+          n: 5, title: 'Plan Like a Programmer', key: 'g6-u2-l5', status: 'ready',
+          q: 'How do programmers plan before they code?',
+          plan: ['Warm-up: What Goes In, What Comes Out', 'Read This First: Pseudocode', 'Part 1: Trace the Ticket Booth', 'Part 2: Pack the Backpack', 'Part 3: Trace a Partner’s Plan', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Ticket Booth', when: 'after Question 2',
+            html: '<table><tr><th>Age</th><th>Under 12?</th><th>Output</th></tr><tr><td>8</td><td>Yes</td><td>Ticket: $3</td></tr><tr><td>12</td><td><b>No</b></td><td><b>Ticket: $5</b></td></tr><tr><td>30</td><td>No</td><td>Ticket: $5</td></tr></table><p>Age 12 is the tricky one. 12 is not <i>under</i> 12, so the ELSE path runs. A computer follows the words exactly. If the theater wanted 12-year-olds to pay $3, the pseudocode would need to say “12 or under.” Inputs right at the edge are great test cases.</p>'
+          }, {
+            label: 'Check: Backpack Pseudocode', when: 'after Question 3',
+            html: '<p>Yours can use different words. It should have the same parts in the same order:</p><pre style="background:#f5f6f8;padding:12px;border-radius:8px;white-space:pre-wrap">check the planner\nREPEAT 3 TIMES\n    put the next homework folder in the bag\nEND REPEAT\nIF it is a gym day THEN\n    pack the gym shoes\nELSE\n    skip the gym shoes\nEND IF\nzip the bag</pre><p>The loop is the folders (3 times). The decision is “Is it a gym day?” Zipping the bag is outside both, so it happens once, at the end.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 names an input, an output and a decision.',
+            'Part 1: Question 2 has all three outputs, checked.',
+            'Part 2: Question 3 has backpack pseudocode with a REPEAT and an IF … ELSE, checked.',
+            'Part 3: Question 4 has your own pseudocode, and Question 5 explains one fix.',
+            'Wrap Up: Question 6 uses something from today.'
+          ]
         }
       ]
     },

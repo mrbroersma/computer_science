@@ -5,8 +5,47 @@ const routeChallenges = [
   { name: "Original guide route", start: { column: 0, row: 5 }, goal: "E2", blocked: ["B4"] },
   { name: "Practice 1 — Turn the corner", start: { column: 1, row: 5 }, goal: "D3", blocked: ["C4"] },
   { name: "Practice 2 — Find a detour", start: { column: 0, row: 3 }, goal: "E3", blocked: ["B2", "B3", "B4"] },
-  { name: "Practice 3 — Through the gap", start: { column: 4, row: 5 }, goal: "A1", blocked: ["B3", "C3", "D3", "E3", "C2"] }
+  { name: "Practice 3 — Through the gap", start: { column: 4, row: 5 }, goal: "A1", blocked: ["B3", "C3", "D3", "E3", "C2"] },
+  // Loop routes (Lesson 4, Say It Again). Shown only by the "loops" tool.
+  { name: "Loop 1 — Staircase", loop: true, start: { column: 0, row: 5 }, goal: "E1", blocked: ["A4", "C5", "B3", "D4", "C2", "E3", "D1"] },
+  { name: "Loop 2 — Big steps", loop: true, start: { column: 0, row: 5 }, goal: "E1", blocked: ["B5", "B4", "A2", "D3", "D2"] }
 ];
+
+// Turns typed text into a list of moves. Besides UP, DOWN, LEFT and RIGHT it accepts
+// REPEAT 4 RIGHT and REPEAT 3 [RIGHT UP] (loops can go inside brackets).
+function parseRoute(text, loops = true) {
+  const tokens = text.toUpperCase().replace(/[\[\]]/g, " $& ").split(/[\s,]+/).filter(Boolean);
+  let i = 0;
+  function list(inside) {
+    const moves = [];
+    while (i < tokens.length) {
+      const token = tokens[i];
+      if (token === "]") {
+        if (!inside) throw new Error("There is a ] without a matching [.");
+        i++;
+        return moves;
+      }
+      moves.push(...item());
+    }
+    if (inside) throw new Error("A [ is missing its ].");
+    return moves;
+  }
+  function item() {
+    const token = tokens[i++];
+    if (Object.hasOwn(routeMoves, token)) return [token];
+    if (token === "REPEAT" && loops) {
+      const count = Number(tokens[i++]);
+      if (!Number.isInteger(count) || count < 1 || count > 20) throw new Error("After REPEAT, write a number from 1 to 20, like REPEAT 4 RIGHT.");
+      if (tokens[i] === "[") { i++; const body = list(true); if (!body.length) throw new Error("The brackets after REPEAT are empty."); return Array(count).fill(body).flat(); }
+      if (!Object.hasOwn(routeMoves, tokens[i] || "")) throw new Error(`After REPEAT ${count}, write a command or [commands in brackets].`);
+      return Array(count).fill(tokens[i++]);
+    }
+    throw new Error(`"${token}" is not a command. Use UP, DOWN, LEFT, RIGHT${loops ? " or REPEAT" : ""}.`);
+  }
+  const moves = list(false);
+  if (moves.length > 200) throw new Error("That route is too long. Use fewer than 200 moves.");
+  return moves;
+}
 const routeMoves = { UP: [0, -1], DOWN: [0, 1], LEFT: [-1, 0], RIGHT: [1, 0] };
 const routeSquare = ({ column, row }) => routeColumns[column] + row;
 
@@ -46,20 +85,23 @@ function routeBoard(challenge) {
   </table>`;
 }
 
-function routeActivity() {
-  return `<div class="route-activity" aria-labelledby="route-heading">
+function routeActivity(loops = false) {
+  const list = routeChallenges.map((challenge, index) => ({ challenge, index }))
+    .filter(({ challenge }) => loops || !challenge.loop)
+    .sort((a, b) => Boolean(b.challenge.loop) - Boolean(a.challenge.loop));
+  return `<div class="route-activity" data-loops="${loops}" aria-labelledby="route-heading">
     <h3 id="route-heading">Test Your Route</h3>
     <p>Your guide tells you when to use this. Type your commands, run the route and copy the result message into your guide.</p>
     <label for="route-challenge">Choose a route</label>
     <select id="route-challenge">
-      ${routeChallenges.map((challenge, index) => `<option value="${index}">${challenge.name}</option>`).join("")}
+      ${list.map(({ challenge, index }) => `<option value="${index}">${challenge.name}</option>`).join("")}
     </select>
     <p class="route-goal"></p>
     <div class="route-layout">
       <div class="route-grid"></div>
       <form class="route-form">
         <label for="route-commands"><strong>Your commands</strong></label>
-        <p id="route-help">Use UP, DOWN, LEFT, and RIGHT. Separate commands with spaces, commas, or a new line.</p>
+        <p id="route-help">Use UP, DOWN, LEFT, and RIGHT. Separate commands with spaces, commas, or a new line.${loops ? " For a loop, write REPEAT 4 RIGHT or REPEAT 3 [RIGHT UP]." : ""}</p>
         <textarea id="route-commands" rows="4" maxlength="500" aria-describedby="route-help" spellcheck="false"></textarea>
         <div class="route-buttons">
           <button class="btn" type="submit">Run route</button>
@@ -106,10 +148,17 @@ function connectRouteActivity(panel) {
   form.addEventListener("submit", event => {
     event.preventDefault();
     reset();
-    const commands = input.value.toUpperCase().split(/[\s,]+/).filter(Boolean);
-    const badIndex = commands.findIndex(command => !Object.hasOwn(routeMoves, command));
-    if (!commands.length || badIndex !== -1) {
-      status.textContent = commands.length ? `Command ${badIndex + 1} is unknown. Use UP, DOWN, LEFT, or RIGHT.` : "Enter at least one command.";
+    const loops = panel.dataset.loops === "true";
+    let commands;
+    try {
+      commands = parseRoute(input.value, loops);
+    } catch (error) {
+      status.textContent = error.message;
+      input.focus();
+      return;
+    }
+    if (!commands.length) {
+      status.textContent = "Enter at least one command.";
       input.focus();
       return;
     }
@@ -149,5 +198,6 @@ function connectRouteActivity(panel) {
 
 // Interactive tools a lesson can show with extra: '<name>' (see grades/g6.js).
 const EXTRAS = {
-  route: { html: routeActivity, connect: root => connectRouteActivity(root.querySelector(".route-activity")) }
+  route: { html: () => routeActivity(false), connect: root => connectRouteActivity(root.querySelector(".route-activity")) },
+  loops: { html: () => routeActivity(true), connect: root => connectRouteActivity(root.querySelector(".route-activity")) }
 };
