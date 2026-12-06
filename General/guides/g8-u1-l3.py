@@ -53,7 +53,7 @@ g.callout('LOCK IN, THEN CHECK', [
 
 g.banner('Part 2 — Draw a Border')
 g.steps([
-    'Go to <b>makecode.microbit.org</b> and start a <b>New Project</b> named <b>L3 Conditions</b>. Rebuild your nested loop from Lesson 2 with the variables x and y (open your L2 Loops project in another tab if you need to look at it).',
+    'Go to <b>makecode.microbit.org</b> (check that you’re signed in with Clever, top right) and start a <b>New Project</b> named <b>L3 Conditions</b>. Rebuild your nested loop from Lesson 2 with the variables x and y (open your L2 Loops project in another tab if you need to look at it).',
     'From <b>Logic</b>, drag an <b>if true then</b> block into the inner loop and move the <b>plot x y</b> block inside it.',
     'Build the condition for a border, the outside ring of LEDs: x is 0 <b>or</b> x is 4 <b>or</b> y is 0 <b>or</b> y is 4. To join four parts, put <b>or</b> blocks inside each other.',
     'Run it in the simulator, then download it to your micro:bit. Check that the 16 outside LEDs light and the 9 inside ones don’t.'])

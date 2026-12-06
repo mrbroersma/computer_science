@@ -44,7 +44,7 @@ g.callout('THE BIG IDEA', big='Two loops, one plot block, 25 LEDs.')
 
 g.banner('Part 1 — One Loop, One Row')
 g.steps([
-    'Go to <b>makecode.microbit.org</b> and start a <b>New Project</b> named <b>L2 Loops</b>.',
+    'Go to <b>makecode.microbit.org</b> (check that you’re signed in with Clever, top right) and start a <b>New Project</b> named <b>L2 Loops</b>.',
     'From <b>Loops</b>, drag <b>for index from 0 to 4</b> into <b>on start</b>. From <b>Led</b>, put a <b>plot x 0 y 0</b> inside the loop.',
     'Drag the round <b>index</b> variable out of the for block and drop it into the <b>x</b> slot of plot. From <b>Basic</b>, add <b>pause (ms) 100</b> after the plot so you can watch the order.',
     'Run it in the simulator, then download it to your micro:bit. Then change the plot so the loop lights the <b>middle column</b> instead. Then try the <b>bottom row</b>.'])

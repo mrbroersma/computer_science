@@ -27,7 +27,7 @@ SITE.grades.push({
         {
           n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready',
           q: 'How does a micro:bit know which light to turn on?',
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Every Part: build and test your program in the simulator, then download it to your micro:bit.' }, CODE_COACH],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Sign in with Clever. Every Part: build and test your program in the simulator, then download it to your micro:bit.' }, CODE_COACH],
           plan: ['Warm-up: Millions of Lights', 'Read This First: Addresses for Lights', 'Part 1: Meet MakeCode', 'Part 2: Plot by Address', 'Part 3: Buttons', 'Wrap Up'],
           checks: [{
             label: 'Check: Plot by Address', when: 'after Question 3',

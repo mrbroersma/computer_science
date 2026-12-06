@@ -43,7 +43,7 @@ g.callout('THE BIG IDEA', big='A computer can’t point. It needs an exact addre
 
 g.banner('Part 1 — Meet MakeCode')
 g.steps([
-    'Open a new tab and go to <b>makecode.microbit.org</b>. Click <b>New Project</b>. Name it <b>L1 Hello</b> and your first name.',
+    'Open a new tab and go to <b>makecode.microbit.org</b>. Click <b>Sign In</b> at the top right, choose <b>Clever</b> and log in with your school account. Then click <b>New Project</b>. Name it <b>L1 Hello</b> and your first name.',
     'Click <b>Basic</b> in the list of block categories. Drag a <b>show icon</b> block into the <b>on start</b> block. Watch the simulator on the left: the heart appears.',
     'Delete the <b>forever</b> block for now: drag it back onto the categories list.',
     'Click <b>Led</b> (under Basic). Drag a <b>plot x 0 y 0</b> block under show icon. Change it to x 2 and y 2. What changed in the simulator?',
