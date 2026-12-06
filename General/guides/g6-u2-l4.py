@@ -69,6 +69,7 @@ g.table(None, [
     ['<b>My loop</b>', ''],
     ['<b>Website message</b>', ''],
     ['<b>Number of moves the robot made</b>', ''],
+    ['<b>Which version is shorter, and which is easier to read? Why?</b>', ''],
 ], widths=[40, 60])
 
 g.banner('Part 3 — Loops in a Real Game')
@@ -95,7 +96,7 @@ g.question('Suppose the pattern in your Staircase loop had a mistake. Why is it 
 g.callout('BEFORE YOU FINISH', checklist=[
     'Warm-up: Question 1 is answered.',
     'Part 1: Question 2 has a pattern and a loop for all four routes, and you opened the check.',
-    'Part 2: Question 3 has both versions of the Staircase route and the website message.',
+    'Part 2: Question 3 has both versions of the Staircase route, the website message and which version is easier to read.',
     'Part 3: Question 4 has your highest Blockly Maze level and a screenshot of your level 5 blocks.',
     'Wrap Up: Question 5 compares fixing a loop with fixing the long version.'])
 
