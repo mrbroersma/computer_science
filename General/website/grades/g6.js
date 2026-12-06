@@ -11,6 +11,9 @@
 //   review  { big, text: [paragraph, ...], words: [[word, meaning, example], ...] }: the study guide
 //           at the bottom of the lesson page and on the unit page. Use the guide's Quick Review and Key Words.
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
+//
+// A unit can list quizzes: [{ key, title, text }]. Each shows on the unit page with a Start button while its
+// registry row is Open. The quiz itself is a Google Form built from the registry's Quiz Bank tab.
 
 SITE.grades.push({
   n: 6,

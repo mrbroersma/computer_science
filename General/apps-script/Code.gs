@@ -36,6 +36,11 @@ function doGet(event) {
     }
     const a = assignment_(key);
     if (!a) return page_('Guide unavailable', 'Ask your teacher for the activity guide.');
+    if (a.mode === 'quiz') {
+      if (!studentName_(a.course, email)) return page_('Quiz unavailable', 'Ask your teacher to check your class roster.');
+      if (!a.open || !a.templateId) return page_('Quiz is closed', 'Your teacher will let you know when to start.');
+      return page_('Your quiz', 'Opening your quiz. Work on your own: no AI, notes or other tabs.', quizUrl_(a), true);
+    }
     const tag = copyTag_(a, email);
 
     // 1. A copy opened or prepared in the last 6 hours: no search, just a quick check that you
@@ -179,12 +184,13 @@ function assignment_(key) {
 
 function toAssignment_(row) {
   const code = row.Course || row.Grade;
-  if (!code || !row.Unit || !row.Title || !row.TemplateId) return null;
+  const mode = (row.Mode || 'solo').toLowerCase();
+  if (!code || !row.Unit || !row.Title || (!row.TemplateId && mode !== 'quiz')) return null;   // a quiz gets its Form from Build quiz
   return {
     key: row.Key,            // as typed, because copy keys made by earlier versions used it this way
     course: course_(code), unit: row.Unit, lesson: row.Lesson || (row.Key.match(/-l([1-9][0-9]*)$/) || [])[1] || '',
-    title: row.Title, templateId: row.TemplateId,
-    mode: (row.Mode || 'solo').toLowerCase(), open: String(row.Open).toUpperCase() === 'TRUE'
+    title: row.Title, templateId: row.TemplateId || '',
+    mode: mode, open: String(row.Open).toUpperCase() === 'TRUE'
   };
 }
 
@@ -418,11 +424,17 @@ function listAssignmentsForAdmin() {
     let a;
     try { a = toAssignment_(row); } catch (err) { problems.push(row.Key + ': ' + err.message); return; }
     if (!a) { problems.push(row.Key + ': missing Course, Unit, Title or TemplateId.'); return; }
+    if (a.mode === 'quiz') {   // no folder or copies: list it with its submissions
+      lessons.push({ key: a.key.toLowerCase(), course: a.course.code, unit: Number(a.unit) || 0, lesson: 998,
+        title: 'U' + a.unit + ' ' + a.title, open: a.open, solo: false, quiz: true, built: !!a.templateId, copies: quizResponses_(a) });
+      return;
+    }
     const folder = props[folderKey_(a)];
     lessons.push({
       key: a.key.toLowerCase(), course: a.course.code, unit: Number(a.unit) || 0, lesson: Number(a.lesson) || 999,
       title: 'U' + a.unit + (a.lesson ? 'L' + a.lesson : '') + ' ' + a.title,
-      open: a.open, solo: a.mode === 'solo', copies: folder ? countCopies_(folder) : 0
+      open: a.open, solo: a.mode === 'solo', quiz: a.mode === 'quiz', built: !!a.templateId,
+      copies: a.mode === 'quiz' ? quizResponses_(a) : folder ? countCopies_(folder) : 0
     });
   });
   return { courses: courses, lessons: lessons, problems: problems };

@@ -22,6 +22,7 @@ function gradeAssignment(key) {
   requireTeacher_();
   const a = assignment_(String(key || '').trim().toLowerCase());
   if (!a) throw new Error('No assignment called ' + key + ', or its row is missing a TemplateId.');
+  if (a.mode === 'quiz') return gradeQuiz_(a);
   const k = a.key.toLowerCase();
   const started = Date.now();
   const review = readClaudeReview_(k);
@@ -304,8 +305,8 @@ function markReviewUsed_(key) {
 // linking to the lesson page). Grades go in as DRAFTS: students see nothing until you click Return.
 function pushToClassroom_(a, book) {
   const k = a.key.toLowerCase();
-  const m = k.match(/^g(\d+)-u(\d+)-l(\d+)$/);
-  const pageUrl = 'https://cs.dmcsemail.org/' + (m ? '#/g' + m[1] + '/u' + m[2] + '/l' + m[3] : '');
+  const m = k.match(/^g(\d+)-u(\d+)(?:-l(\d+))?/);
+  const pageUrl = 'https://cs.dmcsemail.org/' + (m ? '#/g' + m[1] + '/u' + m[2] + (a.lesson && m[3] ? '/l' + m[3] : '') : '');
   const title = 'U' + a.unit + (a.lesson ? ' L' + a.lesson : '') + ' ' + a.title;
   const props = PropertiesService.getScriptProperties();
   let posted = 0;

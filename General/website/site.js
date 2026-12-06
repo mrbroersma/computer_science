@@ -145,6 +145,11 @@
       ${studied.length ? `<div class="card step"><div class="num">📖</div><div><h3>Study guide</h3>
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
+      ${(u.quizzes || []).map(q => `<div class="card step"><div class="num">✎</div><div><h3>${esc(q.title)}</h3>
+        <p class="small">${esc(q.text || '')}${studied.length ? ` Study with the <a href="${g(gr.n)}/u${u.n}/study">Unit ${u.n} study guide</a>.` : ''}</p>
+        ${isOpen(q.key) ? `<a class="btn" href="${startUrl(q.key)}" target="_blank" rel="noopener">Start ${esc(q.title)}</a>
+          <p class="small">Work on your own: no AI, notes or other tabs. You can submit once.</p>`
+                        : '<span class="locked">Not open yet</span>'}</div></div>`).join('')}
       <h2>Lessons</h2>
       ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
       <ul class="lessons">${u.lessons.map(l => {

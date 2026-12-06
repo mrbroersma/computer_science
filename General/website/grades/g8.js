@@ -21,6 +21,7 @@ SITE.grades.push({
       n: 1, title: 'Code Studio', theme: 'blue',
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
+      quizzes: [{ key: 'g8-u1-quiz1', title: 'Quiz 1', text: 'Covers Lessons 1 to 5: coordinates, loops, conditions, animation and button events.' }],
       project: { key: 'g8-u1-project', title: 'Function Library', status: 'soon',
         text: 'Your team builds and documents a small library of micro:bit functions, tests it, and then builds a program with another team’s library and gives them credit.' },
       lessons: [
@@ -120,8 +121,72 @@ SITE.grades.push({
             'Wrap Up: Question 6 uses an example from your program.'
           ]
         },
-        { n: 4, title: 'Make It Move', key: 'g8-u1-l4', status: 'soon', q: 'How do variables turn a picture into an animation?' },
-        { n: 5, title: 'Buttons and Choices', key: 'g8-u1-l5', status: 'soon', q: 'How can a program react to what the user does?' },
+        {
+          n: 4, title: "Make It Move", key: 'g8-u1-l4', status: 'ready',
+          q: "How do variables turn a picture into an animation?",
+          review: {
+            big: "An animation is frames shown one after another. A variable remembers where the picture is.",
+            text: [
+              "You made a dot move. A <b>variable</b> named x stores the dot’s column. Each time through the forever loop is one <b>frame</b>: clear the screen, plot the dot at x, <b>pause</b>, then change x by 1. Change a variable a little each frame, and the picture moves. That’s an <b>animation</b>.",
+              "The grid only goes from 0 to 4, so once x reaches 5 the dot disappears. <b>if x &gt; 4 then set x to 0</b> makes it wrap back to the left edge. The pause sets the speed: a short pause is fast, a long pause is slow."
+            ],
+            words: [
+              ["variable", "A named place to store a value that can change.", "x starts at 0 and goes up by 1 each frame"],
+              ["animation", "Pictures shown one after another so something looks like it’s moving.", "A dot sliding across the micro:bit"],
+              ["frame", "One picture in an animation.", "Frame 3 shows the dot at (2, 2)"],
+              ["pause", "Waits a number of milliseconds before the next block runs.", "pause 200 waits one fifth of a second"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 2 and 3: build the moving dot, make it wrap, and try different speeds on your micro:bit." }, CODE_COACH],
+          plan: ["Warm-up: Flipbooks", "Read This First: Frames and Variables", "Part 1: Predict the Frames", "Part 2: Make It Move", "Part 3: Speed and Direction", "Wrap Up"],
+          checks: [{
+            label: "Check: Frames", when: "after Question 2",
+            html: "<table><tr><th>Frame</th><th>x</th><th>LED</th></tr><tr><td>1</td><td>0</td><td>(0, 2)</td></tr><tr><td>2</td><td>1</td><td>(1, 2)</td></tr><tr><td>3</td><td>2</td><td>(2, 2)</td></tr><tr><td>4</td><td>3</td><td>(3, 2)</td></tr><tr><td>5</td><td>4</td><td>(4, 2)</td></tr><tr><td>6</td><td>5</td><td>None</td></tr><tr><td>7</td><td>6</td><td>None</td></tr></table><p>Frames 6 and 7 show <b>nothing</b>. x keeps going up, but there is no column 5 or 6, so the dot is off the grid. Without a fix it never comes back. That’s what Part 2 fixes.</p>"
+          }, {
+            label: "Check: Wrap Around", when: "after Question 3",
+            html: "<p><b>Before the fix:</b> the dot crossed once and disappeared, because x kept growing past 4 and the grid has no LED there.</p><p><b>The fix:</b> at the end of the forever loop, <code>if x &gt; 4 then set x to 0</code>. <code>if x = 5</code> also works. Now x goes 0, 1, 2, 3, 4, 0, 1, … and the dot keeps crossing.</p><p>If your dot skips column 0 or column 4, check where the if block is. It should come after <b>change x by 1</b>.</p>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has x and the LED for all 7 frames, and you opened the check.",
+            "Part 2: Question 3 explains what happened before and after the fix, and you opened the check.",
+            "Part 3: Questions 4 and 5 have your speed test, share link and screenshot. Question 6 has your Code Coach practice.",
+            "Wrap Up: Question 7 uses the words variable, frame and pause."
+          ]
+        },
+        {
+          n: 5, title: "Buttons and Choices", key: 'g8-u1-l5', status: 'ready',
+          q: "How can a program react to what the user does?",
+          review: {
+            big: "Events change the state. The forever loop shows whatever the state says.",
+            text: [
+              "You split a program into two jobs. <b>Event handlers</b> like <b>on button A pressed</b> and <b>on shake</b> run when something happens, and all they do is change a variable. That variable is the program’s <b>state</b>: what it remembers right now, like which picture to show or how fast to go.",
+              "The forever loop reads the state and acts on it. <b>if/else</b> picks between two actions: if mode = 0 show a heart, else show a smiley. Shaking is noticed by a <b>sensor</b>, the accelerometer, which feels movement."
+            ],
+            words: [
+              ["event handler", "Blocks that run when an event happens.", "on button A pressed → set mode to 0"],
+              ["if/else", "Runs one set of blocks if a condition is true, and the other set if it is false.", "if mode = 0 show heart, else show smiley"],
+              ["state", "What a program remembers right now, stored in a variable.", "mode is 1, so the smiley shows"],
+              ["sensor", "A part that measures something in the world.", "The accelerometer feels a shake"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 2 and 3: build button and shake events that change a variable, and test them on your micro:bit." }, CODE_COACH],
+          plan: ["Warm-up: Remember My Choice", "Read This First: Events and State", "Part 1: Predict the State", "Part 2: Build It", "Part 3: Change an Animation While It Runs", "Wrap Up"],
+          checks: [{
+            label: "Check: Mode Trace", when: "after Question 2",
+            html: "<table><tr><th>What happens</th><th>mode</th><th>Picture</th></tr><tr><td>The program starts</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr><tr><td>Press B again</td><td>1</td><td>Smiley</td></tr><tr><td>Press A</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr></table><p>Pressing B twice doesn’t change anything the second time: mode is already 1. The buttons only set the state. The forever loop’s if/else decides the picture.</p>"
+          }, {
+            label: "Check: Speed Controls", when: "after Question 4",
+            html: "<table><tr><th>Event</th><th>Variable</th><th>What you see</th></tr><tr><td>Press A</td><td>speed = 500</td><td>The dot slows down</td></tr><tr><td>Press B</td><td>speed = 50</td><td>The dot speeds up</td></tr><tr><td>Shake</td><td>x = 0</td><td>The dot jumps back to the left edge and keeps going</td></tr></table><p>If the speed never changes, check the pause block: it must hold the round <b>speed</b> variable, not a number.</p>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has mode and the picture for every row, and you opened the check.",
+            "Part 2: Question 3 says whether the real micro:bit matched.",
+            "Part 3: Question 4 has all three events, your share link and a screenshot, and you opened the check. Question 5 has your Code Coach quiz.",
+            "Wrap Up: Question 6 explains what the variable remembers and what changes it."
+          ]
+        },
         { n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'soon', q: 'How do programmers find a mistake they can’t see?' },
         { n: 7, title: 'Write It Once', key: 'g8-u1-l7', status: 'soon', q: 'Why do programmers turn repeated code into a function?' },
         { n: 8, title: 'Functions That Take Input', key: 'g8-u1-l8', status: 'soon', q: 'How can one function draw something different every time?' },
