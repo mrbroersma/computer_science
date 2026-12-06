@@ -63,7 +63,10 @@ Grade 6: U1 blue, U2 green, U3 orange, U4 purple, U5 red. Grade 8: U1 blue, U2 p
 
 ## AI tags
 
-CFDA puts one tag, in bold 9 pt capitals in the unit color, above every question: 🧠 YOUR OWN THINKING — no AI · 🤖 USE GEMINI · ✅ AI CAN HELP — answer in your own words. Grade 6 and 7 guides leave the tags and the legend out, because students don't use AI tools. Grade 8 uses them once the Gemini decision in TODO.md is made. Until then, leave them out.
+CFDA puts one tag, in bold 9 pt capitals in the unit color, above every question: 🧠 YOUR OWN THINKING — no AI · 🤖 USE THE GEM · ✅ AI CAN HELP — answer in your own words. Make the guide with `Guide(…, ai=True)`; `g.question(…, tag='gem')` and `g.number(…, tag='help')` set a question's tag, and 🧠 is the default.
+
+- **Grade 8** uses the tags. Its AI steps go through a **Gem**, a version of Gemini the teacher sets up and shares, not open Gemini chat. Name the Gem in the step, say exactly what to type, and ask students to record what it said. Gem instructions live in the "Grade 8 Gems" Doc in the 8th Grade folder, and each Gem's link goes in `GEMS` in `grades/g8.js` so it shows on the lesson page. Gems give hints and quizzes, never finished code.
+- **Grades 6 and 7** leave the tags and the legend out, because students don't use AI tools.
 
 ## Writing
 

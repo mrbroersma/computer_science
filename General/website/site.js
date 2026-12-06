@@ -158,10 +158,10 @@
         <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
       </div></div>` : ''}
 
-      ${(l.resources || []).length ? `<div class="card step"><div class="num">${step++}</div><div>
+      ${(l.resources || []).filter(r => r.url).length ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>Websites for this lesson</h3>
         <p>Your guide tells you when to open each one. They open in a new tab.</p>
-        <ul class="resources">${l.resources.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>${r.text ? `<span class="small">${esc(r.text)}</span>` : ''}</li>`).join('')}</ul>
+        <ul class="resources">${l.resources.filter(r => r.url).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>${r.text ? `<span class="small">${esc(r.text)}</span>` : ''}</li>`).join('')}</ul>
       </div></div>` : ''}
 
       ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}

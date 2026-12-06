@@ -1,6 +1,13 @@
 // Grade 8. Loaded by index.html after course.js. Edit this file to change Grade 8.
 // Lesson fields are described at the top of grades/g6.js.
 
+// Gemini Gems students use (setup and instructions: the "Grade 8 Gems" Doc in the 8th Grade folder).
+// Paste each Gem's share link here. A Gem with no link is left off the lesson pages.
+const GEMS = {
+  codeCoach: ''   // Code Coach: Unit 1 hints and quizzes
+};
+const CODE_COACH = { title: 'Code Coach (Gemini Gem)', url: GEMS.codeCoach, text: 'Hints and practice. It won’t write your code for you.' };
+
 SITE.grades.push({
   n: 8,
   title: 'Grade 8 Computer Science',
@@ -18,9 +25,61 @@ SITE.grades.push({
       project: { key: 'g8-u1-project', title: 'Function Library', status: 'soon',
         text: 'Your team builds and documents a small library of micro:bit functions, tests it, and then builds a program with another team’s library and gives them credit.' },
       lessons: [
-        { n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'soon', q: 'How does a micro:bit know which light to turn on?' },
-        { n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'soon', q: 'How can two loops work together to cover a whole grid?' },
-        { n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'soon', q: 'How can a program check more than one thing before it acts?' },
+        {
+          n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready',
+          q: 'How does a micro:bit know which light to turn on?',
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Every Part: build and test your program in the simulator, then download it to your micro:bit.' }, CODE_COACH],
+          plan: ['Warm-up: Millions of Lights', 'Read This First: Addresses for Lights', 'Part 1: Meet MakeCode', 'Part 2: Plot by Address', 'Part 3: Buttons', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Plot by Address', when: 'after Question 3',
+            html: '<p>(0, 0), (4, 0), (0, 4), (4, 4) and (2, 2) light <b>the four corners and the center</b>, like the five on a die.</p><p>One smiley that works: eyes at <b>(1, 1)</b> and <b>(3, 1)</b>, mouth at <b>(0, 3), (1, 4), (2, 4), (3, 4), (4, 3)</b>. Yours can be different. Check that y gets bigger as you go <b>down</b>: the mouth has bigger y values than the eyes.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 explains what changed and why.',
+            'Part 2: Question 3 has your prediction, the result and your smiley coordinates, and you opened the check. Question 4 has your Code Coach quiz score.',
+            'Part 3: Question 5 has your share link, a screenshot and what happened on the real micro:bit.',
+            'Wrap Up: Question 6 names an input, an output and an event.'
+          ]
+        },
+        {
+          n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready',
+          q: 'How can two loops work together to cover a whole grid?',
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 to 3: build your loops and watch the order the LEDs light on your micro:bit.' }, CODE_COACH],
+          plan: ['Warm-up: 25 Squares', 'Read This First: Counting Loops', 'Part 1: One Loop, One Row', 'Part 2: Predict the Order', 'Part 3: Make a Pattern', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Nested Order', when: 'after Questions 3 and 4',
+            html: '<table><tr><th>Order</th><th>y</th><th>x</th><th>LED</th></tr><tr><td>1</td><td>0</td><td>0</td><td>(0, 0)</td></tr><tr><td>2</td><td>0</td><td>1</td><td>(1, 0)</td></tr><tr><td>3</td><td>0</td><td>2</td><td>(2, 0)</td></tr><tr><td>4</td><td>0</td><td>3</td><td>(3, 0)</td></tr><tr><td>5</td><td>0</td><td>4</td><td>(4, 0)</td></tr><tr><td>6</td><td>1</td><td>0</td><td>(0, 1)</td></tr><tr><td>7</td><td>1</td><td>1</td><td>(1, 1)</td></tr></table><p>With y outside, the LEDs light <b>row by row</b>, left to right, like reading a page. The inner loop (x) finishes a whole row before y changes.</p><p>Swap them so x is outside, and they light <b>column by column</b>, top to bottom. Same 25 LEDs, different order.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 has the plot blocks for the middle column and bottom row.',
+            'Part 2: Questions 3 and 4 have your trace and prediction, and you opened the check.',
+            'Part 2: Question 5 has the Code Coach loop, your trace and whether you were right.',
+            'Part 3: Question 6 has your share link and screenshot.',
+            'Wrap Up: Question 7 uses the words outer loop and inner loop.'
+          ]
+        },
+        {
+          n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready',
+          q: 'How can a program check more than one thing before it acts?',
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 2 and 3: add conditions to your nested loop to draw a border, a diagonal and a checkerboard.' }, CODE_COACH],
+          plan: ['Warm-up: School Rules', 'Read This First: and, or, not', 'Part 1: Predict', 'Part 2: Draw a Border', 'Part 3: Diagonal and Checkerboard', 'Wrap Up'],
+          checks: [{
+            label: 'Check: True or False', when: 'after Question 2',
+            html: '<table><tr><th>Point</th><th>x = 0 or y = 0</th><th>x = 0 and y = 0</th><th>x = y</th><th>not (y = 4)</th></tr><tr><td>(0, 3)</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>(2, 2)</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>(0, 0)</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>(4, 4)</td><td>F</td><td>F</td><td>T</td><td>F</td></tr><tr><td>(3, 1)</td><td>F</td><td>F</td><td>F</td><td>T</td></tr></table><p><b>and</b> needs both parts true, so it was only true at (0, 0). <b>or</b> needs just one. <b>not</b> flips the answer: (4, 4) is the only point where y = 4, so it is the only F in that column.</p>'
+          }, {
+            label: 'Check: Pattern Conditions', when: 'after Question 4',
+            html: '<p><b>Diagonal:</b> <code>x = y</code>. It lights (0, 0), (1, 1), (2, 2), (3, 3), (4, 4). (1, 2) should not light.</p><p><b>Checkerboard:</b> <code>remainder of (x + y) ÷ 2 = 0</code>. It lights (0, 0), (1, 1), (2, 0) and every square where x + y is even. (1, 0) should not light. If you used <code>= 1</code> instead, you drew the other checkerboard, which is also right.</p><p>Your blocks might be arranged differently. If your test points come out the way the table says, your condition works.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 has a rule with AND or OR.',
+            'Part 1: Question 2 has T or F for every box, checked.',
+            'Part 2: Question 3 has all four test results for your border.',
+            'Part 3: Question 4 has both conditions, test points, your share link and a screenshot, and you opened the check. Question 5 says how you used the Gem.',
+            'Wrap Up: Question 6 uses an example from your program.'
+          ]
+        },
         { n: 4, title: 'Make It Move', key: 'g8-u1-l4', status: 'soon', q: 'How do variables turn a picture into an animation?' },
         { n: 5, title: 'Buttons and Choices', key: 'g8-u1-l5', status: 'soon', q: 'How can a program react to what the user does?' },
         { n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'soon', q: 'How do programmers find a mistake they can’t see?' },

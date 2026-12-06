@@ -122,7 +122,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [x] Grade 8 course overview rewritten for 4 days a week, 72 meetings, 4 units (2026-12-04)
 - [ ] Pick the Code.org AI and Machine Learning lessons for Unit 2 (about 12 meetings: train a model in AI Lab and build it into an app; skip what CFDA Unit 1 covers)
 - [x] Unit 1 Code Studio overview expanded to 14 lessons (2026-12-04)
-- [ ] Unit 1 Function Library: guides and lesson pages (MakeCode micro:bit, 14 meetings)
+- [ ] Unit 1 Code Studio: guides and lesson pages (MakeCode micro:bit, 14 meetings). L1–L3 done 2026-12-05 (Hello micro:bit, Loops Inside Loops, Two Conditions at Once), Open FALSE
 - [ ] Unit 2 and Unit 3 unit overviews mapping each meeting to a Code.org lesson, plus our guides that wrap them (warm-up, keywords, evidence of Code.org work, wrap-up)
 - [ ] Fold Code.org "Lesson 0: Intro to App Lab" into the first Code.org meeting
 - [ ] Code.org class section for the cohort; Classroom IDs for Semester 2 in the Courses tab (Classroom S2); set Semester to 2 on the Settings tab

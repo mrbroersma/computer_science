@@ -29,18 +29,26 @@ CALLOUTS = {  # label: (fill, bar, label color); None means the unit's colors
     'HEADS UP': ('#FFF6E0', '#D99A00', '#B07A00'),
     'LOCK IN, THEN CHECK': ('#FDECEC', '#C0392B', '#C0392B'),
 }
+TAGS = {  # CFDA's AI tags, shown above each question when a guide is made with ai=True (Grade 8)
+    'think': '🧠 YOUR OWN THINKING — no AI',
+    'gem':   '🤖 USE THE GEM',
+    'help':  '✅ AI CAN HELP — answer in your own words',
+}
 CELL = 'border:0.5pt solid #C9CDD6;padding:5pt'
 TABLE = '<table style="width:100%;border-collapse:collapse">'
 
 
 class Guide:
-    def __init__(self, title, grade, unit, unit_title, lesson, question, theme):
+    def __init__(self, title, grade, unit, unit_title, lesson, question, theme, ai=False):
         self.main, self.light, self.box, self.line, self.deep = THEMES[theme]
         self.out = []
+        self.ai = ai
         self.q = 0  # question number, straight through the guide
         self.p('Name: ______________________________ Period: ______ Date: ____________')
         self.out.append(f'<h1 style="font-family:Arial;font-size:24pt;font-weight:bold;color:{self.main};margin:0">{title} — Activity Guide</h1>')
         self.p(f'Grade {grade} · Unit {unit}: {unit_title} · Lesson {lesson} · {question}', color='#4A4F5E')
+        if ai:
+            self.p('Look for the tag above each question:  🧠 your own thinking, no AI  ·  🤖 use the Gem named in the step  ·  ✅ AI can help, but answer in your own words', size=9, color='#4A4F5E')
         self.title = title
 
     # Plain pieces
@@ -78,10 +86,20 @@ class Guide:
                         f'<p style="font-size:13pt;font-weight:bold;color:#FFFFFF">{text}</p></td></tr></table>')
         self.gap()
 
-    def question(self, text, starter, lines=2):
-        """A numbered question with its response box. Returns the question number."""
+    def tag(self, kind='think'):
+        if self.ai:
+            self.p(TAGS[kind], size=9, color=self.main, bold=True)
+
+    def number(self, text, tag='think'):
+        """A numbered question line with its AI tag, for questions answered in a table. Returns its number."""
         self.q += 1
+        self.tag(tag)
         self.p(f'<b>{self.q}.</b> {text}')
+        return self.q
+
+    def question(self, text, starter, lines=2, tag='think'):
+        """A numbered question with its response box. Returns the question number."""
+        self.number(text, tag)
         self.response(starter, lines)
         return self.q
 
