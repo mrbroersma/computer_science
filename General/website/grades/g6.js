@@ -13,7 +13,6 @@
 SITE.grades.push({
   n: 6,
   title: 'Grade 6 Computer Science',
-  facts: 'Full year · Twice a week · About 72 meetings',
   question: 'How do you give a computer instructions it can follow exactly?',
   intro: [
     'In sixth grade you will learn to think like a programmer: break a big problem into small steps, write instructions a computer can follow exactly, and find and fix your mistakes.',
@@ -21,7 +20,7 @@ SITE.grades.push({
   ],
   units: [
     {
-      n: 1, title: 'Digital Launch', theme: 'blue', length: '8 meetings',
+      n: 1, title: 'Digital Launch', theme: 'blue',
       question: 'How do I work smart, safe and fair on a computer?',
       blurb: 'Log in, organize your Drive, format documents, keep your accounts safe and credit the work you use.',
       project: { key: 'g6-u1-project', title: 'New Student Survival Guide', status: 'soon',
@@ -29,7 +28,7 @@ SITE.grades.push({
       lessons: []
     },
     {
-      n: 2, title: 'Algorithms and Flowcharts', theme: 'green', length: '12 meetings',
+      n: 2, title: 'Algorithms and Flowcharts', theme: 'green',
       question: 'How do you give instructions a computer can follow exactly?',
       blurb: 'Write commands for a partner who plays a robot, draw decisions as flowcharts, and test every path.',
       project: { key: 'g6-u2-project', title: 'Help Desk Flowchart', status: 'soon',
@@ -124,7 +123,7 @@ SITE.grades.push({
       ]
     },
     {
-      n: 3, title: 'Coding Stories in Scratch', theme: 'orange', length: '14 meetings',
+      n: 3, title: 'Coding Stories in Scratch', theme: 'orange',
       question: 'How do events, loops and decisions bring a program to life?',
       blurb: 'Make characters respond to clicks and keys, repeat actions with loops, make choices with if/else and keep track of things with variables.',
       project: { key: 'g6-u3-project', title: 'Interactive Story', status: 'soon',
@@ -132,7 +131,7 @@ SITE.grades.push({
       lessons: []
     },
     {
-      n: 4, title: 'Pixels, Color and Binary', theme: 'purple', length: '10 meetings',
+      n: 4, title: 'Pixels, Color and Binary', theme: 'purple',
       question: 'How does a computer turn 0s and 1s into a picture?',
       blurb: 'Find out how a screen builds a picture from pixels, and how a computer stores each color as a number.',
       project: { key: 'g6-u4-project', title: 'Sprite Studio', status: 'soon',
@@ -140,7 +139,7 @@ SITE.grades.push({
       lessons: []
     },
     {
-      n: 5, title: 'Game Design in MakeCode Arcade', theme: 'red', length: '22 meetings',
+      n: 5, title: 'Game Design in MakeCode Arcade', theme: 'red',
       question: 'What makes a game fun, fair and free of bugs?',
       blurb: 'Design and build your own game, write test cases, have classmates playtest it and fix what they find. The year ends with Arcade Day.',
       project: { key: 'g6-u5-project', title: 'Arcade Game', status: 'soon',

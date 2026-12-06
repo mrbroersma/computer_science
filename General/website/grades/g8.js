@@ -11,7 +11,6 @@ const CODE_COACH = { title: 'Code Coach (Gemini Gem)', url: GEMS.codeCoach, text
 SITE.grades.push({
   n: 8,
   title: 'Grade 8 Computer Science',
-  facts: 'One semester · Four days a week · About 72 meetings',
   question: 'Can we build something that solves a real problem at our school?',
   intro: [
     'Eighth grade puts it all together. You will write programs that use functions and loops inside loops, train a machine learning model and build it into an app, connect apps to a micro:bit, and spend the last third of the semester building a working device that solves a real problem at our school.',
@@ -19,7 +18,7 @@ SITE.grades.push({
   ],
   units: [
     {
-      n: 1, title: 'Code Studio', theme: 'blue', length: '14 meetings',
+      n: 1, title: 'Code Studio', theme: 'blue',
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
       project: { key: 'g8-u1-project', title: 'Function Library', status: 'soon',
@@ -94,7 +93,7 @@ SITE.grades.push({
       ]
     },
     {
-      n: 2, title: 'Machines That Learn', theme: 'purple', length: '12 meetings',
+      n: 2, title: 'Machines That Learn', theme: 'purple',
       question: 'How can a machine learn to recognize something, and who might it get wrong?',
       blurb: 'Train a machine learning model in Code.org’s AI Lab on data your team collects, build it into an app, and find out who it works for and who it gets wrong.',
       project: { key: 'g8-u2-project', title: 'Machine Learning App', status: 'soon',
@@ -102,14 +101,14 @@ SITE.grades.push({
       lessons: []
     },
     {
-      n: 3, title: 'Apps with Devices', theme: 'teal', length: '16 meetings',
+      n: 3, title: 'Apps with Devices', theme: 'teal',
       question: 'How can an app and a device work together?',
       blurb: 'Program apps in Code.org App Lab that use the micro:bit’s buttons, lights and sensors, then design an app and device together for a specific user.',
       project: null,
       lessons: []
     },
     {
-      n: 4, title: 'Capstone: Smart School Device', theme: 'orange', length: '24 meetings',
+      n: 4, title: 'Capstone: Smart School Device', theme: 'orange',
       question: 'Can we build a device that solves a real problem at our school?',
       blurb: 'Survey the people who have a real problem at school, plan with flowcharts and pseudocode, build a micro:bit device that senses something and sends data, test it with real users and improve it. The semester ends with a showcase for teachers and staff.',
       project: { key: 'g8-u4-project', title: 'Smart School Device', status: 'soon',

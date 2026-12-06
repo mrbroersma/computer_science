@@ -59,7 +59,7 @@
     theme(null); crumbs([]);
     document.title = SITE.title + ' · ' + SITE.school;
     const row = gr => `<li><a href="${g(gr.n)}"><span class="n">${gr.n}</span><span class="t"><b>${esc(gr.title)}</b>
-      <span class="small">${esc(gr.question)}</span><span class="small proj">${esc(gr.facts)}</span></span></a></li>`;
+      <span class="small">${esc(gr.question)}</span></span></a></li>`;
     const soon = SITE.soon.filter(s => !SITE.grades.some(gr => gr.n === s.n)).map(s => ({ ...s, soon: true }));
     const rows = SITE.grades.concat(soon).sort((a, b) => a.n - b.n).map(gr => gr.soon
       ? `<li><span class="off"><span class="n">${gr.n}</span><span class="t"><b>${esc(gr.title)}</b><span class="small">${esc(gr.text)}</span></span><span class="pill soon">Coming soon</span></span></li>`
@@ -82,11 +82,11 @@
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Grade ${gr.n}</div><h1>${esc(gr.title)}</h1><div class="q">${esc(gr.question)}</div></div>
       ${previewNote()}
-      <div class="card"><p class="eyebrow" style="color:var(--main)">${esc(gr.facts)}</p>${gr.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      <div class="card">${gr.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>
       <h2>Units</h2>
       <ul class="lessons units">${gr.units.map(u => `
         <li><a href="${g(gr.n)}/u${u.n}" ${unitStyle(u)}><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
-        <span class="small">${esc(u.question)}</span><span class="small proj">${[u.project ? 'Project: ' + u.project.title : '', u.length].filter(Boolean).map(esc).join(' · ')}</span></span></a></li>`).join('')}
+        <span class="small">${esc(u.question)}</span><span class="small proj">${u.project ? esc('Project: ' + u.project.title) : ''}</span></span></a></li>`).join('')}
       </ul>
       <h2>How your grade works</h2>
       <table><tr><th>Category</th><th>Weight</th><th>What counts</th></tr>
