@@ -19,6 +19,7 @@ SITE.grades.push({
   units: [
     {
       n: 1, title: 'Code Studio', theme: 'blue',
+      slides: 'https://docs.google.com/presentation/d/1SfdfdJba-I_8z1zzPyj0gJTezZGITQA31Dq2TX-fgYA/edit?usp=sharing',
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
       quizzes: [{ key: 'g8-u1-quiz1', title: 'Quiz 1', text: 'Covers Lessons 1 to 5: coordinates, loops, conditions, animation and button events.' }],

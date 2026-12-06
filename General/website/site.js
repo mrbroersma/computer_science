@@ -145,6 +145,9 @@
       ${studied.length ? `<div class="card step"><div class="num">📖</div><div><h3>Study guide</h3>
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
+      ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
+        <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>
+        <a class="btn ghost" href="${esc(u.slides)}" target="_blank" rel="noopener">Open the Unit ${u.n} slides</a></div></div>` : ''}
       ${(u.quizzes || []).map(q => `<div class="card step"><div class="num">✎</div><div><h3>${esc(q.title)}</h3>
         <p class="small">${esc(q.text || '')}${studied.length ? ` Study with the <a href="${g(gr.n)}/u${u.n}/study">Unit ${u.n} study guide</a>.` : ''}</p>
         ${isOpen(q.key) ? `<a class="btn" href="${startUrl(q.key)}" target="_blank" rel="noopener">Start ${esc(q.title)}</a>

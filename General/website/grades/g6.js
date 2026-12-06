@@ -12,6 +12,8 @@
 //           at the bottom of the lesson page and on the unit page. Use the guide's Quick Review and Key Words.
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
 //
+// A unit can have slides: the share link to its Google Slides deck (made in General/slides). Set the deck to
+// "Anyone at DeMotte Christian with the link can view" so students can open it from the unit page.
 // A unit can list quizzes: [{ key, title, text }]. Each shows on the unit page with a Start button while its
 // registry row is Open. The quiz itself is a Google Form built from the registry's Quiz Bank tab.
 
@@ -34,6 +36,7 @@ SITE.grades.push({
     },
     {
       n: 2, title: 'Algorithms and Flowcharts', theme: 'green',
+      slides: 'https://docs.google.com/presentation/d/1c3PanLol5Xm4mqmHqbnoFLKXsj6-TRTz8r9DdbUcbk4/edit?usp=sharing',
       question: 'How do you give instructions a computer can follow exactly?',
       blurb: 'Write commands for a partner who plays a robot, draw decisions as flowcharts, and test every path.',
       project: { key: 'g6-u2-project', title: 'Help Desk Flowchart', status: 'soon',
