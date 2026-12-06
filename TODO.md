@@ -49,7 +49,9 @@ Splitting into several scripts helps much less than it seems. Every deployment r
 
 - [ ] In the CFDA Apps Script project, open **Executions** and check yesterday's run times. Confirm which step was slow before changing anything.
 - [x] **Prepare copies** button written (`CFDA/apps-script/Prepare.gs` + `Admin.html`). Paste it in, deploy a new version, and test on one lesson. Decided: copies are *not* attached in Classroom, so students still open guides from the website.
-- [ ] Paste in Prepare.gs and Admin.html, deploy a new version, and test on one lesson.
+- [x] Prepare.gs and Admin.html are live in the CFDA script (version 17). Version 18 (2026-12-05) also lets the exam row use Prepare copies and Grade now (Slides get no grade box; Classroom title "Semester Exam: Tech Consultant"). Roll back: `clasp deploy -i AKfycbzv__YIeeyJrUSW5Yn78beNYlgcox66W8vCB1RRMo1jxOm2bwaV1Yr5hqbbHilrqgbO -V 17`.
+- [ ] Click Prepare copies for the exam the night before exam Day 1, and note how long it takes.
+- [x] Exam grading: `cfda-exam-review` skill (~/.claude/skills) scores the slides into the Registry's Exam Review tab; Dan types checkpoint points; Claude Review rows pull Exam % by formula for Grade now.
 - [ ] Note the end-of-semester fixes in Phase 6.
 
 ---

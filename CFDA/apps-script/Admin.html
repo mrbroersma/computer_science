@@ -44,7 +44,7 @@ var LIST = [], UNITS = [], CUR = null, RESULTS = {};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function unitOf(a){var m=/^u(\d+)/.exec(a.key);return m?+m[1]:0;}
 function lessonOf(a){var m=/l(\d+)$/.exec(a.key);return m?+m[1]:999;}   // projects sort last
-function isLesson(a){return /^u\d+l\d+$/.test(a.key);}                  // lessons can be prepared; quizzes and projects can't
+function isLesson(a){return /^u\d+l\d+$/.test(a.key) || a.key==='exam';}  // lessons and the exam can be prepared; quizzes and projects can't
 function save(u){try{localStorage.setItem('cfdaTab',u);}catch(e){}}
 function saved(){try{return +localStorage.getItem('cfdaTab');}catch(e){return 0;}}
 
@@ -65,7 +65,7 @@ function show(u){
   CUR = u; save(u);
   document.getElementById('tabs').innerHTML = UNITS.map(function(x){
     var n = LIST.filter(function(a){return unitOf(a)===x && a.copies;}).length;
-    return '<button class="tab'+(x===u?' on':'')+'" onclick="show('+x+')">'+(x?'Unit '+x:'Other')+
+    return '<button class="tab'+(x===u?' on':'')+'" onclick="show('+x+')">'+(x?'Unit '+x:'Exam')+
            '<span class="ct">'+n+' with copies</span></button>';
   }).join('');
   var rows = LIST.filter(function(a){return unitOf(a)===u;})
