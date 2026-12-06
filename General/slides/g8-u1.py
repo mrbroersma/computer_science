@@ -3,7 +3,7 @@
 # Then upload the .pptx to Drive (it converts to Google Slides). Add a lesson here when its guide is built.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from deck import Deck
+from deck import Deck, leds
 
 PA1 = ('6-8.PA.1', 'Design and develop programs with loops, conditions, variables and functions.')
 PA2 = ('6-8.PA.2', 'Test and refine programs using a range of test cases.')
@@ -20,7 +20,7 @@ d = Deck('Grade 8 Computer Science', 1, 'Code Studio',
 
 d.lesson(1, 'Hello, micro:bit', 'How does a micro:bit know which light to turn on?', setup(1),
          'A smiley drawn LED by LED, and buttons that switch pictures',
-         ['.....', '.1.1.', '.....', '1...1', '.111.'],
+         leds(['.....', '.1.1.', '.....', '1...1', '.111.']),
          'Light any LED by its (x, y) address and make the buttons show pictures.',
          [CD1, PA1],
          [('coordinate', 'A pair (x, y) that gives an LED’s position.'),
@@ -33,7 +33,7 @@ d.lesson(1, 'Hello, micro:bit', 'How does a micro:bit know which light to turn o
 
 d.lesson(2, 'Loops Inside Loops', 'How can two loops work together to cover a whole grid?', setup(2),
          'A 3 by 3 square from one plot block inside two loops',
-         ['.....', '.111.', '.111.', '.111.', '.....'],
+         leds(['.....', '.111.', '.111.', '.111.', '.....']),
          'Light all 25 LEDs with one plot block inside two loops, and trace the order.',
          [PA1, DI4],
          [('loop', 'Blocks that repeat.'),
@@ -45,7 +45,7 @@ d.lesson(2, 'Loops Inside Loops', 'How can two loops work together to cover a wh
 
 d.lesson(3, 'Two Conditions at Once', 'How can a program check more than one thing before it acts?', setup(3),
          'A border, a diagonal and a checkerboard, all from conditions',
-         ['1.1.1', '.1.1.', '1.1.1', '.1.1.', '1.1.1'],
+         leds(['1.1.1', '.1.1.', '1.1.1', '.1.1.', '1.1.1']),
          'Use and, or and not to light a border, a diagonal and a checkerboard.',
          [PA1, PA2],
          [('condition', 'A question that is true or false.'),
@@ -58,7 +58,7 @@ d.lesson(3, 'Two Conditions at Once', 'How can a program check more than one thi
 
 d.lesson(4, 'Make It Move', 'How do variables turn a picture into an animation?', setup(4),
          'A dot that slides across the screen and wraps around',
-         ['.....', '.....', '3321.', '.....', '.....'],
+         leds(['.....', '.....', '3321.', '.....', '.....']),
          'Use a variable to animate a dot, make it wrap around and set its speed.',
          [PA1, PA2],
          [('variable', 'A named place to store a value that changes.'),
@@ -70,7 +70,7 @@ d.lesson(4, 'Make It Move', 'How do variables turn a picture into an animation?'
 
 d.lesson(5, 'Buttons and Choices', 'How can a program react to what the user does?', setup(5),
          'Buttons that switch the picture and change the speed',
-         ['.1.1.', '11111', '11111', '.111.', '..1..'],
+         leds(['.1.1.', '11111', '11111', '.111.', '..1..']),
          'Use button and shake events to change what the micro:bit shows.',
          [PA1, CD1],
          [('event handler', 'Blocks that run when an event happens.'),

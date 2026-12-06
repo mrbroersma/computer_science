@@ -6,18 +6,30 @@
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.oxml.ns import qn
+from lxml import etree
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 
 HEAD, BODY = 'Space Grotesk', 'Inter'
 
 THEMES = {
-    # dark, main, light bg, card, label, term, faded number
+    # dark: unit title, wrap up and quiz. main: lesson title. bg/card/label/term/ink: goal slide.
+    # soft/foot: light text on dark. chip: chips and unlit cells. num: big faded unit number.
     'blue': dict(dark='0F2A4A', main='1F5FA8', bg='F4F7FB', card='E3EDF8', label='1F5FA8',
-                 term='154172', ink='1B2A41', soft='D6E2F0', foot='9FB6D2', chip='24406A'),
+                 term='154172', ink='1B2A41', soft='D6E2F0', foot='9FB6D2', chip='24406A', num='1C3C63'),
+    'green': dict(dark='16361A', main='2E7D32', bg='F5F8F5', card='E5F2E5', label='2E7D32',
+                  term='1F5522', ink='1B2A1E', soft='D7EAD8', foot='A3C4A6', chip='2A5530', num='24502A'),
 }
 YELLOW, GREY = 'F2C14E', '4A5568'
-LED_ON, LED_DIM, LED_DIMMER, LED_OFF = 'FF5A4E', 'B8434A', '6E3448', '24406A'
+# Grid cells: 1-3 micro:bit LEDs (bright to dim); S start, G goal, X blocked, p path (white), anything else unlit.
+GRID_COLORS = {'1': 'FF5A4E', '2': 'B8434A', '3': '6E3448',
+               'S': 'F2C14E', 'G': '7BD389', 'X': 'E05A4E', 'p': 'FFFFFF'}
+
+
+def leds(pattern):
+    """A micro:bit picture: 5 strings of '1' (on), '2' (dim), '3' (dimmer) or '.' (off)."""
+    return lambda d, s, x, y: d.grid(s, x, y, [row.replace('.', '-') for row in pattern])
 
 
 def rgb(h):
@@ -35,7 +47,7 @@ class Deck:
         self.text(s, 0.6, 1.35, 7, 0.35, f'{course.upper()} · UNIT {unit}', 14, YELLOW, bold=True)
         self.text(s, 0.6, 1.7, 6.6, 1.0, unit_title, 48, 'FFFFFF', bold=True, font=HEAD)
         self.text(s, 0.6, 2.75, 6.2, 0.85, question, 20, self.c['soft'])
-        self.text(s, 6.9, 1.9, 2.6, 3.0, str(unit), 200, '1C3C63', bold=True, font=HEAD, align=PP_ALIGN.RIGHT)
+        self.text(s, 6.9, 1.9, 2.6, 3.0, str(unit), 200, self.c['num'], bold=True, font=HEAD, align=PP_ALIGN.RIGHT)
         self.text(s, 0.6, 5.0, 8, 0.3, f'{course} · {footer}', 10, self.c['foot'])
 
     # --- pieces ---------------------------------------------------------------------------
@@ -87,19 +99,43 @@ class Deck:
                 run.font.name = f or font
                 run.font.color.rgb = rgb(col or color)
 
-    def leds(self, s, x, y, pattern, size=2.5):
-        """A micro:bit face. pattern: 5 strings of '.', '1' (on), '2' (dim) or '3' (dimmer)."""
+    def board(self, s, x, y, size=2.5):
+        """The dark rounded square every picture sits on."""
         self.box(s, x, y, size, size, self.c['dark'], radius=0.1)
+
+    def grid(self, s, x, y, fills, size=2.5, labels=None):
+        """A 5 x 5 grid of rounded cells on a board. fills: 5 strings, one character per cell,
+        looked up in GRID_COLORS (unknown characters are unlit). labels: {(row, col): text}."""
+        self.board(s, x, y, size)
         cell, gap = 0.3 * size / 2.5, 0.14 * size / 2.5
         inset = (size - 5 * cell - 4 * gap) / 2
-        for r, row in enumerate(pattern):
+        for r, row in enumerate(fills):
             for col, ch in enumerate(row):
-                fill = {'1': LED_ON, '2': LED_DIM, '3': LED_DIMMER}.get(ch, LED_OFF)
-                self.box(s, x + inset + col * (cell + gap), y + inset + r * (cell + gap), cell, cell, fill, radius=0.18)
+                sh = self.box(s, x + inset + col * (cell + gap), y + inset + r * (cell + gap), cell, cell,
+                              GRID_COLORS.get(ch, self.c['chip']), radius=0.18)
+                if labels and (r, col) in labels:
+                    self._fill(sh.text_frame, labels[(r, col)], 10, self.c['dark'], True, BODY,
+                               PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 0, 0)
 
-    # --- slides ---------------------------------------------------------------------------
-    def lesson(self, n, title, question, setup, build_caption, build_leds, goal, standards, words,
-               wrap, coming_up):
+    def label_box(self, s, x, y, w, h, text, shape=MSO_SHAPE.ROUNDED_RECTANGLE, fill='FFFFFF', size=11):
+        sh = self.box(s, x, y, w, h, fill, shape=shape, radius=0.15)
+        self._fill(sh.text_frame, text, size, self.c['dark'], True, BODY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 0, 0.02)
+        return sh
+
+    def arrow(self, s, x1, y1, x2, y2, color='FFFFFF', head=True):
+        ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+        ln.line.color.rgb = rgb(color)
+        ln.line.width = Pt(1.75)
+        if head:
+            el = ln.line._get_or_add_ln()
+            tail = etree.SubElement(el, qn('a:tailEnd'))
+            tail.set('type', 'triangle')
+        return ln
+
+        # --- slides ---------------------------------------------------------------------------
+    def lesson(self, n, title, question, setup, build_caption, picture, goal, standards, words,
+               wrap, coming_up, build_label='TODAY YOU’LL BUILD'):
+        """picture: a function (deck, slide, x, y) that draws a 2.5 inch square picture."""
         c, foot = self.c, f'{self.unit_foot} · Lesson {n}'
 
         # 1. Title: lesson question, get set up, today you'll build
@@ -111,8 +147,8 @@ class Deck:
         self._fill(card.text_frame, [[('GET SET UP', 12, c['dark'], True)]] +
                    [[(f'{i}   ', 14, c['dark'], True), (step, 14, c['dark'], False)] for i, step in enumerate(setup, 1)],
                    14, c['dark'], False, BODY, PP_ALIGN.LEFT, MSO_ANCHOR.MIDDLE, 2, 0.18)
-        self.text(s, 6.75, 0.75, 2.7, 0.35, 'TODAY YOU’LL BUILD', 12, c['card'], bold=True)
-        self.leds(s, 6.8, 1.15, build_leds)
+        self.text(s, 6.75, 0.75, 2.7, 0.35, build_label, 12, c['card'], bold=True)
+        picture(self, s, 6.8, 1.15)
         self.text(s, 6.75, 3.8, 2.7, 0.85, build_caption, 14, 'FFFFFF')
         self.text(s, 0.6, 5.0, 6, 0.3, self.unit_foot, 10, c['foot'])
 
