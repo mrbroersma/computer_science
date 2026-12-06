@@ -74,6 +74,15 @@ Open `<web app URL>?admin` while signed in as the deploying account (or `TEACHER
 
 The page has a tab for each course in the Courses tab and lists its lessons with their Open status and how many copies exist this term. **Prepare copies** makes every rostered student's copy ahead of class, so students who click **Open my activity guide** get their guide right away. Students who already have a copy are skipped, so a second click fills in new students or anyone missed. It stops before Google's 6-minute limit and asks you to click again if needed. Prepare copies close to when you teach a lesson: a prepared copy opens even while the lesson is closed.
 
+## Grading (Grading.gs, ported from CFDA)
+
+1. Ask Claude in chat to review a lesson ("review g8-u1-l1"). Claude (the `cs-lesson-review` skill) writes a Score %, a comment for the student and flags for you to the **Claude Review** tab.
+2. Click **Grade now** next to the lesson on the teacher page. Each student gets Claude's score, or the Override % you typed. The grade goes in a box at the top of the student's guide and in the course's Grades tab (`Grades Grade 8 S1 2026-2027`). Students in the class with no copy get 0% "Not started". A copy Claude hasn't reviewed stays ungraded and is listed.
+3. Grades of 70% and up never change on a later review. Type a number in **Override %** (or EX to excuse), then click Grade now again.
+4. With **Classroom grades** = Yes on the Settings tab, Grade now also creates a Classroom assignment for the lesson (out of 100, in a "Unit N" topic) and posts draft grades. Students see them only after you click Return.
+
+Grading needs three extra permissions (editing Docs for the grade box, Classroom coursework and topics). After updating the script, run `authorizeGrading` once from the Apps Script editor and approve them **before** deploying the new version, or the web app stops working until you do.
+
 ## How it stays fast
 
 - Students never wait on each other. Only two clicks from the same student (a double click or two tabs) wait for each other.
@@ -98,5 +107,5 @@ Built for a new school year, so 2026–27 CFDA copies don't need to reopen in th
 2. Make a **CFDA** guides tab (same headers as Grade 6) and add it to the Website formula. Copy CFDA's Registry rows into it, its `short` name as Title, and its `mode` as Mode. Rename keys to the shared scheme: `u1l1` → `cfda-u1-l1`, `u1project` → `cfda-u1-project`, `exam` → `cfda-exam`. A new school year means no old copies depend on the old keys.
 3. Update the keys in CFDA's site (`units/*.js`, `quizzes.js`, `exam.js`) to match. Point its `SCRIPT_URL` at this web app and its `STATUS_URL` at this registry's published Website tab.
 4. Open and close CFDA lessons on the teacher page, not with the Unit tab checkboxes in CFDA's registry.
-5. Port CFDA's extra features into this script: group copies (Group.html), Claude review grading and the grade box, Classroom draft grades, and quizzes. Grading reads copies by `csKey`, `csTerm` and `m0…m3`. Point the CFDA lesson review skill at this registry's Claude Review tab.
+5. Port CFDA's extra features into this script: group copies (Group.html), and quizzes (grading, the grade box and Classroom draft grades are already in Grading.gs). Point the CFDA lesson review skill at this registry's Claude Review tab, or use `cs-lesson-review`.
 6. Test with a student account, then retire the old CFDA deployment.

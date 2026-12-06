@@ -14,6 +14,7 @@
  th{background:#0B1F44;color:#fff}
  button{background:#0048B0;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:bold;cursor:pointer;font-size:14px}
  button:disabled{opacity:.5;cursor:default}
+ button.ghost{background:#fff;color:#0048B0;border:2px solid #0048B0;padding:6px 12px;margin-top:6px}
  .pill{font-size:12px;font-weight:bold;border-radius:99px;padding:2px 8px}
  .open{background:#E8F4EC;color:#2E8B57}.closed{background:#eef0f4;color:#5d6475}
  .res{font-size:13px;color:#333}
@@ -39,6 +40,9 @@
    so you can click it again for new students. Turn lessons on and off with the <b>Open</b> column in the
    <a href="<?= sheetUrl ?>" target="_blank">registry</a>.</p>
 <p class="res">A prepared copy opens even while its lesson is closed, so prepare copies close to when you teach the lesson.</p>
+<p><b>Grading:</b> ask Claude to review a lesson (for example “review g8-u1-l1”), then click <b>Grade now</b>. Each student’s grade goes in a box
+   at the top of their guide and in the course’s Grades tab in the <a href="<?= sheetUrl ?>" target="_blank">registry</a>. Grades of 70% and up
+   stay the same on later reviews. Type a number in <b>Override %</b> (or EX to excuse) and click Grade now again to change a grade.</p>
 <div id="problems"></div>
 <div class="tabs" id="tabs"></div>
 <div class="units" id="units" hidden></div>
@@ -102,7 +106,8 @@ function showUnit(u){
       return '<tr><td>'+esc(a.title)+'<div class="'+r.cls+'" id="r_'+a.key+'">'+r.html+'</div></td>'+
         '<td><span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span></td>'+
         '<td>'+a.copies+'</td>'+
-        '<td>'+(a.solo?'<button '+(r.busy?'disabled':'')+' onclick="prep(this,\''+a.key+'\')">Prepare copies</button>':'<span class="res">Group guide</span>')+'</td></tr>';
+        '<td>'+(a.solo?'<button '+(r.busy?'disabled':'')+' onclick="prep(this,\''+a.key+'\')">Prepare copies</button>':'<span class="res">Group guide</span>')+
+        '<br><button class="ghost" '+(a.copies&&!r.busy?'':'disabled')+' onclick="grade(this,\''+a.key+'\')">Grade now</button></td></tr>';
     }).join('')+'</table>';
 }
 
@@ -125,6 +130,19 @@ function prep(btn,key){
   }).withFailureHandler(function(e){
     note(key,'res err',esc(e.message)); redraw();
   }).prepareCopies(key);
+}
+
+function grade(btn,key){
+  btn.disabled=true;
+  note(key,'res','Grading… (about 2 seconds per student)',true);
+  google.script.run.withSuccessHandler(function(s){
+    note(key,'res','Graded '+s.graded+' · kept '+s.kept+' (already 70%+) · overridden '+s.overridden+
+      (s.excused?' · excused '+s.excused:'')+' · not started '+s.notStarted+
+      (s.problems.length?'<br><span class="err">'+s.problems.map(esc).join('<br>')+'</span>':''));
+    redraw();
+  }).withFailureHandler(function(e){
+    note(key,'res err',esc(e.message)); redraw();
+  }).gradeAssignment(key);
 }
 
 google.script.run.withSuccessHandler(setup).withFailureHandler(function(e){

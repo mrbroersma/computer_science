@@ -96,6 +96,7 @@ function settings_() {
   } catch (err) { /* no Settings tab: use the script properties */ }
   s.TERM = tab['School year'] || s.TERM || '';
   s.SEMESTER = tab['Semester'] || s.SEMESTER || s.GRADE_8_SEMESTER || '';   // GRADE_8_SEMESTER is the older name
+  s.CLASSROOM_GRADES = tab['Classroom grades'] || s.CLASSROOM_GRADES || '';  // Yes: Grade now also posts draft grades
   if (!s.TERM) throw new Error('Fill in School year on the registry\'s Settings tab.');
   settingsMemo_ = s;
   return s;
