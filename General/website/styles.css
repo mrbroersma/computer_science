@@ -103,3 +103,14 @@ ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);
 
 footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
 @media (max-width:560px){.step{gap:10px}.num{flex-basis:32px;height:32px;font-size:15px}.card{padding:16px}}
+.study .big{font-family:Lexend,Arial;font-weight:700;font-size:19px;color:var(--main);margin-top:4px}
+.study h3{margin-top:0}
+.words{table-layout:fixed}
+.words th:nth-child(1){width:22%}
+.words th:nth-child(2){width:43%}
+details.study{background:#fff;border:2px solid var(--main);border-radius:12px;margin:14px 0;overflow:hidden}
+details.study summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--main);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.study summary::-webkit-details-marker{display:none}
+details.study summary::after{content:"Open ▾";font-weight:600;font-size:14px}
+details.study[open] summary::after{content:"Close ▴"}
+details.study .body{padding:0 16px 12px}

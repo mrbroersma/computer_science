@@ -27,6 +27,20 @@ SITE.grades.push({
         {
           n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready',
           q: 'How does a micro:bit know which light to turn on?',
+          review: {
+            big: "Every LED has an address: (x, y).",
+            text: [
+              "You met the micro:bit and MakeCode. The micro:bit has 25 <b>LEDs</b> in a 5 by 5 grid, and every LED has a <b>coordinate</b> (x, y). x counts across from 0 on the left to 4 on the right. y counts <b>down</b> from 0 at the top to 4 at the bottom, the opposite of a math graph. So (0, 0) is the top-left corner and (4, 4) is the bottom-right.",
+              "You also programmed the buttons. Pressing a button is an <b>input</b>, lighting LEDs is an <b>output</b>, and “on button A pressed” is an <b>event</b>: the code inside it runs every time that event happens."
+            ],
+            words: [
+              ["coordinate", "A pair of numbers (x, y) that gives the position of one LED.", "(4, 0) is the top-right LED"],
+              ["LED", "A tiny light. The micro:bit has 25 of them.", "plot x 2 y 2 turns on the center LED"],
+              ["input", "Information that goes into a device.", "Pressing button A"],
+              ["output", "What a device does or shows.", "A heart on the LEDs"],
+              ["event", "Something that happens that a program can respond to.", "on button A pressed"]
+            ]
+          },
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Sign in with Clever. Every Part: build and test your program in the simulator, then download it to your micro:bit.' }, CODE_COACH],
           plan: ['Warm-up: Millions of Lights', 'Read This First: Addresses for Lights', 'Part 1: Meet MakeCode', 'Part 2: Plot by Address', 'Part 3: Buttons', 'Wrap Up'],
           checks: [{
@@ -44,6 +58,19 @@ SITE.grades.push({
         {
           n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready',
           q: 'How can two loops work together to cover a whole grid?',
+          review: {
+            big: "The inner loop runs all the way through for every step of the outer loop.",
+            text: [
+              "You used a <b>for loop</b>. <b>for index from 0 to 4</b> runs 5 times, and its <b>counter</b>, index, goes 0, 1, 2, 3, 4. Putting the counter in a plot block, like plot x index y 0, lights a whole row with one block.",
+              "Then you put one loop inside another to make a <b>nested loop</b>. The inner loop runs all the way through for every step of the outer loop, so an outer loop for y and an inner loop for x visit all 25 LEDs (5 × 5 = 25). To <b>trace</b> a loop, write down the counter values in order and what happens at each one."
+            ],
+            words: [
+              ["loop", "Blocks that repeat.", "repeat 4 times"],
+              ["counter", "A variable a for loop changes each time it repeats.", "index goes 0, 1, 2, 3, 4"],
+              ["nested loop", "A loop inside another loop.", "for y … inside it, for x …"],
+              ["trace", "Follow code step by step and write down what happens.", "y = 0, x = 0 → plot (0, 0); y = 0, x = 1 → plot (1, 0)"]
+            ]
+          },
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 to 3: build your loops and watch the order the LEDs light on your micro:bit.' }, CODE_COACH],
           plan: ['Warm-up: 25 Squares', 'Read This First: Counting Loops', 'Part 1: One Loop, One Row', 'Part 2: Predict the Order', 'Part 3: Make a Pattern', 'Wrap Up'],
           checks: [{
@@ -62,6 +89,20 @@ SITE.grades.push({
         {
           n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready',
           q: 'How can a program check more than one thing before it acts?',
+          review: {
+            big: "The loop visits every LED. The condition decides which ones light.",
+            text: [
+              "You put an <b>if</b> block inside your nested loop. The loop visits every LED, and the <b>condition</b> decides which ones light. A condition is a question that is either true or false, like x = 0.",
+              "A <b>compound condition</b> joins conditions. <b>and</b> is true only when both parts are true. <b>or</b> is true when at least one part is true. <b>not</b> flips true and false. To test a condition, try points that should light and points that shouldn’t."
+            ],
+            words: [
+              ["condition", "A question that is true or false.", "x = 0"],
+              ["compound condition", "Two or more conditions joined with and, or, or not.", "x = 0 or y = 0"],
+              ["and", "True only when both conditions are true.", "x = 0 and y = 0 is true only at (0, 0)"],
+              ["or", "True when at least one condition is true.", "x = 0 or y = 0 is true on the whole left column and top row"],
+              ["not", "Flips a condition: true becomes false, false becomes true.", "not (x = 2) is true everywhere except column 2"]
+            ]
+          },
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 2 and 3: add conditions to your nested loop to draw a border, a diagonal and a checkerboard.' }, CODE_COACH],
           plan: ['Warm-up: School Rules', 'Read This First: and, or, not', 'Part 1: Predict', 'Part 2: Draw a Border', 'Part 3: Diagonal and Checkerboard', 'Wrap Up'],
           checks: [{

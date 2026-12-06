@@ -1,6 +1,6 @@
 // Grade 6. Loaded by index.html after course.js. Edit this file to change Grade 6.
 //
-// A lesson: { n, title, key, status, q, plan, checks, finish }
+// A lesson: { n, title, key, status, q, review, plan, checks, finish, resources, extra }
 //   key     the registry key; the guide button opens SCRIPT_URL?a=<key>
 //   status  'ready' (students run it), 'teacher' (teacher runs it) or 'soon' (not built yet)
 //   q       the lesson's question
@@ -8,6 +8,8 @@
 //   checks  [{ label, when, html }]: answers students open after trying on their own
 //   finish  checklist for the end of the lesson
 //   resources [{ title, url, text }]: outside websites the guide sends students to
+//   review  { big, text: [paragraph, ...], words: [[word, meaning, example], ...] }: the study guide
+//           at the bottom of the lesson page and on the unit page. Use the guide's Quick Review and Key Words.
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
 
 SITE.grades.push({
@@ -38,6 +40,20 @@ SITE.grades.push({
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', extra: 'route',
           resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Done Early: snap blocks together to move through a maze. Try levels 1 to 3.' }],
           q: 'How do you write instructions a robot can follow exactly?',
+          review: {
+            big: "A computer does exactly what you say, in the order you say it.",
+            text: [
+              "A computer, or a robot, can’t guess what you mean. You wrote an <b>algorithm</b>, a list of <b>commands</b> like RIGHT and UP, to move a robot across a grid without hitting the blocked squares. Each command is one exact step, and the <b>sequence</b> matters: the same commands in a different order can send the robot somewhere else.",
+              "When a route didn’t work, you <b>debugged</b> it: you found the command that caused the problem, fixed it and tested the route again. Programmers do this all the time. A <b>bug</b> isn’t a failure. It’s just the next thing to fix."
+            ],
+            words: [
+              ["algorithm", "A set of steps for doing a task.", "A recipe, or a route for the robot"],
+              ["command", "One instruction the robot can follow.", "RIGHT moves the robot one square to the right"],
+              ["sequence", "The order of the steps.", "RIGHT then UP can take a different path from UP then RIGHT"],
+              ["bug", "A mistake that causes an unexpected result.", "A command that sends the robot into a blocked square"],
+              ["debugging", "Finding the cause of a bug, fixing it and testing again.", "Swapping two commands, then running the route again"]
+            ]
+          },
           plan: ['Warm-up: Go to the Door', 'Read This First: Commands and Order', 'Part 1: Write and Test a Route', 'Part 2: Find the Bug', 'Part 3: Turn the Corner', 'Wrap Up'],
           checks: [{
             label: 'Check: Test Your Directions', when: 'after Question 3',
@@ -54,6 +70,20 @@ SITE.grades.push({
         {
           n: 2, title: 'Draw the Decision', key: 'g6-u2-l2', status: 'ready',
           q: 'How can a diagram show a choice in an algorithm?',
+          review: {
+            big: "A flowchart shows every path an algorithm can take.",
+            text: [
+              "You drew a <b>flowchart</b>, a diagram that shows the steps of an algorithm with shapes and arrows. Ovals mark Start and End, rectangles are steps, and a diamond is a <b>decision</b>: a yes-or-no question like “Is it raining?”",
+              "A decision splits the path into two <b>branches</b>, one labeled Yes and one labeled No. The question it checks is a <b>condition</b>, and it is either true or false. You <b>traced</b> both paths to make sure every one reaches End."
+            ],
+            words: [
+              ["flowchart", "A diagram that uses shapes and arrows to show the steps of an algorithm.", "A diagram for choosing a recess activity"],
+              ["decision", "A yes-or-no question that decides what happens next. Drawn as a diamond.", "“Is it raining?”"],
+              ["branch", "A path that leaves a decision. Each one is labeled Yes or No.", "The Yes arrow leads to “Play board games”"],
+              ["condition", "The thing a decision checks. It is either true or false.", "“It is raining” is true or false today"],
+              ["trace", "Follow the arrows one step at a time to see where a path leads.", "Start → Is it raining? → No → Play soccer → End"]
+            ]
+          },
           plan: ['Warm-up: Rainy Day, Dry Day', 'Read This First: Shapes With Jobs', 'Part 1: Draw the Recess Decision', 'Part 2: Test Both Paths', 'Wrap Up'],
           checks: [{
             label: 'Check: Decision Paths', when: 'after Question 3',
@@ -70,6 +100,19 @@ SITE.grades.push({
           n: 3, title: 'Break It Down', key: 'g6-u2-l3', status: 'ready',
           resources: [{ title: 'Google Slides', url: 'https://slides.google.com', text: 'Part 3: your partner follows your steps to make the welcome sign.' }],
           q: 'How do you solve a problem that’s too big to solve at once?',
+          review: {
+            big: "Big problems are small problems stacked together.",
+            text: [
+              "You <b>decomposed</b> a big job, planning a game afternoon, into smaller <b>subtasks</b>. Each subtask is small enough to plan, do and check on its own, and each one is made of <b>steps</b>.",
+              "Some subtasks have to happen in a certain <b>order</b>, and others can happen in any order. Programmers decompose every big program, so when something breaks, they only have to fix one small part."
+            ],
+            words: [
+              ["decompose", "Break a big problem into smaller parts.", "Splitting “clean my room” into bed, floor, desk and closet"],
+              ["subtask", "One of the smaller parts of a big task.", "“Make the bed”"],
+              ["step", "One action inside a subtask.", "“Pull the blanket up to the pillow”"],
+              ["order", "Which subtasks must come before others.", "You buy the supplies before you decorate"]
+            ]
+          },
           plan: ['Warm-up: A Big Job', 'Read This First: One Piece at a Time', 'Part 1: Break Down the Game Afternoon', 'Part 2: Put It in Order', 'Part 3: Precise Steps', 'Wrap Up'],
           checks: [{
             label: 'Check: Order Matters', when: 'after Questions 3 and 4',
@@ -87,6 +130,19 @@ SITE.grades.push({
           n: 4, title: 'Say It Again', key: 'g6-u2-l4', status: 'ready', extra: 'loops',
           resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: solve levels 1 to 5 using repeat until.' }],
           q: 'How can a short set of instructions do a lot of work?',
+          review: {
+            big: "When steps repeat, use a loop.",
+            text: [
+              "You learned to spot a <b>pattern</b>, a group of steps that shows up again and again, and replace it with a <b>loop</b>. REPEAT 4 RIGHT does the same thing as RIGHT RIGHT RIGHT RIGHT, and REPEAT 3 [RIGHT UP] repeats the whole group in the brackets.",
+              "Loops make an algorithm shorter and more <b>efficient</b> to write. If the repeating part has a bug, you fix it in one place. You used loops in the route tester and in Blockly Games Maze."
+            ],
+            words: [
+              ["loop", "Instructions that repeat a set of steps.", "REPEAT 4 RIGHT"],
+              ["repeat", "Do the same steps again. The number says how many times.", "REPEAT 3 [RIGHT UP] moves right, up three times"],
+              ["pattern", "A group of steps that shows up again and again.", "In RIGHT UP RIGHT UP RIGHT UP, the pattern is RIGHT UP"],
+              ["efficient", "Doing the job with less work or fewer instructions.", "A 1-line loop instead of 8 commands"]
+            ]
+          },
           plan: ['Warm-up: Twenty Jumping Jacks', 'Read This First: Loops', 'Part 1: Spot the Pattern', 'Part 2: Loop the Staircase', 'Part 3: Loops in a Real Game', 'Wrap Up'],
           checks: [{
             label: 'Check: Spot the Pattern', when: 'after Question 2',
@@ -104,6 +160,19 @@ SITE.grades.push({
           n: 5, title: 'Plan Like a Programmer', key: 'g6-u2-l5', status: 'ready',
           resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: levels 6 to 9 add if and if-else decisions. Level 10 is the challenge.' }],
           q: 'How do programmers plan before they code?',
+          review: {
+            big: "Pseudocode is a plan for a program, written in plain words.",
+            text: [
+              "You wrote <b>pseudocode</b>: a plan for a program in plain words and a few keywords. It isn’t a real programming language, so anyone can read it, but it can show everything you’ve learned so far: steps in a sequence, loops (REPEAT) and decisions (IF … ELSE).",
+              "An algorithm takes an <b>input</b>, like a person’s age, and gives an <b>output</b>, like a ticket price. To <b>trace</b> pseudocode, pick an input and follow it one line at a time to see what comes out."
+            ],
+            words: [
+              ["pseudocode", "A plan for a program written in plain words and a few keywords.", "IF it is raining THEN take an umbrella"],
+              ["input", "Information that goes into an algorithm.", "A person’s age"],
+              ["output", "What an algorithm gives back or shows.", "“Ticket: $3”"],
+              ["trace", "Follow an algorithm one line at a time with a sample input.", "Age 8 → under 12? Yes → “Ticket: $3”"]
+            ]
+          },
           plan: ['Warm-up: What Goes In, What Comes Out', 'Read This First: Pseudocode', 'Part 1: Trace the Ticket Booth', 'Part 2: Pack the Backpack', 'Part 3: Decisions in a Real Game', 'Wrap Up'],
           checks: [{
             label: 'Check: Ticket Booth', when: 'after Question 2',

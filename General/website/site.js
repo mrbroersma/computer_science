@@ -97,6 +97,31 @@
       <div class="note">${esc(gr.ai)}</div>`;
   }
 
+  // A lesson's study guide: the big idea, a short writeup and the key words from its guide.
+  function studyGuide(r) {
+    return `<p class="big">${esc(r.big)}</p>${(r.text || []).map(t => `<p>${t}</p>`).join('')}
+      ${(r.words || []).length ? `<table class="words"><tr><th>Word</th><th>What it means</th><th>Example</th></tr>
+      ${r.words.map(([w, m, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(m)}</td><td>${esc(e)}</td></tr>`).join('')}</table>` : ''}`;
+  }
+
+  // Lessons whose study guide students can see: written and open (or in preview).
+  function studiedLessons(u) {
+    return u.lessons.filter(l => l.review && !['soon', 'closed'].includes(statusOf(l)));
+  }
+
+  function study(gr, u) {
+    const base = `${g(gr.n)}/u${u.n}`;
+    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Study guide', '', `${base}/study`]]);
+    document.title = `Unit ${u.n} Study Guide: ${u.title}`;
+    const ls = studiedLessons(u);
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Study Guide</h1><div class="q">${esc(u.title)}: the big ideas and key words from every lesson so far.</div></div>
+      ${previewNote()}
+      ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${studyGuide(l.review)}</div>`).join('')
+                  : '<p class="small">The study guide fills in as lessons open.</p>'}
+      <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
+  }
+
   function unit(gr, u) {
     theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, `${g(gr.n)}/u${u.n}`]]);
     document.title = `Grade ${gr.n} Unit ${u.n}: ${u.title}`;
@@ -106,6 +131,7 @@
       closed: '<span class="pill closed">Not open yet</span>',
       soon: '<span class="pill soon">Coming soon</span>'
     })[statusOf(l)];
+    const studied = studiedLessons(u);
     const p = u.project;
     const projOpen = p && p.status !== 'soon' && isOpen(p.key);
     app.innerHTML = `
@@ -116,6 +142,9 @@
         <p class="small">${esc(p.text)}</p>
         ${projOpen ? `<a class="btn ghost" href="${startUrl(p.key)}" target="_blank" rel="noopener">Open my project guide</a>`
                    : `<span class="locked">${p.status === 'soon' ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
+      ${studied.length ? `<div class="card step"><div class="num">📖</div><div><h3>Study guide</h3>
+        <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
+        <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
       <h2>Lessons</h2>
       ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
       <ul class="lessons">${u.lessons.map(l => {
@@ -175,6 +204,10 @@
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 
+      ${l.review ? `<details class="study"><summary>📖 Study guide for this lesson</summary>
+        <div class="body">${studyGuide(l.review)}
+        <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div></details>` : ''}
+
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
     app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
       document.getElementById('g' + b.dataset.show).hidden = true;
@@ -193,12 +226,13 @@
     // Old addresses from the first version of the site (#/grade-6/...) go to the grade page.
     const old = h.match(/^#\/grade-(\d)/);
     if (old) { location.replace('#/g' + old[1]); return; }
-    const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/l(\d+))?)?\/?$/);
+    const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/(?:l(\d+)|(study)))?)?\/?$/);
     const gr = m && SITE.grades.find(x => x.n === +m[1]);
     const u = gr && m[2] && gr.units.find(x => x.n === +m[2]);
     const l = u && m[3] && u.lessons.find(x => x.n === +m[3]);
     if (!gr) home();
     else if (!m[2] || !u) grade(gr);
+    else if (m[4]) study(gr, u);
     else if (l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher')) lesson(gr, u, l);
     else unit(gr, u);
     window.scrollTo(0, 0);
