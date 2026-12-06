@@ -4,7 +4,7 @@
 // Gemini Gems students use (setup and instructions: the "Grade 8 Gems" Doc in the 8th Grade folder).
 // Paste each Gem's share link here. A Gem with no link is left off the lesson pages.
 const GEMS = {
-  codeCoach: ''   // Code Coach: Unit 1 hints and quizzes
+  codeCoach: 'https://gemini.google.com/gem/1CmchnOaaaxyI_02aLLqc-FaThxbaoseF?usp=sharing'   // Code Coach: Unit 1 hints and quizzes
 };
 const CODE_COACH = { title: 'Code Coach (Gemini Gem)', url: GEMS.codeCoach, text: 'Hints and practice. It won’t write your code for you.' };
 

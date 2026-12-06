@@ -128,7 +128,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Code.org class section for the cohort; Classroom IDs for Semester 2 in the Courses tab (Classroom S2); set Semester to 2 on the Settings tab
 
 - [x] Meetings: 4 days a week, 45 minutes, about 72 meetings
-- [ ] Decide whether to turn on Gemini for Grade 8 and update the AI policy wording
+- [x] Gemini on for Grade 8 through teacher-made Gems (Code Coach link in grades/g8.js). Still update the AI policy wording
 - [ ] Unit overviews (CFDA format) from the Grade 8 course overview
 - [ ] Unit 1 guides, pages, quiz and project ready before the cohort's first day
 - [ ] The remaining units, following the Phase 2 checklist
