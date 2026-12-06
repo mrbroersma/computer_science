@@ -133,6 +133,15 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [ ] Unit 1 guides, pages, quiz and project ready before the cohort's first day
 - [ ] The remaining units, following the Phase 2 checklist
 
+## Christmas break: one grading page for Semester 2
+
+- [ ] Grade CFDA lessons from the middle school teacher page (switch at the start of Semester 2, when CFDA gets a new class and new Classroom assignments). Students keep using cfda.dmcsemail.org and CFDA's own script; only grading moves, and CFDA's live script isn't changed.
+  - A CFDA tab on the teacher page listing lessons from the CFDA registry, with Grade now.
+  - A CFDA Grade now that finds copies by CFDA's file properties and uses CFDA's roster tab (Excused, joined-late rule), writing CFDA's own Grades and Claude Review tabs.
+  - Classroom drafts for the new Semester 2 CFDA class (a script can only grade Classroom assignments it created).
+  - Quizzes: read CFDA's quiz grading and decide whether to move it now or keep grading quizzes on the CFDA page for now.
+  - After it works, stop grading CFDA lessons on the old CFDA page (both pages would write the same Grades tab).
+
 ## Phase 4: Grade 7 (on hold)
 
 - [ ] When Grade 7 resumes, apply the scope and sequence changes to its overview: U1 project → sensor experiment (measuring, accuracy, calibration); U2 drop the internet route trace; U4 personal choices only
