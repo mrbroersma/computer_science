@@ -2,7 +2,7 @@
 
 A lesson file (for example g6-u2-l1.py) imports this module, lists the guide's pieces
 and calls build(). Run it with python3 -I to write <key>.html next to it, then upload
-the HTML to Drive converted to a Google Doc and set 0.5 in margins.
+the HTML to Drive converted to a Google Doc and make it pageless with 0.5 in margins.
 
 Text arguments are HTML: use <b>…</b> for bold and &lt; for a literal <.
 """

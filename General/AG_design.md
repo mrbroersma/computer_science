@@ -24,7 +24,7 @@ Number questions straight through the guide (1, 2, 3 …), not per Part, so the 
 
 ## Pieces and their styles
 
-All text is Arial. Body text is 11 pt, #222222. Page is US Letter, portrait, 0.5 in margins (not pageless). Every box is a one-cell table so it grows as students type.
+All text is Arial. Body text is 11 pt, #222222. The Doc is **pageless**, like CFDA's guides (0.5 in margins underneath, for printing). Every box is a one-cell table so it grows as students type.
 
 | Piece | Look |
 | --- | --- |
@@ -81,7 +81,7 @@ CFDA puts one tag, in bold 9 pt capitals in the unit color, above every question
 
 1. Write a lesson file in `General/guides/` (copy `g6-u2-l1.py`) and run `python3 -I General/guides/<key>.py`. `guide.py` applies every style above, numbers the questions and picks the unit colors. `General/guide_template.html` shows each piece if you'd rather build by hand.
 2. Upload it to Drive as a Google Doc (Drive `create_file` from the HTML, converted to `application/vnd.google-apps.document`) in the lesson's planning folder.
-3. Set margins to 0.5 in (Docs API `updateDocumentStyle`, or File › Page setup) and check the result in Docs: banner colors, box borders and the checklist.
+3. Make it pageless with 0.5 in margins: one Docs API `updateDocumentStyle` with `documentFormat.documentMode` PAGELESS and the four margins at 36 pt (or File › Page setup › Pageless). Check the result in Docs: banner colors, box borders and the checklist.
 4. Add the registry row (Key, Course, Unit, Lesson, Title, TemplateId = the Doc's ID, Open FALSE, Mode solo) and the lesson in `grades/g<N>.js` with the same key, checks named as the guide names them, the guide's Parts as its `plan`, and every outside website the guide uses in `resources` (shown on the lesson page as **Websites for this lesson**).
 
 ## Before opening a guide to students
