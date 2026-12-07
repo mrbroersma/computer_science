@@ -1,7 +1,7 @@
 # Grade 6 · Unit 2 · Lesson 5: Plan Like a Programmer. Build: python3 -I g6-u2-l5.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Plan Like a Programmer', 6, 2, 'Algorithms and Flowcharts', 5,
           'How do programmers plan before they code?', 'green')
@@ -92,7 +92,7 @@ g.p('Back to <b>Blockly Games Maze</b>. The later levels add decision blocks: <b
 g.steps([
     'Go to <b>blockly.games/maze</b>. Start at the first level you haven’t solved yet and keep going. Levels 6 to 9 use decisions.',
     'Before you build each level, say your plan out loud to your partner: “Repeat until the goal. If there’s a path to the left, turn left…”',
-    'When you solve your highest level, take a screenshot of your blocks (<b>Ctrl + Shift + Show windows</b>) and paste it under Question 4.',
+    f'When you solve your highest level, {SCREENSHOT}, then click in the box under Question 4 and {PASTE}.',
     'Write that solution as pseudocode in Question 4. Then trade with your partner: trace their pseudocode in their maze. Does it reach the goal?'])
 g.q += 1
 g.p(f'<b>{g.q}.</b> My best Blockly Maze level.')

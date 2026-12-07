@@ -1,7 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 5: Buttons and Choices. Build: python3 -I g8-u1-l5.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Buttons and Choices', 8, 1, 'Code Studio', 5,
           'How can a program react to what the user does?', 'blue', ai=True)
@@ -69,7 +69,7 @@ g.steps([
     'Make a variable named <b>speed</b>. In on start, <b>set speed to 200</b>. Drag the round <b>speed</b> block into the pause block so it says <b>pause (ms) speed</b>.',
     'Add <b>on button A pressed → set speed to 500</b> (slow) and <b>on button B pressed → set speed to 50</b> (fast).',
     'From <b>Input</b>, add <b>on shake → set x to 0</b>. Shake the real micro:bit (gently!) and watch the dot jump back to the start.',
-    'Download it and test every event on the real micro:bit. Then click <b>Share → Share Project</b>, copy the link, and take a screenshot of your blocks.'])
+    f'Download it and test every event on the real micro:bit. Then {SHARE}. Then {SCREENSHOT}. Paste the link and the screenshot in the rows under Question 4 ({PASTE}).'])
 g.number('Test every event.')
 q4 = g.q
 g.table(['Event', 'What the state variable became', 'What I saw on the micro:bit'], [

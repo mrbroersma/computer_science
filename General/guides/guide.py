@@ -17,6 +17,18 @@ THEMES = {  # main, light, box tint, line, deep. Matches course.js and AG_design
     'purple': ('#5B3FA0', '#EEE8F8', '#F7F5FB', '#D5D0E3', '#3E2A73'),
     'red':    ('#B42B2B', '#F9E3E1', '#FBF4F4', '#EED0D0', '#7A1D1D'),
 }
+# Chromebook steps, worded the way the teacher checked them in class. Use these in every guide.
+SHARE = ('click <b>Share</b> (top of the screen), then <b>Share Project</b>, then <b>Copy</b> '
+         'to copy the link')
+SCREENSHOT = ('take a screenshot of your blocks: press <b>Ctrl + Shift + Show windows</b> (the key above '
+              'the 6) and drag a box around them. Choose <b>Capture</b>')
+PASTE = 'press <b>Ctrl + V</b>'
+
+
+def cap(s):
+    return s[0].upper() + s[1:]
+
+
 CALLOUTS = {  # label: (fill, bar, label color); None means the unit's colors
     'HOW THIS WORKS': None, 'THE BIG IDEA': None,
     '📌 QUICK REVIEW — study this page for the quiz': ('#EEF1F6', '#1F2A44', '#1F2A44'),

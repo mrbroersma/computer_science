@@ -1,7 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 4: Make It Move. Build: python3 -I g8-u1-l4.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Make It Move', 8, 1, 'Code Studio', 4,
           'How do variables turn a picture into an animation?', 'blue', ai=True)
@@ -67,7 +67,7 @@ g.banner('Part 3 — Speed and Direction')
 g.steps([
     'Change the pause to <b>50</b>, then to <b>500</b>. Download each one and watch the real micro:bit.',
     'Now make a second dot that moves <b>down</b> column 2 at the same time. Make a new variable <b>y</b>, set it to 0 in on start, plot <b>x 2 y y</b> in the forever loop, change y by 1, and make y wrap too.',
-    'Download it, then click <b>Share → Share Project</b> and copy the link. Take a screenshot of your blocks (<b>Ctrl + Shift + Show windows</b>), click in the box and press <b>Ctrl + V</b>.'])
+    f'Download it, then {SHARE}. Then {SCREENSHOT}. Paste the link and the screenshot in the rows under Question 5 ({PASTE}).'])
 g.number('Speed test.')
 g.table(['pause (ms)', 'How the animation looked'], [['50', ''], ['200', ''], ['500', '']], widths=[25, 75])
 g.number('My two-dot animation.')

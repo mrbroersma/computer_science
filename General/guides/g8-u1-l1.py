@@ -1,7 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 1: Hello, micro:bit. Build: python3 -I g8-u1-l1.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Hello, micro:bit', 8, 1, 'Code Studio', 1,
           'How does a micro:bit know which light to turn on?', 'blue', ai=True)
@@ -83,7 +83,7 @@ g.steps([
     'Drag out a second <b>on button pressed</b> block and change it to <b>B</b>. Inside it, draw your own picture with a <b>show leds</b> block (click the squares to turn them on).',
     'Test in the simulator: click the A and B buttons on the picture of the micro:bit.',
     'Download it to your micro:bit and press the real A and B buttons. Then let your partner download theirs.',
-    'Click <b>Share</b> (top of the screen), then <b>Share Project</b>, and copy the link. Paste it under Question 6. Then take a screenshot of your blocks: press <b>Ctrl + Shift + Show windows</b> and drag a box around them. Click in the box and press <b>Ctrl + V</b>.'])
+    f'{cap(SHARE)}. Paste it under Question 6. Then {SCREENSHOT}, then click in the screenshot row below and {PASTE}.'])
 g.number('My button program.')
 g.table(None, [
     ['<b>Share link</b>', ''],

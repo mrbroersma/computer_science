@@ -1,7 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 3: Two Conditions at Once. Build: python3 -I g8-u1-l3.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Two Conditions at Once', 8, 1, 'Code Studio', 3,
           'How can a program check more than one thing before it acts?', 'blue', ai=True)
@@ -67,7 +67,7 @@ g.steps([
     'Change the condition so the program draws a <b>diagonal</b> line from the top-left to the bottom-right. (Look at your Part 1 answers. Which condition was true at (0, 0), (2, 2) and (4, 4)?)',
     'Now draw a <b>checkerboard</b>: every other LED lit, like a chess board. Hint: on a checkerboard, x + y is even on the lit squares. In <b>Math</b>, the <b>remainder of … ÷ 2</b> block tells you whether a number is even: the remainder is 0.',
     'Download each pattern to your micro:bit and check your test points on the real LEDs.',
-    'Share your checkerboard (<b>Share → Share Project</b>), and take a screenshot of the blocks.'])
+    f'Share your checkerboard: {SHARE}. Then {SCREENSHOT}. Paste the link and the screenshot in the rows under Question 4 ({PASTE}).'])
 g.p('Stuck on the checkerboard? The <b>Code Coach</b> Gem is a version of Gemini your teacher set up for this unit. It gives hints and asks questions, but it won’t write your code for you. Open it from the link on the lesson page. Ask it for a hint, not the answer, for example: <i>I’m drawing a checkerboard on a micro:bit with a nested loop. My condition is … and it lights every LED. What should I think about?</i>')
 g.number('My patterns.', tag='help')
 q4 = g.q

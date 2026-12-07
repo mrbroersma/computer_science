@@ -1,7 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 2: Loops Inside Loops. Build: python3 -I g8-u1-l2.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Loops Inside Loops', 8, 1, 'Code Studio', 2,
           'How can two loops work together to cover a whole grid?', 'blue', ai=True)
@@ -81,7 +81,7 @@ g.banner('Part 3 — Make a Pattern')
 g.p('Change your nested loop to light a <b>3 by 3 square in the center</b>: x from 1 to 3 and y from 1 to 3. The for block always starts at 0, so you’ll need some thinking: try a loop from 0 to 2 and plot at <b>x + 1</b>. Use the <b>+</b> block from <b>Math</b>.')
 g.steps([
     'Build the center square, test it in the simulator, and download it to your micro:bit.',
-    'Click <b>Share → Share Project</b> and copy the link. Take a screenshot of your blocks (<b>Ctrl + Shift + Show windows</b>) and paste both under Question 6.'])
+    f'{cap(SHARE)}, and paste it under Question 6. Then {SCREENSHOT}, then click in the screenshot row under Question 6 and {PASTE}.'])
 g.number('My center square.')
 g.table(None, [
     ['<b>Share link</b>', ''],

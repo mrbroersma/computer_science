@@ -3,7 +3,7 @@
 # and Blockly Games Maze levels 1-5 (blockly.games/maze).
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide import Guide
+from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 
 g = Guide('Say It Again', 6, 2, 'Algorithms and Flowcharts', 4,
           'How can a short set of instructions do a lot of work?', 'green')
@@ -78,7 +78,7 @@ g.steps([
     'Open a new tab and go to <b>blockly.games/maze</b>. You don’t need an account.',
     'Do levels 1 to 5. Drag blocks into the workspace, snap them together and click <b>Run Program</b>. If the character crashes, click <b>Reset</b>, change your blocks and try again.',
     'On each level, try to use as few blocks as you can. Look for the pattern and use <b>repeat until</b>.',
-    'When you solve level 5, take a screenshot of your blocks: press <b>Ctrl + Shift + Show windows</b> and drag a box around them. The screenshot is copied, so click in the box under Question 4 and press <b>Ctrl + V</b>.'])
+    f'When you solve level 5, {SCREENSHOT}, then click in the screenshot row under Question 4 and {PASTE}.'])
 g.q += 1
 g.p(f'<b>{g.q}.</b> Record your Blockly Maze work.')
 g.table(None, [
