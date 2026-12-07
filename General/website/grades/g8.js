@@ -46,15 +46,15 @@ SITE.grades.push({
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Sign in with Clever. Every Part: build and test your program in the simulator, then download it to your micro:bit.' }, CODE_COACH],
           plan: ['Warm-up: Millions of Lights', 'Read This First: Addresses for Lights', 'Part 1: Meet MakeCode', 'Part 2: Plot by Address', 'Part 3: Buttons', 'Wrap Up'],
           checks: [{
-            label: 'Check: Plot by Address', when: 'after Question 3',
+            label: 'Check: Plot by Address', when: 'after Question 4',
             html: '<p>(0, 0), (4, 0), (0, 4), (4, 4) and (2, 2) light <b>the four corners and the center</b>, like the five on a die.</p><p>One smiley that works: eyes at <b>(1, 1)</b> and <b>(3, 1)</b>, mouth at <b>(0, 3), (1, 4), (2, 4), (3, 4), (4, 3)</b>. Yours can be different. Check that y gets bigger as you go <b>down</b>: the mouth has bigger y values than the eyes.</p>'
           }],
           finish: [
             'Warm-up: Question 1 is answered.',
-            'Part 1: Question 2 explains what changed and why.',
-            'Part 2: Question 3 has your prediction, the result and your smiley coordinates, and you opened the check. Question 4 has your Code Coach quiz score.',
-            'Part 3: Question 5 has your share link, a screenshot and what happened on the real micro:bit.',
-            'Wrap Up: Question 6 names an input, an output and an event.'
+            'Part 1: Question 2 explains what changed and why. Question 3 says whether the real micro:bit matched.',
+            'Part 2: Question 4 has your prediction, the result and your smiley coordinates, and you opened the check. Question 5 has your Code Coach quiz score.',
+            'Part 3: Question 6 has your share link, a screenshot and what happened on the real micro:bit.',
+            'Wrap Up: Question 7 names an input, an output and an event.'
           ]
         },
         {

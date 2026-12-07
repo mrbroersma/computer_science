@@ -60,9 +60,10 @@ class Guide:
     def gap(self):
         self.out.append('<p></p>')
 
-    def steps(self, items):
+    def steps(self, items, start=1):
         # Plain "Step 1." lines like CFDA. HTML lists import with an unclear glyph type.
-        for n, i in enumerate(items, 1):
+        # start: keep counting after a question that splits one set of steps.
+        for n, i in enumerate(items, start):
             self.p(f'<b>Step {n}.</b> {i}')
 
     # Boxes
