@@ -44,7 +44,7 @@ g.callout('THE BIG IDEA', big='A computer can’t point. It needs an exact addre
 g.banner('Part 1 — Meet MakeCode')
 g.steps([
     'Open a new tab and go to <b>makecode.microbit.org</b>. Click <b>Sign In</b> at the top right, choose <b>Clever</b> and log in with your school account. Then click <b>New Project</b>. Name it <b>L1 Hello</b> and your first name.',
-    'Click <b>Basic</b> in the list of block categories. Drag a <b>show icon</b> block into the <b>on start</b> block. Watch the simulator on the left: the heart appears.',
+    'Click <b>Basic</b> in the list of block categories. Drag a <b>show icon</b> block into the <b>on start</b> block. Click the green play arrow. Watch the simulator on the left: the heart appears.',
     'Delete the <b>forever</b> block for now: drag it back onto the categories list.',
     'Click <b>Led</b> (under Basic). Drag a <b>plot x 0 y 0</b> block under show icon. Leave it at x 0 and y 0 and watch the simulator. Then change it to x 4 and y 0. Where did the light move?'])
 g.question('What did the simulator show after Step 2? Where did the light turn on in Step 4, where did it move, and why?',
@@ -56,8 +56,8 @@ g.question('Did the real micro:bit match the simulator? If not, what was differe
 g.banner('Part 2 — Plot by Address')
 g.steps([
     'Remove the show icon block so only plot blocks are in on start.',
-    'Before you build anything, predict: if you plot (0, 0), (4, 0), (0, 4), (4, 4) and (2, 2), what shape will the LEDs make? Write it in the table.',
-    'Build it with five plot blocks and check the simulator.',
+    'Before you build anything, <b>predict</b>: if you plot (0, 0), (4, 0), (0, 4), (4, 4) and (2, 2), what shape will the LEDs make? Write it in the table.',
+    'Add 4 more plot blocks so you have five, one for each point. Check the simulator.',
     'Now draw a smiley face using only plot blocks. Work out the coordinates first, then build it.',
     'Download your smiley to the micro:bit. Take turns: Partner A downloads, then Partner B.'])
 g.number('Predict, then test.')
