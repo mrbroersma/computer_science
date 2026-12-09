@@ -79,7 +79,7 @@ For each unit, the same checklist applies: **unit overview → lesson list → a
 - [x] L2 Draw the Decision guide
 - [x] Program Your Partner rebuilt in the CFDA format (2026-12-04; `General/guides/g6-u2-l1.py`, registry points to the new Doc)
 - [x] Draw the Decision rebuilt; L3 Break It Down, L4 Say It Again (route tester now takes REPEAT loops) and L5 Plan Like a Programmer written, with lesson pages and registry rows, Open FALSE (2026-12-04)
-- [ ] Decide which of Lessons 6–12 make the 9-meeting Option B cut, then write them
+- [x] Decide which of Lessons 6–12 make the 9-meeting Option B cut, then write them (2026-12-08: Lesson 6 More Than One Choice, then the 3-day project. Lessons 7–8 and Quiz 2 skipped this semester; Lesson 9's troubleshooting reading is folded into project Day 1)
 - [x] Help Desk Flowchart project guide and rubric (2026-12-08; 3 meetings, `General/guides/g6-u2-project.py`, rubric at the end of the guide, registry row Open FALSE)
 - [ ] Unit 2 quiz(es) and unit test (Google Forms, as with the CFDA Quiz Bank)
 - [ ] Lesson pages for each lesson, with guide buttons wired to registry keys

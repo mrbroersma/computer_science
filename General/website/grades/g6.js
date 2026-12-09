@@ -194,6 +194,38 @@ SITE.grades.push({
             'Part 3: Question 4 has your highest Blockly Maze level, a screenshot and the same solution as pseudocode. Question 5 explains what your partner found.',
             'Wrap Up: Question 6 uses something from today.'
           ]
+        },
+        {
+          n: 6, title: 'More Than One Choice', key: 'g6-u2-l6', status: 'ready',
+          q: 'What happens when an algorithm has to make several decisions?',
+          review: {
+            big: "Every decision needs a path for each answer, and every ending needs a test.",
+            text: [
+              "Your flowcharts had more than one decision. When the answer to one decision is No, the arrow can lead to the next decision instead of an ending, so each answer sends you down its own <b>path</b> to an <b>ending</b>. Every diamond needs two labeled arrows, Yes and No, or the algorithm gets stuck with nowhere to go.",
+              "The order of the decisions matters: the first Yes wins, so a question further down may never get asked. That’s how the alarm clock missed early practice on a late-start day. To be sure a flowchart works, write a <b>test case</b> for every ending: a made-up situation and the <b>outcome</b> you expect."
+            ],
+            words: [
+              ["path", "The route from Start to one ending, following one answer at each decision.", "Start → School day? Yes → Late start? Yes → 7:30 alarm"],
+              ["ending", "An oval where a path stops. A flowchart can have several.", "End: Sleep in"],
+              ["outcome", "What happens at the end of a path.", "The alarm is set for 6:00"],
+              ["test case", "A made-up situation you run through an algorithm, with the ending you expect.", "“It’s Saturday.” Expected: Sleep in"]
+            ]
+          },
+          plan: ['Warm-up: Questions in a Row', 'Read This First: Decisions in a Row', 'Part 1: Trace the Alarm Clock', 'Part 2: Draw Your Own', 'Part 3: Test Every Ending', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Alarm Clock', when: 'after Questions 2 and 3',
+            html: '<table><tr><th>Test case</th><th>Path</th><th>Ending</th></tr><tr><td>A normal Tuesday, no practice</td><td>A: Yes, B: No, C: No</td><td>End 4: Alarm at 6:45</td></tr><tr><td>Wednesday, late start, no practice</td><td>A: Yes, B: Yes</td><td>End 2: Alarm at 7:30</td></tr><tr><td>Monday, early practice</td><td>A: Yes, B: No, C: Yes</td><td>End 3: Alarm at 6:00</td></tr><tr><td>Thursday, late start <b>and</b> early practice</td><td>A: Yes, B: <b>Yes</b></td><td><b>End 2: Alarm at 7:30</b></td></tr></table><p><b>Question 3:</b> Thursday is a bug. The flowchart asks about late start first, and the first Yes wins, so it never asks about practice and the student oversleeps. One fix: ask <b>Do I have early practice?</b> before <b>Is it a late-start day?</b> Another: add a practice question on the late-start path too. Either works if every test case now gives the right time.</p>'
+          }, {
+            label: 'Check: Every Ending', when: 'after Question 5',
+            html: '<p>Everyone’s flowchart is different, so check yours against this list:</p><ul><li>At least <b>two diamonds</b> and at least <b>three ending ovals</b>.</li><li>Every diamond has <b>two arrows</b>, labeled <b>Yes</b> and <b>No</b>.</li><li>Count your endings, then count your test cases. They should be <b>the same number</b>, one test for every ending.</li><li>Every test has an expected ending and where your partner actually ended. If any test didn’t match, you fixed the drawing and tested that ending again.</li></ul><p>Example for a coat flowchart with four endings: “It’s raining” → raincoat. “It’s 30°F and dry” → winter coat. “It’s 50°F and dry” → hoodie. “It’s 75°F and dry” → no coat.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 lists your questions in order.',
+            'Part 1: Question 2 has the path and ending for all four test cases. Question 3 explains the Thursday problem and a fix, and you opened the check.',
+            'Part 2: Question 4 has your flowchart with at least two decisions, three endings and every arrow labeled.',
+            'Part 3: Question 5 has a test case for every ending, traced by your partner, and you opened the check.',
+            'Wrap Up: Question 6 uses your own flowchart.'
+          ]
         }
       ]
     },
