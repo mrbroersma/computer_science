@@ -1,5 +1,7 @@
 # Grade 8 · Unit 1 · Lesson 2: Loops Inside Loops. Build: python3 -I g8-u1-l2.py
 # Rewritten 2026-12-09 in the "Keep it simple" style: students have never coded before.
+# The teacher added a MakeCode screenshot beside the first code box in the Doc itself (draft
+# 1B9qg9k7zdRGLDKUrW_i1sZCtOvaGBHTG3SZJWFMswJQ). Edit that Doc in place; re-uploading this file would drop it.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
