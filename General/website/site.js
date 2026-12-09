@@ -41,7 +41,8 @@
   }
   const isOpen = key => preview() || OPEN === null || OPEN[String(key).toLowerCase()] === true;
   const statusOf = l => l.status === 'soon' ? 'soon' : (isOpen(l.key) ? l.status : 'closed');
-  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key);
+  // In preview, guide buttons open the master guide for the teacher (the script checks it's the teacher).
+  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key) + (preview() ? '&preview=1' : '');
 
   function theme(u) {
     const c = (u && THEMES[u.theme]) || { main: '#0048B0', light: '#E6EEF9', dark: '#0B1F44' };
@@ -52,7 +53,7 @@
   const g = n => '#/g' + n;
 
   function previewNote() {
-    return preview() ? `<div class="note">Preview mode is on for this Chromebook, so lessons show before they open. <a href="#/preview">Turn it off</a></div>` : '';
+    return preview() ? `<div class="note">Preview mode is on for this Chromebook, so lessons show before they open, and guide buttons open the master guide instead of making a copy. <a href="#/preview">Turn it off</a></div>` : '';
   }
 
   function home() {

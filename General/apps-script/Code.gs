@@ -36,6 +36,13 @@ function doGet(event) {
     }
     const a = assignment_(key);
     if (!a) return page_('Guide unavailable', 'Ask your teacher for the activity guide.');
+    // Teacher preview: the website adds &preview=1 while #/preview is on. Open the master guide itself,
+    // since the teacher isn't on a roster and doesn't need a copy. Students never get this.
+    if (params.preview !== undefined && isTeacher_(email) && a.mode !== 'quiz') {
+      if (!a.templateId) return page_('No master guide yet', 'This registry row has no TemplateId.');
+      return page_('Master guide (preview)', 'Opening the master guide. Edits here change it for every new copy.',
+        'https://docs.google.com/document/d/' + encodeURIComponent(a.templateId) + '/edit', true);
+    }
     if (a.mode === 'quiz') {
       if (!studentName_(a.course, email)) return page_('Quiz unavailable', 'Ask your teacher to check your class roster.');
       if (!a.open || !a.templateId) return page_('Quiz is closed', 'Your teacher will let you know when to start.');
