@@ -59,9 +59,23 @@ g.table(['Goal', 'plot x … y …'], [
 g.banner('Part 2 — Predict the Order')
 g.p('Here is a nested loop. <b>Don’t build it yet.</b>')
 g.table(None, [['<span style="font-family:Courier New">for y from 0 to 4<br>&nbsp;&nbsp;&nbsp;&nbsp;for x from 0 to 4<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plot x x y y<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pause 100</span>']])
-g.number('Trace it. Which LEDs light 1st through 7th?')
+g.callout('WORKED EXAMPLE', [
+    'To <b>trace</b> a loop, you pretend to be the micro:bit. You don’t build anything. You go through the code one step at a time and write one row in a table each time the <b>plot</b> block runs: the value of each variable, and which LED lights.',
+    'Here is a trace of the one loop from Part 1, <b>for index from 0 to 4</b> with <b>plot x index y 0</b> inside it:'])
+g.table(['Order', 'index', 'LED (x, y)'], [
+    ['1st', '0', '(0, 0)'],
+    ['2nd', '1', '(1, 0)'],
+    ['3rd', '2', '(2, 0)'],
+    ['4th', '3', '(3, 0)'],
+    ['5th', '4', '(4, 0)'],
+], widths=[20, 30, 50])
+g.p('A nested loop has two variables, so each row gets a y and an x. The rule: <b>the inner loop (x) counts all the way 0, 1, 2, 3, 4 before the outer loop (y) goes up by 1.</b> Then x starts over at 0. It works like a clock: the minute hand goes all the way around before the hour hand moves one step.')
+g.number('Trace it. Which LEDs light 1st through 7th? Row 1 is done for you. Write one row each time the plot block runs.')
 q3 = g.q
-g.table(['Order', 'y', 'x', 'LED (x, y)'], [[str(i), '', '', ''] for i in range(1, 8)], widths=[15, 20, 20, 45])
+EX = ('#FFFFFF', '#8A8F99')
+g.table(['Order', 'y', 'x', 'LED (x, y)'],
+        [['1', '<i>0</i>', '<i>0</i>', '<i>(0, 0)</i>']] + [[str(i), '', '', ''] for i in range(2, 8)],
+        widths=[15, 20, 20, 45], fills={(0, 1): EX, (0, 2): EX, (0, 3): EX})
 g.question('Predict: if you swap the loops so x is the outer loop and y is the inner loop, what changes when it runs?',
            'I think it will light…')
 g.callout('LOCK IN, THEN CHECK', [

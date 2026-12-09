@@ -30,7 +30,7 @@ def cap(s):
 
 
 CALLOUTS = {  # label: (fill, bar, label color); None means the unit's colors
-    'HOW THIS WORKS': None, 'THE BIG IDEA': None,
+    'HOW THIS WORKS': None, 'THE BIG IDEA': None, 'WORKED EXAMPLE': None,
     '📌 QUICK REVIEW — study this page for the quiz': ('#EEF1F6', '#1F2A44', '#1F2A44'),
     'DONE EARLY?': ('#EEF1F6', '#1F2A44', '#1F2A44'),
     'CHECK YOURSELF': ('#E8F4EC', '#2E8B57', '#2E8B57'),
