@@ -81,13 +81,13 @@ g.question('Did the LEDs match your trace? What shape did they make?',
 
 g.banner('Part 2 — A Loop Inside a Loop')
 g.p('One loop lit one line. To light all 5 rows, put a loop <b>inside</b> another loop. That is a <b>nested loop</b>.')
-code('for y from 0 to 4', '  for x from 0 to 4', '    plot x x y y')
+code('for y from 0 to 4', '  for x from 0 to 4', '    plot x [x] y [y]')
 g.p('The <b>outer loop</b> counts y (the row). The <b>inner loop</b> counts x (across the row).')
 g.p('Here is the rule: <b>the inner loop counts all the way from 0 to 4 before the outer loop goes up by 1.</b> Then the inner loop starts over at 0.')
 g.p('It works like a clock. The minute hand goes all the way around. Then the hour hand moves one step.')
 g.number('Trace the nested loop. Which LEDs light 1st through 7th? Row 1 is done for you.')
 q4 = g.q
-g.table(['Order', 'y', 'x', 'LED (x, y)'],
+g.table(['Order', 'y (outer loop)', 'x (inner loop)', 'LED (x, y)'],
         [['1st', '<i>0</i>', '<i>0</i>', '<i>(0, 0)</i>']] + [[n, '', '', ''] for n in ['2nd', '3rd', '4th', '5th', '6th', '7th']],
         widths=[20, 15, 15, 50], fills={(0, 1): EX, (0, 2): EX, (0, 3): EX})
 g.p('Hint: y stays 0 while x counts 0, 1, 2, 3, 4. What happens after x reaches 4?', italic=True, color='#4A4F5E')
