@@ -69,10 +69,10 @@ g.steps([
     'Watch the simulator. The top row lights one LED at a time, left to right, just like the trace.'])
 g.p('Now you try a trace. Here is a different loop. <b>Don’t build it yet.</b>')
 code('for index from 0 to 4', '  plot x 2 y index')
-g.number('Trace this loop. Row 1 is done for you.')
+g.number('Trace this loop. Rows 1 and 2 are done for you.')
 g.table(['Time through the loop', 'index', 'LED (x, y)'],
-        [['1st', '<i>0</i>', '<i>(2, 0)</i>'], ['2nd', '', ''], ['3rd', '', ''], ['4th', '', ''], ['5th', '', '']],
-        widths=[40, 20, 40], fills={(0, 1): EX, (0, 2): EX})
+        [['1st', '<i>0</i>', '<i>(2, 0)</i>'], ['2nd', '<i>1</i>', '<i>(2, 1)</i>'], ['3rd', '', ''], ['4th', '', ''], ['5th', '', '']],
+        widths=[40, 20, 40], fills={(0, 1): EX, (0, 2): EX, (1, 1): EX, (1, 2): EX})
 g.steps([
     'Change your plot block to match: put <b>2</b> after x and drag <b>index</b> after y.',
     'Watch the simulator. Then download it to your micro:bit.'], start=8)
