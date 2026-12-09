@@ -67,7 +67,7 @@ g.steps([
     'Drag the round <b>index</b> from the top of the for block. Drop it on the <b>0</b> after x in the plot block.',
     'Click <b>Basic</b>. Drag <b>pause (ms) 100</b> under the plot block. This slows it down so you can watch.',
     'Watch the simulator. The top row lights one LED at a time, left to right, just like the trace.'])
-g.p('Now you try a trace. Here is a different loop. <b>Don’t build it yet.</b>')
+g.p('<b>New to tracing?</b> Open the <a href="https://docs.google.com/presentation/d/1G1_PQAa7ke2XoSc4yf39sLA8XARC6IwZmV-Oi_byWG4/edit?usp=sharing">How to Trace Code slides</a> first. Now you try a trace. Here is a different loop. <b>Don’t build it yet.</b>')
 code('for index from 0 to 4', '  plot x 2 y index')
 g.number('Trace this loop. Rows 1 and 2 are done for you.')
 g.table(['Time through the loop', 'index', 'LED (x, y)'],
