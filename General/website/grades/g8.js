@@ -61,31 +61,29 @@ SITE.grades.push({
           n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready',
           q: 'How can two loops work together to cover a whole grid?',
           review: {
-            big: "The inner loop runs all the way through for every step of the outer loop.",
+            big: "A loop repeats. A loop inside a loop can cover a whole grid.",
             text: [
-              "You used a <b>for loop</b>. <b>for index from 0 to 4</b> runs 5 times, and its <b>counter</b>, index, goes 0, 1, 2, 3, 4. Index is just the name MakeCode gives that <b>variable</b>, a named box that holds a number. It means “which time through the loop is this?” Putting the counter in a plot block, like plot x index y 0, lights a whole row with one block.",
-              "Then you put one loop inside another to make a <b>nested loop</b>. The inner loop runs all the way through for every step of the outer loop, so an outer loop for y and an inner loop for x visit all 25 LEDs (5 × 5 = 25). To <b>trace</b> a loop, pretend to be the micro:bit: write one row each time the plot block runs, with each variable’s value and the LED it lights. In a nested loop, the inner loop (x) counts all the way 0 to 4 before the outer loop (y) goes up by 1, like a clock’s minute hand going all the way around before the hour hand moves."
+              "A <b>loop</b> repeats the blocks inside it. <b>for index from 0 to 4</b> repeats 5 times. <b>index</b> is a <b>variable</b>, a name for a number that changes: it is 0 the first time, then 1, 2, 3 and 4. Putting index in a plot block, like plot x index y 0, lights a whole row with one block.",
+              "A <b>nested loop</b> is a loop inside another loop. The inner loop counts all the way from 0 to 4 before the outer loop goes up by 1, like a clock's minute hand going all the way around before the hour hand moves. An outer loop for y and an inner loop for x light all 25 LEDs. A <b>trace</b> is a table that shows what the code does, one row each time it repeats."
             ],
             words: [
-              ["loop", "Blocks that repeat.", "repeat 4 times"],
-              ["variable", "A named box that holds a value, like a number. The value can change.", "index holds 0, then 1, then 2…"],
-              ["counter", "A variable a for loop changes each time it repeats. MakeCode names it index, but you can rename it.", "index goes 0, 1, 2, 3, 4"],
-              ["nested loop", "A loop inside another loop.", "for y … inside it, for x …"],
-              ["trace", "Follow code step by step and write down what happens.", "y = 0, x = 0 → plot (0, 0); y = 0, x = 1 → plot (1, 0)"]
+              ["loop", "Blocks that repeat.", "for index from 0 to 4 repeats 5 times"],
+              ["variable", "A name for a number that can change.", "index is 0, then 1, then 2…"],
+              ["nested loop", "A loop inside another loop.", "a for x loop inside a for y loop"],
+              ["trace", "A table that shows what code does, one row each time it repeats.", "1st time: index = 0, LED (0, 0)"]
             ]
           },
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 to 3: build your loops and watch the order the LEDs light on your micro:bit.' }, CODE_COACH],
-          plan: ['Warm-up: 25 Squares', 'Read This First: Counting Loops', 'Part 1: One Loop, One Row', 'Part 2: Predict the Order', 'Part 3: Make a Pattern', 'Wrap Up'],
+          plan: ['Warm-up: 25 Squares', 'Read This First: What Is a Loop?', 'Part 1: One Loop', 'Part 2: A Loop Inside a Loop', 'Part 3: Change the Size', 'Wrap Up'],
           checks: [{
-            label: 'Check: Nested Order', when: 'after Questions 3 and 4',
-            html: '<table><tr><th>Order</th><th>y</th><th>x</th><th>LED</th></tr><tr><td>1</td><td>0</td><td>0</td><td>(0, 0)</td></tr><tr><td>2</td><td>0</td><td>1</td><td>(1, 0)</td></tr><tr><td>3</td><td>0</td><td>2</td><td>(2, 0)</td></tr><tr><td>4</td><td>0</td><td>3</td><td>(3, 0)</td></tr><tr><td>5</td><td>0</td><td>4</td><td>(4, 0)</td></tr><tr><td>6</td><td>1</td><td>0</td><td>(0, 1)</td></tr><tr><td>7</td><td>1</td><td>1</td><td>(1, 1)</td></tr></table><p>With y outside, the LEDs light <b>row by row</b>, left to right, like reading a page. The inner loop (x) finishes a whole row before y changes.</p><p>Swap them so x is outside, and they light <b>column by column</b>, top to bottom. Same 25 LEDs, different order.</p>'
+            label: 'Check: Nested Order', when: 'after Question 4',
+            html: '<table><tr><th>Order</th><th>y</th><th>x</th><th>LED</th></tr><tr><td>1st</td><td>0</td><td>0</td><td>(0, 0)</td></tr><tr><td>2nd</td><td>0</td><td>1</td><td>(1, 0)</td></tr><tr><td>3rd</td><td>0</td><td>2</td><td>(2, 0)</td></tr><tr><td>4th</td><td>0</td><td>3</td><td>(3, 0)</td></tr><tr><td>5th</td><td>0</td><td>4</td><td>(4, 0)</td></tr><tr><td>6th</td><td>1</td><td>0</td><td>(0, 1)</td></tr><tr><td>7th</td><td>1</td><td>1</td><td>(1, 1)</td></tr></table><p>y stays 0 while x counts 0 to 4. That lights the top row, left to right. Then y goes up to 1, and x starts over at 0. So the LEDs light <b>row by row</b>, like reading a page.</p>'
           }],
           finish: [
             'Warm-up: Question 1 is answered.',
-            'Part 1: Question 2 has the plot blocks for the middle column and bottom row.',
-            'Part 2: Questions 3 and 4 have your trace and prediction, and you opened the check.',
-            'Part 2: Question 5 has the Code Coach loop, your trace and whether you were right.',
-            'Part 3: Question 6 has your share link and screenshot.',
+            'Part 1: Question 2 has your trace. Question 3 says what shape the LEDs made.',
+            'Part 2: Question 4 has your trace, and you opened the check. Question 5 says if your trace matched.',
+            'Part 3: Question 6 has what lit up, your share link and your screenshot.',
             'Wrap Up: Question 7 uses the words outer loop and inner loop.'
           ]
         },
