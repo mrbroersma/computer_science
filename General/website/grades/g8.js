@@ -63,12 +63,13 @@ SITE.grades.push({
           review: {
             big: "The inner loop runs all the way through for every step of the outer loop.",
             text: [
-              "You used a <b>for loop</b>. <b>for index from 0 to 4</b> runs 5 times, and its <b>counter</b>, index, goes 0, 1, 2, 3, 4. Putting the counter in a plot block, like plot x index y 0, lights a whole row with one block.",
+              "You used a <b>for loop</b>. <b>for index from 0 to 4</b> runs 5 times, and its <b>counter</b>, index, goes 0, 1, 2, 3, 4. Index is just the name MakeCode gives that <b>variable</b>, a named box that holds a number. It means “which time through the loop is this?” Putting the counter in a plot block, like plot x index y 0, lights a whole row with one block.",
               "Then you put one loop inside another to make a <b>nested loop</b>. The inner loop runs all the way through for every step of the outer loop, so an outer loop for y and an inner loop for x visit all 25 LEDs (5 × 5 = 25). To <b>trace</b> a loop, write down the counter values in order and what happens at each one."
             ],
             words: [
               ["loop", "Blocks that repeat.", "repeat 4 times"],
-              ["counter", "A variable a for loop changes each time it repeats.", "index goes 0, 1, 2, 3, 4"],
+              ["variable", "A named box that holds a value, like a number. The value can change.", "index holds 0, then 1, then 2…"],
+              ["counter", "A variable a for loop changes each time it repeats. MakeCode names it index, but you can rename it.", "index goes 0, 1, 2, 3, 4"],
               ["nested loop", "A loop inside another loop.", "for y … inside it, for x …"],
               ["trace", "Follow code step by step and write down what happens.", "y = 0, x = 0 → plot (0, 0); y = 0, x = 1 → plot (1, 0)"]
             ]

@@ -22,7 +22,8 @@ g.callout('📌 QUICK REVIEW — study this page for the quiz',
 
 g.key_words([
     ('loop', 'Blocks that repeat.', 'repeat 4 times'),
-    ('counter', 'A variable a for loop changes each time it repeats.', 'index goes 0, 1, 2, 3, 4'),
+    ('variable', 'A named box that holds a value, like a number. The value can change.', 'index holds 0, then 1, then 2…'),
+    ('counter', 'A variable a for loop changes each time it repeats. MakeCode names it index, but you can rename it.', 'index goes 0, 1, 2, 3, 4'),
     ('nested loop', 'A loop inside another loop.', 'for y … inside it, for x …'),
     ('trace', 'Follow code step by step and write down what happens.', 'y = 0, x = 0 → plot (0, 0); y = 0, x = 1 → plot (1, 0)'),
 ])
@@ -33,7 +34,7 @@ g.question('How would you tell a friend to color every square of a 5 by 5 grid w
 
 g.banner('Read This First — Counting Loops')
 g.p('In Lesson 1, you needed one plot block for every LED. A smiley took about 8 blocks. The whole screen would take 25. A loop fixes that.')
-g.p('The <b>for index from 0 to 4</b> block (in <b>Loops</b>) repeats 5 times. Each time, the variable <b>index</b> is one bigger: 0, 1, 2, 3, 4. If you plot <b>x index y 0</b> inside it, the loop plots (0, 0), (1, 0), (2, 0), (3, 0), (4, 0): the whole top row, with one plot block.')
+g.p('The <b>for index from 0 to 4</b> block (in <b>Loops</b>) repeats 5 times. <b>What is index?</b> It’s just a name. MakeCode gives the loop a <b>variable</b> (a named box that holds a number) called <b>index</b>, and the loop changes the number in it each time: 0 the first time, then 1, 2, 3, 4. So index means “which time through the loop is this?” It starts at 0 because the micro:bit numbers its LEDs 0 to 4. If you plot <b>x index y 0</b> inside it, the loop plots (0, 0), (1, 0), (2, 0), (3, 0), (4, 0): the whole top row, with one plot block.')
 g.p('Now put that loop <b>inside</b> another loop that counts y from 0 to 4. For y = 0 the inner loop lights row 0. Then y becomes 1 and the inner loop lights row 1. And so on. That’s a <b>nested loop</b>:')
 g.table(['Outer loop (y)', 'Inner loop (x) runs…', 'LEDs plotted'], [
     ['y = 0', 'x = 0, 1, 2, 3, 4', '(0,0) (1,0) (2,0) (3,0) (4,0)'],
