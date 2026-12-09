@@ -39,8 +39,8 @@ SITE.grades.push({
       slides: 'https://docs.google.com/presentation/d/1c3PanLol5Xm4mqmHqbnoFLKXsj6-TRTz8r9DdbUcbk4/edit?usp=sharing',
       question: 'How do you give instructions a computer can follow exactly?',
       blurb: 'Write commands for a partner who plays a robot, draw decisions as flowcharts, and test every path.',
-      project: { key: 'g6-u2-project', title: 'Help Desk Flowchart', status: 'soon',
-        text: 'Pick a common Chromebook problem and draw a troubleshooting flowchart that walks someone to a fix. A classmate tests each path.' },
+      project: { key: 'g6-u2-project', title: 'Help Desk Flowchart', status: 'ready',
+        text: 'Three class meetings. Pick a common Chromebook problem and draw a troubleshooting flowchart that walks a stuck classmate to a fix. Day 1: plan and draw. Day 2: a classmate tests every path, and you fix what didn’t work. Day 3: showcase.' },
       lessons: [
         {
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', extra: 'route',
