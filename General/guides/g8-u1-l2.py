@@ -85,11 +85,12 @@ code('for y from 0 to 4', '  for x from 0 to 4', '    plot x [x] y [y]')
 g.p('The <b>outer loop</b> counts y (the row). The <b>inner loop</b> counts x (across the row).')
 g.p('Here is the rule: <b>the inner loop counts all the way from 0 to 4 before the outer loop goes up by 1.</b> Then the inner loop starts over at 0.')
 g.p('It works like a clock. The minute hand goes all the way around. Then the hour hand moves one step.')
-g.number('Trace the nested loop. Which LEDs light 1st through 7th? Row 1 is done for you.')
+g.number('Trace the nested loop. Which LEDs light 1st through 7th? Rows 1 to 3 are done for you.')
 q4 = g.q
 g.table(['Order', 'y (outer loop)', 'x (inner loop)', 'LED (x, y)'],
-        [['1st', '<i>0</i>', '<i>0</i>', '<i>(0, 0)</i>']] + [[n, '', '', ''] for n in ['2nd', '3rd', '4th', '5th', '6th', '7th']],
-        widths=[20, 15, 15, 50], fills={(0, 1): EX, (0, 2): EX, (0, 3): EX})
+        [['1st', '<i>0</i>', '<i>0</i>', '<i>(0, 0)</i>'], ['2nd', '<i>0</i>', '<i>1</i>', '<i>(1, 0)</i>'], ['3rd', '<i>0</i>', '<i>2</i>', '<i>(2, 0)</i>']]
+        + [[n, '', '', ''] for n in ['4th', '5th', '6th', '7th']],
+        widths=[20, 15, 15, 50], fills={(r, c): EX for r in range(3) for c in (1, 2, 3)})
 g.p('Hint: y stays 0 while x counts 0, 1, 2, 3, 4. What happens after x reaches 4?', italic=True, color='#4A4F5E')
 g.callout('LOCK IN, THEN CHECK', [
     f'When Question {q4} is done, open the Lesson 2 page and click <b>Check: Nested Order</b>. Don’t change your answer.'])
