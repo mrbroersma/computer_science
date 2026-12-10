@@ -14,6 +14,7 @@
  th{background:#0B1F44;color:#fff}
  button{background:#0048B0;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:bold;cursor:pointer;font-size:14px}
  button:disabled{opacity:.5;cursor:default}
+ a.master{display:inline-block;background:#fff;color:#0048B0;border:2px solid #0048B0;border-radius:8px;padding:6px 12px;font-weight:bold;font-size:14px;text-decoration:none;margin-right:6px}
  button.ghost{background:#fff;color:#0048B0;border:2px solid #0048B0;padding:6px 12px;margin-top:6px}
  .pill{font-size:12px;font-weight:bold;border-radius:99px;padding:2px 8px}
  .open{background:#E8F4EC;color:#2E8B57}.closed{background:#eef0f4;color:#5d6475}
@@ -106,7 +107,7 @@ function showUnit(u){
       return '<tr><td>'+esc(a.title)+'<div class="'+r.cls+'" id="r_'+a.key+'">'+r.html+'</div></td>'+
         '<td><span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span></td>'+
         '<td>'+a.copies+'</td>'+
-        '<td>'+(a.quiz?'<button '+(r.busy?'disabled':'')+' onclick="build(this,\''+a.key+'\')">'+(a.built?'Rebuild quiz':'Build quiz')+'</button>'
+        '<td>'+(a.templateId?'<a class="master" href="https://docs.google.com/'+(a.quiz?'forms':'document')+'/d/'+encodeURIComponent(a.templateId)+'/edit" target="_blank" rel="noopener">Master</a>':'')+(a.quiz?'<button '+(r.busy?'disabled':'')+' onclick="build(this,\''+a.key+'\')">'+(a.built?'Rebuild quiz':'Build quiz')+'</button>'
                :a.solo?'<button '+(r.busy?'disabled':'')+' onclick="prep(this,\''+a.key+'\')">Prepare copies</button>':'<span class="res">Group guide</span>')+
         '<br><button class="ghost" '+((a.quiz?a.built:a.copies)&&!r.busy?'':'disabled')+' onclick="grade(this,\''+a.key+'\')">Grade now</button></td></tr>';
     }).join('')+'</table>';

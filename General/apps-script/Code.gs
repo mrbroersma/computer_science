@@ -433,14 +433,14 @@ function listAssignmentsForAdmin() {
     if (!a) { problems.push(row.Key + ': missing Course, Unit, Title or TemplateId.'); return; }
     if (a.mode === 'quiz') {   // no folder or copies: list it with its submissions
       lessons.push({ key: a.key.toLowerCase(), course: a.course.code, unit: Number(a.unit) || 0, lesson: 998,
-        title: 'U' + a.unit + ' ' + a.title, open: a.open, solo: false, quiz: true, built: !!a.templateId, copies: quizResponses_(a) });
+        title: 'U' + a.unit + ' ' + a.title, open: a.open, solo: false, quiz: true, built: !!a.templateId, templateId: a.templateId, copies: quizResponses_(a) });
       return;
     }
     const folder = props[folderKey_(a)];
     lessons.push({
       key: a.key.toLowerCase(), course: a.course.code, unit: Number(a.unit) || 0, lesson: Number(a.lesson) || 999,
       title: 'U' + a.unit + (a.lesson ? 'L' + a.lesson : '') + ' ' + a.title,
-      open: a.open, solo: a.mode === 'solo', quiz: a.mode === 'quiz', built: !!a.templateId,
+      open: a.open, solo: a.mode === 'solo', quiz: a.mode === 'quiz', built: !!a.templateId, templateId: a.templateId,
       copies: a.mode === 'quiz' ? quizResponses_(a) : folder ? countCopies_(folder) : 0
     });
   });
