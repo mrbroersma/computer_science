@@ -107,7 +107,7 @@ g.steps([
     'Click <b>Variables</b>. Drag <b>x</b> onto the 0 after x. Drag <b>y</b> onto the 0 after y.',
     'Click <b>Basic</b>. Drag <b>pause (ms) 100</b> under the plot block.',
     'Watch the simulator. Then download it to your micro:bit.',
-    'Check your trace in Debug mode. Under the simulator, click the <b>bug button 🐞</b>. The top of the screen turns purple and says Debug Mode.',
+    'Check your trace in Debug mode. Under the simulator, click the <b>bug button 🐞</b>. The top of the screen now says Debug Mode.',
     'Click <b>Step</b> (top of the middle panel). The block that runs next gets a yellow outline. The <b>Variables</b> list shows what y and x are right now.',
     'Keep clicking <b>Step</b>. Each time the plot block has the yellow outline, look at y and x. Do they match the next row of your trace in Question 4?',
     'Click the bug button again to leave Debug mode.'])
