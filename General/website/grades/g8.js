@@ -63,7 +63,7 @@ SITE.grades.push({
           review: {
             big: "A loop repeats. A loop inside a loop can cover a whole grid.",
             text: [
-              "A <b>loop</b> repeats the blocks inside it. <b>for index from 0 to 4</b> repeats 5 times. <b>index</b> is a <b>variable</b>, a name for a number that changes: it is 0 the first time, then 1, 2, 3 and 4. Putting index in a plot block, like plot x index y 0, lights a whole row with one block.",
+              "A <b>loop</b> repeats the blocks inside it. <b>for index from 0 to 4</b> repeats 5 times. <b>index</b> is a <b>variable</b>, a name for a number that changes: it is 0 the first time, then 1, 2, 3 and 4. Putting index in a plot block, like plot x [index] y [0], lights a whole row with one block.",
               "A <b>nested loop</b> is a loop inside another loop. The inner loop counts all the way from 0 to 4 before the outer loop goes up by 1, like a clock's minute hand going all the way around before the hour hand moves. An outer loop for y and an inner loop for x light all 25 LEDs. A <b>trace</b> is a table that shows what the code does, one row each time it repeats."
             ],
             words: [

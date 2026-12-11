@@ -44,10 +44,10 @@ g.question('How would you tell a friend to color every square of a 5 by 5 grid w
 g.banner('Read This First — What Is a Loop?')
 g.p('In Lesson 1, you used one plot block for each LED. Lighting all 25 LEDs would take 25 blocks. A <b>loop</b> can do it with one.')
 g.p('A loop repeats the blocks inside it. Here is a loop:')
-code('for index from 0 to 4', '  plot x index y 0')
+code('for index from 0 to 4', '  plot x [index] y [0]')
 g.p('This loop repeats 5 times. <b>index</b> is a <b>variable</b>. A variable is a name for a number that can change.')
 g.p('Here, index counts. It is 0 the first time, 1 the second time, then 2, 3 and 4. It starts at 0 because the LEDs are numbered 0 to 4, like in Lesson 1.')
-g.p('The plot block uses index for x. So each time, it lights a different LED:')
+g.p('The plot block uses index for x. (The [ ] are the blanks in the block. Whatever is in the blank after x is the x number.) So each time, it lights a different LED:')
 g.table(['Time through the loop', 'index', 'LED (x, y)'], [
     ['1st', '0', '(0, 0)'],
     ['2nd', '1', '(1, 0)'],
@@ -63,12 +63,12 @@ g.steps([
     'Go to <b>makecode.microbit.org</b>. Check that you’re signed in with Clever (top right).',
     'Click <b>New Project</b>. Name it <b>L2 Loops</b>.',
     'Click <b>Loops</b>. Drag <b>for index from 0 to 4</b> into <b>on start</b>.',
-    'Click <b>Led</b>. Drag <b>plot x 0 y 0</b> inside the for block.',
+    'Click <b>Led</b>. Drag <b>plot x [0] y [0]</b> inside the for block.',
     'Drag the round <b>index</b> from the top of the for block. Drop it on the <b>0</b> after x in the plot block.',
     'Click <b>Basic</b>. Drag <b>pause (ms) 100</b> under the plot block. This slows it down so you can watch.',
     'Watch the simulator. The top row lights one LED at a time, left to right, just like the trace.'])
 g.p('<b>New to tracing?</b> Open the <a href="https://docs.google.com/presentation/d/1G1_PQAa7ke2XoSc4yf39sLA8XARC6IwZmV-Oi_byWG4/edit?usp=sharing">How to Trace Code slides</a> first. Now you try a trace. Here is a different loop. <b>Don’t build it yet.</b>')
-code('for index from 0 to 4', '  plot x 2 y index')
+code('for index from 0 to 4', '  plot x [2] y [index]')
 g.number('Trace this loop. Rows 1 and 2 are done for you.')
 g.table(['Time through the loop', 'index', 'LED (x, y)'],
         [['1st', '<i>0</i>', '<i>(2, 0)</i>'], ['2nd', '<i>1</i>', '<i>(2, 1)</i>'], ['3rd', '', ''], ['4th', '', ''], ['5th', '', '']],
@@ -103,7 +103,7 @@ g.steps([
     'Click the word <b>index</b> on it. Pick <b>y</b> from the list.',
     'Drag a second <b>for index from 0 to 4</b> inside the first one. This is the inner loop.',
     'Click the word <b>index</b> on it. Pick <b>x</b>.',
-    'Click <b>Led</b>. Drag <b>plot x 0 y 0</b> inside the inner loop.',
+    'Click <b>Led</b>. Drag <b>plot x [0] y [0]</b> inside the inner loop.',
     'Click <b>Variables</b>. Drag <b>x</b> onto the 0 after x. Drag <b>y</b> onto the 0 after y.',
     'Click <b>Basic</b>. Drag <b>pause (ms) 100</b> under the plot block.',
     'Watch the simulator. Then download it to your micro:bit.'])
