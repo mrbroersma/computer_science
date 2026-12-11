@@ -114,3 +114,15 @@ details.study summary::-webkit-details-marker{display:none}
 details.study summary::after{content:"Open ▾";font-weight:600;font-size:14px}
 details.study[open] summary::after{content:"Close ▴"}
 details.study .body{padding:0 16px 12px}
+/* Units that drop down on the grade page (DROPDOWN_GRADES in site.js) */
+.lessons details.unit{background:#fff;border:1px solid var(--line);border-radius:12px}
+.lessons details.unit:hover,.lessons details.unit[open]{border-color:var(--main)}
+.lessons details.unit>summary{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.lessons details.unit>summary::-webkit-details-marker{display:none}
+.lessons details.unit>summary::after{content:"▾";color:var(--main);font-weight:700;font-size:18px}
+.lessons details.unit[open]>summary::after{content:"▴"}
+.lessons details.unit .drop{padding:0 16px 14px}
+.lessons details.unit .drop .lessons a{padding:10px 12px}
+.lessons details.unit .drop p.small a{display:inline;padding:0;border:0;background:none;box-shadow:none}
+.lessons a.proj-link{display:inline;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--main);text-decoration:underline}
+.lessons a.proj-link:hover{box-shadow:none}

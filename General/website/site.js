@@ -77,6 +77,27 @@
         <span class="small">${esc(SITE.cfda.text)}</span></span></a></li></ul>`;
   }
 
+  // Grades whose units open as a drop-down on the grade page (trying it on Grade 6 first).
+  // Only lessons that are open in the registry show, and the project name is a link only once it's open.
+  const DROPDOWN_GRADES = [6];
+  function unitDrop(gr, u) {
+    const base = `${g(gr.n)}/u${u.n}`;
+    const open = u.lessons.filter(l => !['soon', 'closed'].includes(statusOf(l)));
+    const p = u.project;
+    const projOpen = p && p.status !== 'soon' && isOpen(p.key);
+    const proj = !p ? '' : projOpen
+      ? `<a class="proj-link" href="${startUrl(p.key)}" target="_blank" rel="noopener">${esc('Project: ' + p.title)} ↗</a>`
+      : esc('Project: ' + p.title);
+    return `
+        <li><details class="unit" ${unitStyle(u)}><summary><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
+        <span class="small">${esc(u.question)}</span><span class="small proj">${proj}</span></span></summary>
+        <div class="drop">
+          ${open.length ? `<ul class="lessons">${open.map(l => `<li><a href="${base}/l${l.n}"><span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span></a></li>`).join('')}</ul>`
+                        : '<p class="small">No lessons are open yet.</p>'}
+          <p class="small"><a href="${base}">Unit ${u.n} page: study guide, slides and quizzes →</a></p>
+        </div></details></li>`;
+  }
+
   function grade(gr) {
     theme(null); crumbs([['Grade ' + gr.n, '', g(gr.n)]]);
     document.title = gr.title;
@@ -85,7 +106,7 @@
       ${previewNote()}
       <div class="card">${gr.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>
       <h2>Units</h2>
-      <ul class="lessons units">${gr.units.map(u => `
+      <ul class="lessons units">${gr.units.map(u => DROPDOWN_GRADES.includes(gr.n) ? unitDrop(gr, u) : `
         <li><a href="${g(gr.n)}/u${u.n}" ${unitStyle(u)}><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span><span class="small proj">${u.project ? esc('Project: ' + u.project.title) : ''}</span></span></a></li>`).join('')}
       </ul>
