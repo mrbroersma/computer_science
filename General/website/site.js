@@ -168,7 +168,6 @@
     const base = `${g(gr.n)}/u${u.n}`;
     theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Lesson ' + l.n, l.title, `${base}/l${l.n}`]]);
     document.title = `Lesson ${l.n}: ${l.title}`;
-    const plan = l.plan || [];
     const checks = (l.checks || []).map((c, i) => `
       <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
         <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
@@ -187,14 +186,6 @@
         <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>
       </div></div>
-
-      ${plan.length ? `<div class="card step"><div class="num">${step++}</div><div>
-        <h3>Work through the guide in order</h3>
-        <p>Partner A reads each step out loud. Switch readers at each Part.</p>
-        <table class="plan"><tr><th>Part</th></tr>
-        ${plan.map(p => `<tr><td>${esc(p)}</td></tr>`).join('')}</table>
-        <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
-      </div></div>` : ''}
 
       ${(l.resources || []).filter(r => r.url).length ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>Websites for this lesson</h3>

@@ -64,7 +64,8 @@ SITE.grades.push({
             big: "A loop repeats. A loop inside a loop can cover a whole grid.",
             text: [
               "A <b>loop</b> repeats the blocks inside it. <b>for index from 0 to 4</b> repeats 5 times. <b>index</b> is a <b>variable</b>, a name for a number that changes: it is 0 the first time, then 1, 2, 3 and 4. Putting index in a plot block, like plot x [index] y [0], lights a whole row with one block.",
-              "A <b>nested loop</b> is a loop inside another loop. The inner loop counts all the way from 0 to 4 before the outer loop goes up by 1, like a clock's minute hand going all the way around before the hour hand moves. An outer loop for y and an inner loop for x light all 25 LEDs. A <b>trace</b> is a table that shows what the code does, one row each time it repeats."
+              "A <b>nested loop</b> is a loop inside another loop. The inner loop counts all the way from 0 to 4 before the outer loop goes up by 1, like a clock's minute hand going all the way around before the hour hand moves. An outer loop for y and an inner loop for x light all 25 LEDs. A <b>trace</b> is a table that shows what the code does, one row each time it repeats.",
+              "To check a trace, use MakeCode's <b>Debug mode</b>. Click the bug button under the simulator, then click <b>Step</b>. The program runs one block at a time, the next block gets a yellow outline, and the Variables list shows what each variable is right now."
             ],
             words: [
               ["loop", "Blocks that repeat.", "for index from 0 to 4 repeats 5 times"],
@@ -73,7 +74,7 @@ SITE.grades.push({
               ["trace", "A table that shows what code does, one row each time it repeats.", "1st time: index = 0, LED (0, 0)"]
             ]
           },
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 to 3: build your loops and watch the order the LEDs light on your micro:bit.' }, CODE_COACH],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 to 3: build your loops and watch the order the LEDs light on your micro:bit.' }, { title: 'How to Trace Code (slides)', url: 'https://docs.google.com/presentation/d/1G1_PQAa7ke2XoSc4yf39sLA8XARC6IwZmV-Oi_byWG4/edit?usp=sharing', text: 'New to tracing? Look through these before Question 2.' }, CODE_COACH],
           plan: ['Warm-up: 25 Squares', 'Read This First: What Is a Loop?', 'Part 1: One Loop', 'Part 2: A Loop Inside a Loop', 'Part 3: Change the Size', 'Wrap Up'],
           checks: [{
             label: 'Check: Nested Order', when: 'after Question 4',
@@ -126,7 +127,7 @@ SITE.grades.push({
             big: "Change a variable a little each frame, and the picture moves.",
             text: [
               "An <b>animation</b> is many pictures, called <b>frames</b>, shown fast, one after another. Each time through the <b>forever</b> loop is one frame: clear the screen, plot the dot at x, pause, then change x by 1. The dot moves one LED to the right each frame.",
-              "The LEDs only go from 0 to 4, so once x reached 5 the dot ran off the edge. <b>if x &gt; 4 then set x to 0</b> sends it back to the left. <b>&gt;</b> means greater than. The pause sets the speed: a short pause is fast, and a long pause is slow."
+              "The LEDs only go from 0 to 4, so once x reached 5 the dot ran off the edge. <b>if x &gt; 4 then set x to 0</b> sends it back to the left. <b>&gt;</b> means greater than. The pause sets the speed: a short pause is fast, and a long pause is slow. In Debug mode, you watched x reach 5 and then go back to 0."
             ],
             words: [
               ["animation", "Pictures shown fast, one after another, so something looks like it moves.", "A dot sliding across the micro:bit"],
