@@ -1,4 +1,8 @@
 # Grade 8 · Unit 1 · Lesson 4: Make It Move. Build: python3 -I g8-u1-l4.py
+# Rewritten 2026-12-10 in the "Keep it simple" style (model: g8-u1-l2.py): students have never coded before.
+# One idea per Part: Part 1 = change a variable each frame, Part 2 = wrap with if x > 4, Part 3 = pause sets the speed.
+# Master Doc: 1y2XNdiYkrIh6GyY2ueEO1H8o1BefdLdLm4AZ_RWF4CA (steps made into Docs checklists after upload). Edit that Doc in place.
+# The second dot, bounce and the Gem moved to Done Early.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
@@ -6,103 +10,153 @@ from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 g = Guide('Make It Move', 8, 1, 'Code Studio', 4,
           'How do variables turn a picture into an animation?', 'blue', ai=True)
 
+EX = ('#FFFFFF', '#8A8F99')  # gray "done for you" cells
+
+
+def code(*lines):
+    """A block program shown as indented text."""
+    pad = lambda s: s.replace('  ', '&nbsp;&nbsp;&nbsp;&nbsp;')
+    g.table(None, [['<span style="font-family:Courier New">' + '<br>'.join(pad(l) for l in lines) + '</span>']])
+
+
 g.callout('HOW THIS WORKS', [
-    'You and your partner work through this guide in order. Keep the <b>Lesson 4</b> page of cs.dmcsemail.org open in another tab. It has the links you need, and it tells you when to check your answers.',
-    'Partner A reads each step out loud. Switch readers at the start of each Part. Your pair shares one micro:bit and a USB cable. You each build your own program on your own Chromebook and test it in the simulator, then take turns downloading it to your micro:bit. You each type your own answers in your own copy of this guide.',
-    'Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
-    'Stuck? 1) Reread the step. 2) Ask your partner. 3) Ask the <b>Code Coach</b> Gem for a hint (link on the Lesson 4 page). 4) Raise your hand.'])
+    'Work with your partner, in order. Keep the <b>Lesson 4</b> page of cs.dmcsemail.org open in another tab.',
+    'Partner A reads out loud. Switch readers each Part. You each build on your own Chromebook and type in your own guide. You share one micro:bit.',
+    'Stuck? Reread the step. Ask your partner. Ask the <b>Code Coach</b> Gem (link on the lesson page). Then raise your hand.'])
 
 g.callout('📌 QUICK REVIEW — study this page for the quiz',
-          big='An animation is frames shown one after another. A variable remembers where the picture is.',
+          big='Change a variable a little each frame, and the picture moves.',
           lines=['What to know:'], bullets=[
-    'A <b>variable</b> is a named place to store a value that can change. <b>set x to 0</b> gives it a value. <b>change x by 1</b> adds 1 to it.',
-    'An <b>animation</b> is a set of pictures called <b>frames</b>, shown one after another. Clear the screen, draw the dot at x, change x, and the dot moves.',
-    '<b>pause</b> waits before the next frame. A short pause is a fast animation. A long pause is a slow one.',
-    'The grid only goes from 0 to 4. To make the dot <b>wrap</b> back to the left edge, use <b>if x &gt; 4 then set x to 0</b>.'])
+    'An <b>animation</b> is many pictures, called <b>frames</b>, shown fast, one after another.',
+    'Each time through <b>forever</b> is one frame. <b>change x by 1</b> moves the dot one LED.',
+    '<b>if x &gt; 4 then set x to 0</b> sends the dot back to the start. <b>&gt;</b> means “greater than.”'])
 
 g.key_words([
-    ('variable', 'A named place to store a value that can change.', 'x starts at 0 and goes up by 1 each frame'),
-    ('animation', 'Pictures shown one after another so something looks like it’s moving.', 'A dot sliding across the micro:bit'),
+    ('animation', 'Pictures shown fast, one after another, so something looks like it moves.', 'A dot sliding across the micro:bit'),
     ('frame', 'One picture in an animation.', 'Frame 3 shows the dot at (2, 2)'),
-    ('pause', 'Waits a number of milliseconds before the next block runs.', 'pause 200 waits one fifth of a second'),
+    ('forever', 'A loop that repeats the blocks inside it again and again, until you turn it off.', 'Each time through forever is one frame'),
+    ('&gt; (greater than)', 'Asks if the first number is bigger than the second.', '5 &gt; 4 is true. 3 &gt; 4 is false.'),
 ])
 
 g.banner('Warm-up — Flipbooks')
-g.question('A flipbook is a stack of drawings. When you flip the pages fast, the drawing looks like it moves. Why does it look like motion, when every page is a still picture?',
+g.question('A flipbook is a stack of drawings. Each page is a little different from the one before. '
+           'Why does the drawing look like it moves when you flip the pages fast?',
            'It looks like it moves because…')
 
-g.banner('Read This First — Frames and Variables')
-g.p('To make a dot slide across the micro:bit, draw it in one spot, wait, erase it, and draw it one column to the right. Each picture is a <b>frame</b>.')
-g.p('Instead of writing a plot block for every frame, keep the dot’s column in a <b>variable</b> named <b>x</b>. One plot block, <b>plot x x y 2</b>, draws the dot wherever x says. Then <b>change x by 1</b> moves it for the next frame. A <b>forever</b> loop repeats it:')
-g.table(None, [['<span style="font-family:Courier New">on start<br>&nbsp;&nbsp;&nbsp;&nbsp;set x to 0<br><br>forever<br>&nbsp;&nbsp;&nbsp;&nbsp;clear screen<br>&nbsp;&nbsp;&nbsp;&nbsp;plot x x y 2<br>&nbsp;&nbsp;&nbsp;&nbsp;pause 200<br>&nbsp;&nbsp;&nbsp;&nbsp;change x by 1</span>']])
-g.p('Each time through the forever loop is one frame: frame 1 draws the dot at (0, 2), frame 2 at (1, 2), and so on.')
+g.banner('Read This First — Frames')
+g.p('An <b>animation</b> is many pictures shown fast, one after another. Each picture is a <b>frame</b>.')
+g.p('To make a dot move right: draw it, wait, erase it, then draw it one LED to the right. Do that again and again.')
+g.p('A variable named <b>x</b> will hold the dot’s column. Here are the blocks you will use:')
+g.table(['Block', 'What it does'], [
+    ['<b>set x to 0</b>', 'Puts the number 0 in x.'],
+    ['<b>change x by 1</b>', 'Adds 1 to x. If x was 2, now it is 3.'],
+    ['<b>forever</b>', 'Repeats the blocks inside it, again and again.'],
+    ['<b>clear screen</b>', 'Turns off every LED.'],
+    ['<b>pause (ms) 200</b>', 'Waits 200 milliseconds. 1000 ms is 1 second, so 200 ms is 1/5 of a second.'],
+], widths=[30, 70])
+g.p('Here is the program:')
+code('on start', '  set x to 0', '', 'forever', '  clear screen', '  plot x [x] y [2]', '  pause (ms) 200', '  change x by 1')
+g.p('<b>on start</b> runs one time. Then <b>forever</b> runs again and again. Each time through forever is one frame.')
+g.callout('WORKED EXAMPLE', [
+    '<b>Frame 1:</b> x is 0. The dot lights at (0, 2). Then x changes to 1.',
+    '<b>Frame 2:</b> x is 1. The dot lights at (1, 2). Then x changes to 2.',
+    'Each frame, the dot moves one LED to the right.'])
 g.callout('THE BIG IDEA', big='Change a variable a little each frame, and the picture moves.')
 
-g.banner('Part 1 — Predict the Frames')
-g.number('Don’t build anything yet. Trace the program above. What is x in each frame, and which LED lights?')
+g.banner('Part 1 — Make the Dot Move')
+g.number('Trace the program above. <b>Don’t build it yet.</b> What is x at the start of each frame? Which LED lights? Rows 1 and 2 are done for you.')
 q2 = g.q
-g.table(['Frame', 'x at the start of the frame', 'LED that lights'], [[str(i), '', ''] for i in range(1, 8)], widths=[20, 40, 40])
+g.table(['Frame', 'x at the start of the frame', 'LED that lights'],
+        [['1', '<i>0</i>', '<i>(0, 2)</i>'], ['2', '<i>1</i>', '<i>(1, 2)</i>']] + [[str(i), '', ''] for i in range(3, 8)],
+        widths=[20, 40, 40], fills={(r, c): EX for r in range(2) for c in (1, 2)})
+g.p('Hint: the LEDs only go from 0 to 4. What happens when x is 5?', italic=True, color='#4A4F5E')
 g.callout('LOCK IN, THEN CHECK', [
-    f'Agree with your partner on Question {q2}, then open the Lesson 4 page and click <b>Check: Frames</b>. Don’t change your answers. Look closely at frames 6 and 7.'])
-
-g.banner('Part 2 — Make It Move')
+    f'When Question {q2} is done, open the Lesson 4 page and click <b>Check: Frames</b>. Don’t change your answers.'])
+g.p('Now build it.')
 g.steps([
-    'Go to <b>makecode.microbit.org</b> (check that you’re signed in with Clever, top right) and start a <b>New Project</b> named <b>L4 Move</b>.',
-    'Click <b>Variables → Make a Variable</b> and name it <b>x</b>. Drag <b>set x to 0</b> into <b>on start</b>.',
-    'Build the forever loop from Read This First. <b>clear screen</b> and <b>pause (ms)</b> are in <b>Basic</b>. <b>plot</b> is in <b>Led</b>. <b>change x by 1</b> is in <b>Variables</b>. Drag the round <b>x</b> block into the x slot of plot.',
-    'Run it in the simulator and watch what happens after the dot reaches the right edge.',
-    'Fix it so the dot <b>wraps</b> back to the left. From <b>Logic</b>, add an <b>if true then</b> block at the end of the forever loop. Use the comparison block <b>0 &lt; 0</b> (change it to <b>&gt;</b>) to make the condition <b>x &gt; 4</b>, and put <b>set x to 0</b> inside the if.',
-    'Download it to your micro:bit and watch it run. Then let your partner download theirs.'])
-g.number('What happened?')
-q3 = g.q
-g.table(None, [
-    ['<b>Before the fix: what happened after the dot reached x = 4?</b>', ''],
-    ['<b>Why did that happen?</b>', ''],
-    ['<b>After the fix: what did the dot do on the real micro:bit?</b>', ''],
-], widths=[45, 55])
-g.callout('✅ CHECK YOUR ANSWER', [
-    f'When Question {q3} is done, open the Lesson 4 page and click <b>Check: Wrap Around</b>.'])
+    'Go to <b>makecode.microbit.org</b>. Check that you’re signed in with Clever (top right).',
+    'Click <b>New Project</b>. Name it <b>L4 Move</b>.',
+    'Click <b>Variables</b>, then <b>Make a Variable</b>. Name it <b>x</b>.',
+    'Drag <b>set x to 0</b> into <b>on start</b>.',
+    'Click <b>Basic</b>, then <b>… more</b>. Drag <b>clear screen</b> into <b>forever</b>.',
+    'Click <b>Led</b>. Drag <b>plot x [0] y [0]</b> under clear screen.',
+    'Click <b>Variables</b>. Drag <b>x</b> onto the 0 after x.',
+    'Click the 0 after y. Type <b>2</b>.',
+    'Click <b>Basic</b>. Drag <b>pause (ms) 100</b> under the plot block.',
+    'Click the 100. Type <b>200</b>.',
+    'Click <b>Variables</b>. Drag <b>change x by 1</b> under the pause block.',
+    'Watch the simulator. Then download it to your micro:bit.'])
+g.question('What happened after the dot reached the right edge? Did it match frames 6 and 7 of your trace?',
+           'After the right edge, the dot… It matched / didn’t match because…')
 
-g.banner('Part 3 — Speed and Direction')
+g.banner('Part 2 — Wrap Around')
+g.p('The dot ran off the edge because x kept growing: 5, 6, 7… There are no LEDs there.')
+g.p('To fix it, send x back to 0 when it gets too big. The sign <b>&gt;</b> means <b>greater than</b>. <b>x &gt; 4</b> asks: is x bigger than 4?')
+g.p('Add an if block at the end of forever:')
+code('forever', '  clear screen', '  plot x [x] y [2]', '  pause (ms) 200', '  change x by 1', '  if [x &gt; 4] then', '    set x to 0')
+g.callout('WORKED EXAMPLE', [
+    '<b>Frame 5:</b> x is 4. The dot lights at (4, 2). Then x changes to 5.',
+    'Is 5 &gt; 4? True. So the if block sets x to 0.',
+    '<b>Frame 6:</b> x is 0. The dot is back at (0, 2).'])
+g.number('Trace frames 5 to 8 with the fix. Row 1 is done for you.')
+q4 = g.q
+g.table(['Frame', 'x at the start of the frame', 'LED that lights'],
+        [['5', '<i>4</i>', '<i>(4, 2)</i>']] + [[str(i), '', ''] for i in range(6, 9)],
+        widths=[20, 40, 40], fills={(0, 1): EX, (0, 2): EX})
+g.callout('LOCK IN, THEN CHECK', [
+    f'When Question {q4} is done, open the Lesson 4 page and click <b>Check: Wrap Around</b>. Don’t change your answers.'])
+g.p('Now add the fix.')
 g.steps([
-    'Change the pause to <b>50</b>, then to <b>500</b>. Download each one and watch the real micro:bit.',
-    'Now make a second dot that moves <b>down</b> column 2 at the same time. Make a new variable <b>y</b>, set it to 0 in on start, plot <b>x 2 y y</b> in the forever loop, change y by 1, and make y wrap too.',
-    f'Download it, then {SHARE}. Then {SCREENSHOT}. Paste the link and the screenshot in the rows under Question 5 ({PASTE}).'])
-g.number('Speed test.')
-g.table(['pause (ms)', 'How the animation looked'], [['50', ''], ['200', ''], ['500', '']], widths=[25, 75])
-g.number('My two-dot animation.')
-q5 = g.q
+    'Click <b>Logic</b>. Drag <b>if true then</b> under <b>change x by 1</b>, inside forever.',
+    'Click <b>Logic</b>. Drag the <b>0 &lt; 0</b> block onto the word <b>true</b>.',
+    'Click the <b>&lt;</b> sign. Pick <b>&gt;</b>.',
+    'Click <b>Variables</b>. Drag <b>x</b> onto the first 0.',
+    'Click the second 0. Type <b>4</b>. Your if block now says <b>if x &gt; 4 then</b>.',
+    'Click <b>Variables</b>. Drag <b>set x to 0</b> inside the if block.',
+    'Watch the simulator. Then download it to your micro:bit.',
+    'Check your trace in Debug mode. Under the simulator, click the <b>bug button 🐞</b>.',
+    'Keep clicking <b>Step</b>. Watch x in the <b>Variables</b> list. When x gets to 5, watch what the if block does.',
+    'Click the bug button again to leave Debug mode.'])
+g.question('Does the dot come back on the left of your real micro:bit? What did x do in Debug mode after it got to 5?',
+           'The dot… In Debug mode, x…')
+
+g.banner('Part 3 — Fast or Slow')
+g.p('The pause sets the speed. A short pause makes fast frames. A long pause makes slow frames.')
+g.steps([
+    'Click the 200 in the pause block. Type <b>50</b>.',
+    'Download it. Watch the real micro:bit.',
+    'Change the pause to <b>500</b>.',
+    'Download it. Watch the real micro:bit.',
+    f'{cap(SHARE)}. Paste it under Question 6.',
+    f'{cap(SCREENSHOT)}. Click in the screenshot row under Question 6 and {PASTE}.'])
+g.number('My speed test.')
+g.table(['pause (ms)', 'How the dot moved'], [['50', ''], ['200', ''], ['500', '']], widths=[25, 75])
 g.table(None, [
     ['<b>Share link</b>', ''],
     ['<b>Screenshot of my blocks</b>', ''],
-    ['<b>Where the two dots meet, and why</b>', ''],
 ], widths=[35, 65])
 g.callout('CHECK YOURSELF', checklist=[
-    'One dot moves across row 2 and one moves down column 2 on your real micro:bit.',
-    'Both dots wrap back to the start instead of disappearing.'])
+    'The dot moves across the middle row of your real micro:bit.',
+    'When it reaches the right edge, it comes back on the left.'])
 g.callout('DID YOU KNOW?', [
-    'Movies show 24 frames every second. Most video games try for 60. Your micro:bit animation with pause 200 shows 5 frames a second, which is why it looks like the dot hops instead of glides.'])
-
-g.p('Practice tracing variables with the <b>Code Coach</b> Gem, the version of Gemini your teacher set up for this unit. It gives hints and asks questions, but it won’t write your code for you. Open it from the link on the lesson page.')
-g.steps([
-    'Type: <i>Give me 3 short micro:bit programs where a variable changes in a loop. For each one, ask me what the variable equals at the end. One at a time, and tell me if I’m right.</i>',
-    'Answer each one on your own before you send it.'])
-g.question('How many did you get right? Write one of the programs it gave you and explain your answer.',
-           'I got … out of 3. One program was… The variable ended at … because…', lines=3, tag='gem')
+    'Movies show 24 frames every second. Most video games try for 60. Your animation with pause 200 shows 5 frames a second. That’s why the dot hops instead of glides.'])
 
 g.banner('Wrap Up')
-g.question('Explain how your program makes the dot move. Use the words variable, frame and pause.',
-           'Each frame… The variable x… The pause…', lines=3)
+g.question('Explain how your program makes the dot move. Use the words variable and frame.',
+           'Each frame… The variable x…', lines=3)
 
 g.callout('BEFORE YOU FINISH', checklist=[
     'Warm-up: Question 1 is answered.',
-    f'Part 1: Question {q2} has x and the LED for all 7 frames, and you opened the check.',
-    f'Part 2: Question {q3} explains what happened before and after the fix, and you opened the check.',
-    f'Part 3: Questions {q5 - 1} and {q5} have your speed test, share link and screenshot. Question {q5 + 1} has your Code Coach practice.',
-    f'Wrap Up: Question {q5 + 2} uses the words variable, frame and pause.'])
+    'Part 1: Question 2 has x and the LED for all 7 frames, and you opened the check. Question 3 says what happened at the edge.',
+    'Part 2: Question 4 has your trace, and you opened the check. Question 5 says what happened on the micro:bit and in Debug mode.',
+    'Part 3: Question 6 has your speed test, your share link and your screenshot.',
+    'Wrap Up: Question 7 uses the words variable and frame.'])
 
 g.callout('DONE EARLY?', [
-    'Make the dot <b>bounce</b> instead of wrap. Make a variable <b>step</b> set to 1, and use <b>change x by step</b>. When x reaches 4, set step to -1. When x reaches 0, set step to 1.'])
-g.response('My bounce share link… How it works…')
+    'Pick one. Write what you did below.',
+    '<b>A.</b> Add a second dot that moves <b>down</b> column 2. Make a variable <b>y</b>. Plot <b>x [2] y [y]</b>, change y by 1, and make y wrap too.',
+    '<b>B.</b> Make the dot <b>bounce</b> instead of wrap. Make a variable <b>step</b> set to 1, and use <b>change x by step</b>. When x reaches 4, set step to -1. When x reaches 0, set step to 1.',
+    '<b>C.</b> Open the <b>Code Coach</b> Gem. Type: <i>Give me 3 short micro:bit programs where a variable changes in a loop. Ask me what the variable equals at the end. One at a time, and tell me if I’m right.</i>'])
+g.response('I picked… What happened…')
 
 g.build('g8-u1-l4')

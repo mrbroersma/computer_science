@@ -1,4 +1,8 @@
 # Grade 8 · Unit 1 · Lesson 3: Two Conditions at Once. Build: python3 -I g8-u1-l3.py
+# Rewritten 2026-12-10 in the "Keep it simple" style (model: g8-u1-l2.py): students have never coded before.
+# One idea per Part: Part 1 = an if block with one condition, Part 2 = joining two with or / and.
+# Master Doc: 1m20YfUIPneSahiEY2XHUXHv8BdgGliTj6HA3zGM3sQg (steps made into Docs checklists after upload). Edit that Doc in place.
+# not, the border, the diagonal and the Gem moved to Done Early.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
@@ -6,99 +10,149 @@ from guide import Guide, SHARE, SCREENSHOT, PASTE, cap
 g = Guide('Two Conditions at Once', 8, 1, 'Code Studio', 3,
           'How can a program check more than one thing before it acts?', 'blue', ai=True)
 
+EX = ('#FFFFFF', '#8A8F99')  # gray "done for you" cells
+
+
+def code(*lines):
+    """A block program shown as indented text."""
+    pad = lambda s: s.replace('  ', '&nbsp;&nbsp;&nbsp;&nbsp;')
+    g.table(None, [['<span style="font-family:Courier New">' + '<br>'.join(pad(l) for l in lines) + '</span>']])
+
+
 g.callout('HOW THIS WORKS', [
-    'You and your partner work through this guide in order. Keep the <b>Lesson 3</b> page of cs.dmcsemail.org open in another tab. It has the links you need, and it tells you when to check your answers.',
-    'Partner A reads each step out loud. Switch readers at the start of each Part. Your pair shares one micro:bit and a USB cable. You each build your own program on your own Chromebook and test it in the simulator, then take turns downloading it to your micro:bit. You each type your own answers in your own copy of this guide.',
-    'Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
-    'Stuck? 1) Reread the step. 2) Ask your partner. 3) Ask the <b>Code Coach</b> Gem for a hint (link on the Lesson 3 page). 4) Raise your hand.'])
+    'Work with your partner, in order. Keep the <b>Lesson 3</b> page of cs.dmcsemail.org open in another tab.',
+    'Partner A reads out loud. Switch readers each Part. You each build on your own Chromebook and type in your own guide. You share one micro:bit.',
+    'Stuck? Reread the step. Ask your partner. Ask the <b>Code Coach</b> Gem (link on the lesson page). Then raise your hand.'])
 
 g.callout('📌 QUICK REVIEW — study this page for the quiz',
-          big='The loop visits every LED. The condition decides which ones light.',
+          big='The loop visits every LED. The if block decides which ones light.',
           lines=['What to know:'], bullets=[
-    'A <b>condition</b> is a question that is either true or false, like <b>x = 0</b>.',
-    'A <b>compound condition</b> joins conditions. <b>and</b> is true only when both parts are true. <b>or</b> is true when at least one part is true. <b>not</b> flips true and false.',
-    'An <b>if</b> block inside a nested loop checks every LED and plots only the ones where the condition is true.',
-    'Test a condition with points that <b>should</b> light and points that <b>shouldn’t</b>.'])
+    'A <b>condition</b> is a question that is true or false, like <b>x = 0</b>.',
+    'An <b>if block</b> runs the blocks inside it only when its condition is true.',
+    '<b>or</b> is true when at least one part is true. <b>and</b> is true only when both parts are true.'])
 
 g.key_words([
-    ('condition', 'A question that is true or false.', 'x = 0'),
-    ('compound condition', 'Two or more conditions joined with and, or, or not.', 'x = 0 or y = 0'),
-    ('and', 'True only when both conditions are true.', 'x = 0 and y = 0 is true only at (0, 0)'),
-    ('or', 'True when at least one condition is true.', 'x = 0 or y = 0 is true on the whole left column and top row'),
-    ('not', 'Flips a condition: true becomes false, false becomes true.', 'not (x = 2) is true everywhere except column 2'),
+    ('condition', 'A question that is either true or false.', 'x = 0 is true at (0, 3)'),
+    ('if block', 'Runs the blocks inside it only when the condition is true.', 'if x = 0 then plot'),
+    ('or', 'True when at least one part is true.', 'x = 0 or y = 0 is true at (0, 2)'),
+    ('and', 'True only when both parts are true.', 'x = 0 and y = 0 is true only at (0, 0)'),
 ])
 
-g.banner('Warm-up — School Rules')
-g.question('“You can go to recess if you finished your work AND it isn’t raining.” Write a different school rule that uses AND or OR.',
-           'A rule that uses … is…')
+g.banner('Warm-up — Recess Rule')
+g.question('Here is a rule: <i>You can go to recess if you finished your work <b>and</b> it isn’t raining.</i> '
+           'Today you finished your work, but it is raining. Can you go to recess? Why or why not?',
+           'Yes / No, because…')
 
-g.banner('Read This First — and, or, not')
-g.p('In Lesson 2, your nested loop visited all 25 LEDs and plotted every one. Now put an <b>if</b> block around the plot. The loop still visits every LED, but it only plots when the condition is true.')
-g.table(['Condition', 'True when…', 'What it draws'], [
-    ['x = 0', 'x is 0', 'The left column'],
-    ['x = 0 <b>or</b> y = 0', 'x is 0, or y is 0, or both', 'The left column and the top row'],
-    ['x = 0 <b>and</b> y = 0', 'x is 0 and y is 0 at the same time', 'Only the top-left LED'],
-    ['<b>not</b> (x = 0)', 'x is anything but 0', 'Every column except the left one'],
-], widths=[30, 35, 35])
-g.p('In MakeCode, these blocks are in <b>Logic</b>: the <b>if</b> block, the comparison block <b>0 = 0</b>, and the <b>and</b>, <b>or</b> and <b>not</b> blocks.')
-g.callout('THE BIG IDEA', big='The loop visits every LED. The condition decides which ones light.')
+g.banner('Read This First — What Is a Condition?')
+g.p('In Lesson 2, your nested loop lit all 25 LEDs. What if you only want some of them? You need a <b>condition</b>.')
+g.p('A condition is a question with only two answers: <b>true</b> or <b>false</b>.')
+g.p('Take the condition <b>x = 0</b>. It asks: is x equal to 0? At (0, 3), x is 0, so it is true. At (2, 3), x is 2, so it is false.')
+g.p('An <b>if block</b> holds a condition. The blocks inside it run only when the condition is true. Here is the Lesson 2 loop with an if block added:')
+code('for y from 0 to 4', '  for x from 0 to 4', '    if [x = 0] then', '      plot x [x] y [y]')
+g.p('The loop still visits all 25 LEDs. At each one, the if block asks its question. The LED lights only if the answer is true.')
+g.callout('WORKED EXAMPLE', ['Here are four of the 25 LEDs:'])
+g.table(['Point (x, y)', 'Is x = 0 true?', 'Does it light?'], [
+    ['(0, 0)', 'true', 'yes'],
+    ['(1, 0)', 'false', 'no'],
+    ['(0, 1)', 'true', 'yes'],
+    ['(4, 2)', 'false', 'no'],
+], widths=[34, 33, 33])
+g.p('Every LED where x is 0 lights. Together they make the left column.')
+g.callout('THE BIG IDEA', big='The loop visits every LED. The if block decides which ones light.')
 
-g.banner('Part 1 — Predict')
-g.number('For each point, would the condition be true? Write T or F.')
+g.banner('Part 1 — One Condition')
+g.p('Now you try. This program has a different condition: <b>y = 4</b>. <b>Don’t build it yet.</b>')
+code('for y from 0 to 4', '  for x from 0 to 4', '    if [y = 4] then', '      plot x [x] y [y]')
+g.number('For each point, is y = 4 true or false? Does the LED light? Row 1 is done for you.')
 q2 = g.q
-g.table(['Point (x, y)', 'x = 0 or y = 0', 'x = 0 and y = 0', 'x = y', 'not (y = 4)'],
-        [[p, '', '', '', ''] for p in ['(0, 3)', '(2, 2)', '(0, 0)', '(4, 4)', '(3, 1)']], widths=[20, 20, 20, 20, 20])
+g.table(['Point (x, y)', 'Is y = 4 true?', 'Does it light?'],
+        [['(2, 4)', '<i>true</i>', '<i>yes</i>'], ['(4, 0)', '', ''], ['(0, 4)', '', ''], ['(3, 3)', '', ''], ['(4, 4)', '', '']],
+        widths=[34, 33, 33], fills={(0, 1): EX, (0, 2): EX})
 g.callout('LOCK IN, THEN CHECK', [
-    f'Agree with your partner on every answer, then open the Lesson 3 page and click <b>Check: True or False</b>. Don’t change your answers. If you missed one, figure out why before you move on.'])
-
-g.banner('Part 2 — Draw a Border')
+    f'When Question {q2} is done, open the Lesson 3 page and click <b>Check: One Condition</b>. Don’t change your answers.'])
+g.p('Now build it.')
 g.steps([
-    'Go to <b>makecode.microbit.org</b> (check that you’re signed in with Clever, top right) and start a <b>New Project</b> named <b>L3 Conditions</b>. Rebuild your nested loop from Lesson 2 with the variables x and y (open your L2 Loops project in another tab if you need to look at it).',
-    'From <b>Logic</b>, drag an <b>if true then</b> block into the inner loop and move the <b>plot x y</b> block inside it.',
-    'Build the condition for a border, the outside ring of LEDs: x is 0 <b>or</b> x is 4 <b>or</b> y is 0 <b>or</b> y is 4. To join four parts, put <b>or</b> blocks inside each other.',
-    'Run it in the simulator, then download it to your micro:bit. Check that the 16 outside LEDs light and the 9 inside ones don’t.'])
-g.number('Test your border.')
-g.table(['Test point', 'Should it light?', 'Did it light on the micro:bit?'], [
-    ['(0, 2)', 'Yes', ''], ['(4, 4)', 'Yes', ''], ['(2, 2)', 'No', ''], ['(1, 3)', 'No', ''],
-], widths=[30, 35, 35])
+    'Go to <b>makecode.microbit.org</b>. Check that you’re signed in with Clever (top right).',
+    'Click <b>New Project</b>. Name it <b>L3 Conditions</b>.',
+    'Click <b>Variables</b>, then <b>Make a Variable</b>. Name it <b>y</b>.',
+    'Make another variable. Name it <b>x</b>.',
+    'Click <b>Loops</b>. Drag a <b>for index from 0 to 4</b> into <b>on start</b>. This is the outer loop.',
+    'Click the word <b>index</b> on it. Pick <b>y</b>.',
+    'Drag a second <b>for index from 0 to 4</b> inside the first one. This is the inner loop.',
+    'Click the word <b>index</b> on it. Pick <b>x</b>.',
+    'Click <b>Logic</b>. Drag <b>if true then</b> inside the inner loop.',
+    'Click <b>Logic</b>. Drag the <b>0 = 0</b> block onto the word <b>true</b>.',
+    'Click <b>Variables</b>. Drag <b>y</b> onto the first 0.',
+    'Click the second 0. Type <b>4</b>. Your if block now says <b>if y = 4 then</b>.',
+    'Click <b>Led</b>. Drag <b>plot x [0] y [0]</b> inside the if block.',
+    'Click <b>Variables</b>. Drag <b>x</b> onto the 0 after x.',
+    'Drag <b>y</b> onto the 0 after y.',
+    'Watch the simulator. Then download it to your micro:bit.'])
+g.question('What shape lit up? Did it match your answers in Question 2?',
+           'The LEDs made… It matched / didn’t match because…')
 
-g.banner('Part 3 — Diagonal and Checkerboard')
-g.steps([
-    'Change the condition so the program draws a <b>diagonal</b> line from the top-left to the bottom-right. (Look at your Part 1 answers. Which condition was true at (0, 0), (2, 2) and (4, 4)?)',
-    'Now draw a <b>checkerboard</b>: every other LED lit, like a chess board. Hint: on a checkerboard, x + y is even on the lit squares. In <b>Math</b>, the <b>remainder of … ÷ 2</b> block tells you whether a number is even: the remainder is 0.',
-    'Download each pattern to your micro:bit and check your test points on the real LEDs.',
-    f'Share your checkerboard: {SHARE}. Then {SCREENSHOT}. Paste the link and the screenshot in the rows under Question 4 ({PASTE}).'])
-g.p('Stuck on the checkerboard? The <b>Code Coach</b> Gem is a version of Gemini your teacher set up for this unit. It gives hints and asks questions, but it won’t write your code for you. Open it from the link on the lesson page. Ask it for a hint, not the answer, for example: <i>I’m drawing a checkerboard on a micro:bit with a nested loop. My condition is … and it lights every LED. What should I think about?</i>')
-g.number('My patterns.', tag='help')
+g.banner('Part 2 — Two Conditions: or, and')
+g.p('Sometimes one question isn’t enough. You can join two conditions into one with <b>or</b> or <b>and</b>.')
+g.table(['Word', 'It is true when…', 'Like this rule'], [
+    ['<b>or</b>', 'at least one part is true', 'You can sit here if you’re in 8th grade <b>or</b> you have a pass.'],
+    ['<b>and</b>', 'both parts are true', 'You can go to recess if you finished your work <b>and</b> it isn’t raining.'],
+], widths=[14, 30, 56])
+g.callout('WORKED EXAMPLE', ['Look at the point (0, 2). Here x is 0 and y is 2.'])
+g.table(['Condition', 'At (0, 2)', 'Why'], [
+    ['x = 0', 'true', 'x is 0.'],
+    ['y = 0', 'false', 'y is 2, not 0.'],
+    ['x = 0 <b>or</b> y = 0', 'true', 'One part is true. That is enough for or.'],
+    ['x = 0 <b>and</b> y = 0', 'false', 'Only one part is true. and needs both.'],
+], widths=[30, 20, 50])
+g.number('For each point, write true or false. Row 1 is done for you.')
 q4 = g.q
-g.table(['Pattern', 'My condition', 'A point that should light', 'A point that shouldn’t'], [
-    ['Diagonal', '', '', ''], ['Checkerboard', '', '', ''],
-], widths=[18, 34, 24, 24])
+g.table(['Point (x, y)', 'x = 0 or y = 0', 'x = 0 and y = 0'],
+        [['(0, 2)', '<i>true</i>', '<i>false</i>'], ['(3, 0)', '', ''], ['(0, 0)', '', ''], ['(2, 2)', '', '']],
+        widths=[34, 33, 33], fills={(0, 1): EX, (0, 2): EX})
+g.p('Hint: for or, ask “is at least one part true?” For and, ask “are both parts true?”', italic=True, color='#4A4F5E')
+g.callout('LOCK IN, THEN CHECK', [
+    f'When Question {q4} is done, open the Lesson 3 page and click <b>Check: Or and And</b>. Don’t change your answers.'])
+g.p('Now change your program to use <b>or</b>.')
+g.steps([
+    'Drag the <b>y = 4</b> block out of the if block. Drop it on an empty spot.',
+    'Click the 4 in that block. Type <b>0</b>. It now says <b>y = 0</b>.',
+    'Click <b>Logic</b>. Drag the <b>or</b> block into the empty spot in the if block.',
+    'Drag your <b>y = 0</b> block into the right side of <b>or</b>.',
+    'Click <b>Logic</b>. Drag a <b>0 = 0</b> block into the left side of <b>or</b>.',
+    'Click <b>Variables</b>. Drag <b>x</b> onto its first 0. Your if block now says <b>if x = 0 or y = 0 then</b>.',
+    'Watch the simulator. Then download it to your micro:bit.',
+    'Click the word <b>or</b>. Pick <b>and</b> from the list.',
+    'Watch the simulator. Then download it to your micro:bit.',
+    f'{cap(SHARE)}. Paste it under Question 5.',
+    f'{cap(SCREENSHOT)}. Click in the screenshot row under Question 5 and {PASTE}.'])
+g.number('My or and and programs.')
 g.table(None, [
-    ['<b>Checkerboard share link</b>', ''],
-    ['<b>Screenshot of my checkerboard blocks</b>', ''],
-], widths=[35, 65])
-g.callout('✅ CHECK YOUR ANSWERS', [
-    f'When Question {q4 + 0} is done, open the Lesson 3 page and click <b>Check: Pattern Conditions</b>. Your blocks can look different and still be right. Check them with your test points.'])
+    ['<b>What lit up with or</b>', ''],
+    ['<b>What lit up with and</b>', ''],
+    ['<b>Share link</b>', ''],
+    ['<b>Screenshot of my blocks</b>', ''],
+], widths=[40, 60])
+g.callout('CHECK YOURSELF', checklist=[
+    'With <b>or</b>, 9 LEDs light on your real micro:bit: the top row and the left column.',
+    'With <b>and</b>, only 1 LED lights: the top-left corner, (0, 0).'])
 g.callout('DID YOU KNOW?', [
-    'Search engines use and, or and not too. Searching <b>micro:bit projects -music</b> means “micro:bit and projects, but not music.” Programmers call these Boolean conditions, after George Boole, who worked out the math of true and false in the 1850s.'])
-
-g.question('Did you ask the Code Coach Gem for help? If yes, what did you ask, and how did its hint change your condition? If not, what would you ask it about the X in Done Early?',
-           'I asked… Its hint… so I changed…', tag='gem')
+    'Search engines use or and and too. Programmers call these <b>Boolean</b> conditions. They are named after George Boole. He worked out the math of true and false in the 1850s.'])
 
 g.banner('Wrap Up')
-g.question('Why is it important to test your condition with a point that should NOT light, not just points that should? Use your border or checkerboard as an example.',
-           'If I only tested points that should light… For example…', lines=3)
+g.question('Explain the difference between or and and. Use a point from your program as an example.',
+           'With or, the point (…, …)… With and, it…', lines=3)
 
 g.callout('BEFORE YOU FINISH', checklist=[
-    'Warm-up: Question 1 has a rule with AND or OR.',
-    'Part 1: Question 2 has T or F for every box, checked.',
-    'Part 2: Question 3 has all four test results for your border.',
-    'Part 3: Question 4 has both conditions, test points, your share link and a screenshot, and you opened the check. Question 5 says how you used the Gem.',
-    'Wrap Up: Question 6 uses an example from your program.'])
+    'Warm-up: Question 1 is answered.',
+    'Part 1: Question 2 has true or false for every point, and you opened the check. Question 3 says what shape lit up.',
+    'Part 2: Question 4 has true or false for every point, and you opened the check. Question 5 has what lit up, your share link and your screenshot.',
+    'Wrap Up: Question 6 explains or and and with a point from your program.'])
 
 g.callout('DONE EARLY?', [
-    'Draw a big <b>X</b> across the screen. You need two diagonals joined with <b>or</b>. (Hint: on the second diagonal, x + y = 4.) Then use <b>not</b> to draw everything <i>except</i> the X.'])
-g.response('My X condition… My “not X” condition… Share link…')
+    'Pick one. Write what you did below.',
+    '<b>A.</b> Draw a <b>border</b>, the outside ring of LEDs. Use <b>x = 0 or x = 4 or y = 0 or y = 4</b>. To join four parts, put an or block inside another or block.',
+    '<b>B.</b> Draw a <b>diagonal</b> line from the top-left to the bottom-right. Hint: on that line, x and y are always the same. Then try the <b>not</b> block from Logic. It flips true and false. What does <b>not</b> your diagonal draw?',
+    '<b>C.</b> Open the <b>Code Coach</b> Gem. Type: <i>Give me a condition with or or and, and 3 points on a micro:bit. Ask me if each point is true or false. Don’t tell me until I answer.</i>'])
+g.response('I picked… What happened…')
 
 g.build('g8-u1-l3')

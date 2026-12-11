@@ -91,100 +91,96 @@ SITE.grades.push({
           n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready',
           q: 'How can a program check more than one thing before it acts?',
           review: {
-            big: "The loop visits every LED. The condition decides which ones light.",
+            big: "The loop visits every LED. The if block decides which ones light.",
             text: [
-              "You put an <b>if</b> block inside your nested loop. The loop visits every LED, and the <b>condition</b> decides which ones light. A condition is a question that is either true or false, like x = 0.",
-              "A <b>compound condition</b> joins conditions. <b>and</b> is true only when both parts are true. <b>or</b> is true when at least one part is true. <b>not</b> flips true and false. To test a condition, try points that should light and points that shouldn’t."
+              "A <b>condition</b> is a question that is either true or false, like x = 0. An <b>if block</b> holds a condition. It runs the blocks inside it only when the condition is true. You put an if block inside your Lesson 2 nested loop. The loop still visits all 25 LEDs, but only the ones where the condition is true light up. With if y = 4, only the bottom row lit.",
+              "You can join two conditions into one. <b>or</b> is true when at least one part is true, so x = 0 or y = 0 lit the top row and the left column. <b>and</b> is true only when both parts are true, so x = 0 and y = 0 lit only the corner (0, 0)."
             ],
             words: [
-              ["condition", "A question that is true or false.", "x = 0"],
-              ["compound condition", "Two or more conditions joined with and, or, or not.", "x = 0 or y = 0"],
-              ["and", "True only when both conditions are true.", "x = 0 and y = 0 is true only at (0, 0)"],
-              ["or", "True when at least one condition is true.", "x = 0 or y = 0 is true on the whole left column and top row"],
-              ["not", "Flips a condition: true becomes false, false becomes true.", "not (x = 2) is true everywhere except column 2"]
+              ["condition", "A question that is either true or false.", "x = 0 is true at (0, 3)"],
+              ["if block", "Runs the blocks inside it only when the condition is true.", "if x = 0 then plot"],
+              ["or", "True when at least one part is true.", "x = 0 or y = 0 is true at (0, 2)"],
+              ["and", "True only when both parts are true.", "x = 0 and y = 0 is true only at (0, 0)"]
             ]
           },
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 2 and 3: add conditions to your nested loop to draw a border, a diagonal and a checkerboard.' }, CODE_COACH],
-          plan: ['Warm-up: School Rules', 'Read This First: and, or, not', 'Part 1: Predict', 'Part 2: Draw a Border', 'Part 3: Diagonal and Checkerboard', 'Wrap Up'],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Parts 1 and 2: add an if block to your nested loop, then join two conditions with or and and.' }, CODE_COACH],
+          plan: ['Warm-up: Recess Rule', 'Read This First: What Is a Condition?', 'Part 1: One Condition', 'Part 2: Two Conditions: or, and', 'Wrap Up'],
           checks: [{
-            label: 'Check: True or False', when: 'after Question 2',
-            html: '<table><tr><th>Point</th><th>x = 0 or y = 0</th><th>x = 0 and y = 0</th><th>x = y</th><th>not (y = 4)</th></tr><tr><td>(0, 3)</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>(2, 2)</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>(0, 0)</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>(4, 4)</td><td>F</td><td>F</td><td>T</td><td>F</td></tr><tr><td>(3, 1)</td><td>F</td><td>F</td><td>F</td><td>T</td></tr></table><p><b>and</b> needs both parts true, so it was only true at (0, 0). <b>or</b> needs just one. <b>not</b> flips the answer: (4, 4) is the only point where y = 4, so it is the only F in that column.</p>'
+            label: 'Check: One Condition', when: 'after Question 2',
+            html: '<table><tr><th>Point</th><th>Is y = 4 true?</th><th>Does it light?</th></tr><tr><td>(2, 4)</td><td>true</td><td>yes</td></tr><tr><td>(4, 0)</td><td>false</td><td>no</td></tr><tr><td>(0, 4)</td><td>true</td><td>yes</td></tr><tr><td>(3, 3)</td><td>false</td><td>no</td></tr><tr><td>(4, 4)</td><td>true</td><td>yes</td></tr></table><p>Every LED where y is 4 lights. That is the <b>bottom row</b>. Remember, y counts <b>down</b>, so y = 4 is the bottom.</p>'
           }, {
-            label: 'Check: Pattern Conditions', when: 'after Question 4',
-            html: '<p><b>Diagonal:</b> <code>x = y</code>. It lights (0, 0), (1, 1), (2, 2), (3, 3), (4, 4). (1, 2) should not light.</p><p><b>Checkerboard:</b> <code>remainder of (x + y) ÷ 2 = 0</code>. It lights (0, 0), (1, 1), (2, 0) and every square where x + y is even. (1, 0) should not light. If you used <code>= 1</code> instead, you drew the other checkerboard, which is also right.</p><p>Your blocks might be arranged differently. If your test points come out the way the table says, your condition works.</p>'
+            label: 'Check: Or and And', when: 'after Question 4',
+            html: '<table><tr><th>Point</th><th>x = 0 or y = 0</th><th>x = 0 and y = 0</th></tr><tr><td>(0, 2)</td><td>true</td><td>false</td></tr><tr><td>(3, 0)</td><td>true</td><td>false</td></tr><tr><td>(0, 0)</td><td>true</td><td>true</td></tr><tr><td>(2, 2)</td><td>false</td><td>false</td></tr></table><p><b>or</b> needs at least one part true. <b>and</b> needs both parts true. The only point where both are true is (0, 0).</p>'
           }],
           finish: [
-            'Warm-up: Question 1 has a rule with AND or OR.',
-            'Part 1: Question 2 has T or F for every box, checked.',
-            'Part 2: Question 3 has all four test results for your border.',
-            'Part 3: Question 4 has both conditions, test points, your share link and a screenshot, and you opened the check. Question 5 says how you used the Gem.',
-            'Wrap Up: Question 6 uses an example from your program.'
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 has true or false for every point, and you opened the check. Question 3 says what shape lit up.',
+            'Part 2: Question 4 has true or false for every point, and you opened the check. Question 5 has what lit up, your share link and your screenshot.',
+            'Wrap Up: Question 6 explains or and and with a point from your program.'
           ]
         },
         {
           n: 4, title: "Make It Move", key: 'g8-u1-l4', status: 'ready',
           q: "How do variables turn a picture into an animation?",
           review: {
-            big: "An animation is frames shown one after another. A variable remembers where the picture is.",
+            big: "Change a variable a little each frame, and the picture moves.",
             text: [
-              "You made a dot move. A <b>variable</b> named x stores the dot’s column. Each time through the forever loop is one <b>frame</b>: clear the screen, plot the dot at x, <b>pause</b>, then change x by 1. Change a variable a little each frame, and the picture moves. That’s an <b>animation</b>.",
-              "The grid only goes from 0 to 4, so once x reaches 5 the dot disappears. <b>if x &gt; 4 then set x to 0</b> makes it wrap back to the left edge. The pause sets the speed: a short pause is fast, a long pause is slow."
+              "An <b>animation</b> is many pictures, called <b>frames</b>, shown fast, one after another. Each time through the <b>forever</b> loop is one frame: clear the screen, plot the dot at x, pause, then change x by 1. The dot moves one LED to the right each frame.",
+              "The LEDs only go from 0 to 4, so once x reached 5 the dot ran off the edge. <b>if x &gt; 4 then set x to 0</b> sends it back to the left. <b>&gt;</b> means greater than. The pause sets the speed: a short pause is fast, and a long pause is slow."
             ],
             words: [
-              ["variable", "A named place to store a value that can change.", "x starts at 0 and goes up by 1 each frame"],
-              ["animation", "Pictures shown one after another so something looks like it’s moving.", "A dot sliding across the micro:bit"],
+              ["animation", "Pictures shown fast, one after another, so something looks like it moves.", "A dot sliding across the micro:bit"],
               ["frame", "One picture in an animation.", "Frame 3 shows the dot at (2, 2)"],
-              ["pause", "Waits a number of milliseconds before the next block runs.", "pause 200 waits one fifth of a second"]
+              ["forever", "A loop that repeats the blocks inside it again and again, until you turn it off.", "Each time through forever is one frame"],
+              ["&gt; (greater than)", "Asks if the first number is bigger than the second.", "5 &gt; 4 is true. 3 &gt; 4 is false."]
             ]
           },
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 2 and 3: build the moving dot, make it wrap, and try different speeds on your micro:bit." }, CODE_COACH],
-          plan: ["Warm-up: Flipbooks", "Read This First: Frames and Variables", "Part 1: Predict the Frames", "Part 2: Make It Move", "Part 3: Speed and Direction", "Wrap Up"],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 1 to 3: build the moving dot, make it wrap, and try different speeds on your micro:bit." }, CODE_COACH],
+          plan: ["Warm-up: Flipbooks", "Read This First: Frames", "Part 1: Make the Dot Move", "Part 2: Wrap Around", "Part 3: Fast or Slow", "Wrap Up"],
           checks: [{
             label: "Check: Frames", when: "after Question 2",
-            html: "<table><tr><th>Frame</th><th>x</th><th>LED</th></tr><tr><td>1</td><td>0</td><td>(0, 2)</td></tr><tr><td>2</td><td>1</td><td>(1, 2)</td></tr><tr><td>3</td><td>2</td><td>(2, 2)</td></tr><tr><td>4</td><td>3</td><td>(3, 2)</td></tr><tr><td>5</td><td>4</td><td>(4, 2)</td></tr><tr><td>6</td><td>5</td><td>None</td></tr><tr><td>7</td><td>6</td><td>None</td></tr></table><p>Frames 6 and 7 show <b>nothing</b>. x keeps going up, but there is no column 5 or 6, so the dot is off the grid. Without a fix it never comes back. That’s what Part 2 fixes.</p>"
+            html: "<table><tr><th>Frame</th><th>x</th><th>LED</th></tr><tr><td>1</td><td>0</td><td>(0, 2)</td></tr><tr><td>2</td><td>1</td><td>(1, 2)</td></tr><tr><td>3</td><td>2</td><td>(2, 2)</td></tr><tr><td>4</td><td>3</td><td>(3, 2)</td></tr><tr><td>5</td><td>4</td><td>(4, 2)</td></tr><tr><td>6</td><td>5</td><td>None</td></tr><tr><td>7</td><td>6</td><td>None</td></tr></table><p>Frames 6 and 7 show <b>nothing</b>. x keeps going up, but there is no column 5 or 6, so the dot is off the grid. It never comes back. Part 2 fixes that.</p>"
           }, {
-            label: "Check: Wrap Around", when: "after Question 3",
-            html: "<p><b>Before the fix:</b> the dot crossed once and disappeared, because x kept growing past 4 and the grid has no LED there.</p><p><b>The fix:</b> at the end of the forever loop, <code>if x &gt; 4 then set x to 0</code>. <code>if x = 5</code> also works. Now x goes 0, 1, 2, 3, 4, 0, 1, … and the dot keeps crossing.</p><p>If your dot skips column 0 or column 4, check where the if block is. It should come after <b>change x by 1</b>.</p>"
+            label: "Check: Wrap Around", when: "after Question 4",
+            html: "<table><tr><th>Frame</th><th>x</th><th>LED</th></tr><tr><td>5</td><td>4</td><td>(4, 2)</td></tr><tr><td>6</td><td>0</td><td>(0, 2)</td></tr><tr><td>7</td><td>1</td><td>(1, 2)</td></tr><tr><td>8</td><td>2</td><td>(2, 2)</td></tr></table><p>At the end of frame 5, x changes to 5. Is 5 &gt; 4? True, so the if block sets x to 0. The dot starts over on the left.</p><p>If your dot skips a column, check where the if block is. It should come after <b>change x by 1</b>.</p>"
           }],
           finish: [
             "Warm-up: Question 1 is answered.",
-            "Part 1: Question 2 has x and the LED for all 7 frames, and you opened the check.",
-            "Part 2: Question 3 explains what happened before and after the fix, and you opened the check.",
-            "Part 3: Questions 4 and 5 have your speed test, share link and screenshot. Question 6 has your Code Coach practice.",
-            "Wrap Up: Question 7 uses the words variable, frame and pause."
+            "Part 1: Question 2 has x and the LED for all 7 frames, and you opened the check. Question 3 says what happened at the edge.",
+            "Part 2: Question 4 has your trace, and you opened the check. Question 5 says what happened on the micro:bit and in Debug mode.",
+            "Part 3: Question 6 has your speed test, your share link and your screenshot.",
+            "Wrap Up: Question 7 uses the words variable and frame."
           ]
         },
         {
           n: 5, title: "Buttons and Choices", key: 'g8-u1-l5', status: 'ready',
           q: "How can a program react to what the user does?",
           review: {
-            big: "Events change the state. The forever loop shows whatever the state says.",
+            big: "Buttons change the state. The forever loop shows what the state says.",
             text: [
-              "You split a program into two jobs. <b>Event handlers</b> like <b>on button A pressed</b> and <b>on shake</b> run when something happens, and all they do is change a variable. That variable is the program’s <b>state</b>: what it remembers right now, like which picture to show or how fast to go.",
-              "The forever loop reads the state and acts on it. <b>if/else</b> picks between two actions: if mode = 0 show a heart, else show a smiley. Shaking is noticed by a <b>sensor</b>, the accelerometer, which feels movement."
+              "A program’s <b>state</b> is what it remembers right now, kept in a variable. In your L5 Choices program, the variable mode was the state. The button <b>events</b> didn’t draw anything. They only changed mode. The forever loop checked mode again and again.",
+              "An <b>if/else</b> block runs the top part when its condition is true, and the <b>else</b> part when it is false. If mode = 0, the heart showed. Otherwise, the smiley showed. Then you put a speed variable in the pause block, so button A slowed your Lesson 4 dot down and button B sped it up."
             ],
             words: [
-              ["event handler", "Blocks that run when an event happens.", "on button A pressed → set mode to 0"],
-              ["if/else", "Runs one set of blocks if a condition is true, and the other set if it is false.", "if mode = 0 show heart, else show smiley"],
-              ["state", "What a program remembers right now, stored in a variable.", "mode is 1, so the smiley shows"],
-              ["sensor", "A part that measures something in the world.", "The accelerometer feels a shake"]
+              ["state", "What a program remembers right now, kept in a variable.", "mode is 1, so the smiley shows"],
+              ["event", "Something that happens that a program can respond to.", "on button B pressed"],
+              ["if/else", "Runs the top part if the condition is true. Runs the else part if it is false.", "if mode = 0 show a heart, else show a smiley"]
             ]
           },
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 2 and 3: build button and shake events that change a variable, and test them on your micro:bit." }, CODE_COACH],
-          plan: ["Warm-up: Remember My Choice", "Read This First: Events and State", "Part 1: Predict the State", "Part 2: Build It", "Part 3: Change an Animation While It Runs", "Wrap Up"],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 1 and 2: make buttons change a variable, then use one to control your Lesson 4 dot." }, CODE_COACH],
+          plan: ["Warm-up: Remember My Choice", "Read This First: Remember a Choice", "Part 1: Remember a Choice", "Part 2: Control the Speed", "Wrap Up"],
           checks: [{
             label: "Check: Mode Trace", when: "after Question 2",
-            html: "<table><tr><th>What happens</th><th>mode</th><th>Picture</th></tr><tr><td>The program starts</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr><tr><td>Press B again</td><td>1</td><td>Smiley</td></tr><tr><td>Press A</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr></table><p>Pressing B twice doesn’t change anything the second time: mode is already 1. The buttons only set the state. The forever loop’s if/else decides the picture.</p>"
+            html: "<table><tr><th>What happens</th><th>mode</th><th>Picture</th></tr><tr><td>The program starts</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr><tr><td>Press B again</td><td>1</td><td>Smiley</td></tr><tr><td>Press A</td><td>0</td><td>Heart</td></tr><tr><td>Press B</td><td>1</td><td>Smiley</td></tr></table><p>Pressing B twice doesn’t change anything the second time: mode is already 1. The buttons only set the state. The forever loop’s if/else picks the picture.</p>"
           }, {
             label: "Check: Speed Controls", when: "after Question 4",
-            html: "<table><tr><th>Event</th><th>Variable</th><th>What you see</th></tr><tr><td>Press A</td><td>speed = 500</td><td>The dot slows down</td></tr><tr><td>Press B</td><td>speed = 50</td><td>The dot speeds up</td></tr><tr><td>Shake</td><td>x = 0</td><td>The dot jumps back to the left edge and keeps going</td></tr></table><p>If the speed never changes, check the pause block: it must hold the round <b>speed</b> variable, not a number.</p>"
+            html: "<table><tr><th>Event</th><th>speed becomes</th><th>What you see</th></tr><tr><td>The program starts</td><td>200</td><td>The dot moves at the Lesson 4 speed</td></tr><tr><td>Press A</td><td>500</td><td>The dot slows down</td></tr><tr><td>Press B</td><td>50</td><td>The dot speeds up</td></tr></table><p>If the speed never changes, check the pause block. It must hold the round <b>speed</b> variable, not a number.</p>"
           }],
           finish: [
             "Warm-up: Question 1 is answered.",
-            "Part 1: Question 2 has mode and the picture for every row, and you opened the check.",
-            "Part 2: Question 3 says whether the real micro:bit matched.",
-            "Part 3: Question 4 has all three events, your share link and a screenshot, and you opened the check. Question 5 has your Code Coach quiz.",
-            "Wrap Up: Question 6 explains what the variable remembers and what changes it."
+            "Part 1: Question 2 has mode and the picture for every row, and you opened the check. Question 3 says if the real micro:bit matched.",
+            "Part 2: Question 4 has what each button did, your share link and your screenshot, and you opened the check.",
+            "Wrap Up: Question 5 explains what speed remembers, what changes it and how forever uses it."
           ]
         },
         { n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'soon', q: 'How do programmers find a mistake they can’t see?' },
