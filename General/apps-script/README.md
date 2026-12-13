@@ -55,7 +55,7 @@ Name keys `<course>-u<unit>-l<lesson>`: `g6-u2-l3` for Grade 6, and `cfda-u1-l1`
 =LET(k, {'Grade 6'!A2:A; 'Grade 7'!A2:A; 'Grade 8'!A2:A}, o, {'Grade 6'!F2:F; 'Grade 7'!F2:F; 'Grade 8'!F2:F}, IFERROR(FILTER({LOWER(k), IF(UPPER(TO_TEXT(o))="TRUE","TRUE","FALSE")}, k<>"")))
 ```
 
-It assumes Key is column A and Open is column F of each guides tab. Add a course's tab to both lists when you add a course (CFDA in the summer), and fix the formula if you move those columns. Publish **only this tab** to the web as CSV (File › Share › Publish to web) and put the link in `STATUS_URL` in `General/website/course.js`. Publishing one tab doesn't expose the rest of the spreadsheet.
+It assumes Key is column A and Open is column F of each guides tab. Add a course's tab to both lists when you add a course (CFDA in the summer), and fix the formula if you move those columns. Publish **only this tab** to the web as CSV (File › Share › Publish to web) and put the link in `STATUS_URL` in `cs/course.js` of the bro repo (Websites/new-site/bro). Publishing one tab doesn't expose the rest of the spreadsheet.
 
 ## Use Google Classroom for the roster
 
@@ -66,7 +66,7 @@ From Apps Script, run `listMyClassroomCourses` as the deploying teacher and view
 1. Create a standalone Apps Script project while signed in to the school account. Add `Code.gs`, `Admin.html` (File → New → HTML, name it `Admin`), and the manifest. Keep the Advanced Drive and Classroom services enabled.
 2. In Project Settings, set script properties `REGISTRY_ID`, `STUDENT_WORK_FOLDER_ID`, `SCHOOL_DOMAIN` (for example, `dmcsemail.org`), The school year and semester come from the registry's Settings tab. The `TERM` and `SEMESTER` script properties (and the older `GRADE_8_SEMESTER`) are used only when those cells are blank. Optionally set `TEACHER_EMAIL` if the teacher is different from the deploying account. Use a restricted student-work folder where students do not inherit access to each other's files. The deploying account needs permission to copy the templates, create files in the destination, and share individual copies.
 3. Deploy as a web app that executes as the deploying account with domain-only access. After any code change, use **Deploy → Manage deployments → Edit → New version** so the live URL runs the new code. The URL stays the same.
-4. Set `SCRIPT_URL` in `General/website/course.js` to the deployed `/exec` URL. Add lessons in `General/website/grades/g<N>.js` with a `key` that matches a registry row.
+4. Set `SCRIPT_URL` in `cs/course.js` of the bro repo (Websites/new-site/bro) to the deployed `/exec` URL. Add lessons in `cs/grades/g<N>.js` there with a `key` that matches a registry row.
 
 ## Teacher page and Prepare copies
 
