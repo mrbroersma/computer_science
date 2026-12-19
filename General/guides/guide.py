@@ -40,7 +40,11 @@ CALLOUTS = {  # label: (fill, bar, label color); None means the unit's colors
     'DID YOU KNOW?': ('#FFF6E0', '#D99A00', '#B07A00'),
     'HEADS UP': ('#FFF6E0', '#D99A00', '#B07A00'),
     'LOCK IN, THEN CHECK': ('#FDECEC', '#C0392B', '#C0392B'),
+    'TODAY YOU WILL': None,
+    'IF IT DIDN’T WORK': ('#FFF6E0', '#D99A00', '#B07A00'),
+    'YOU MAY HAVE SEEN THIS': ('#EEF1F6', '#1F2A44', '#1F2A44'),
 }
+BLOCKS = 'https://bro.dmcsemail.org/img/blocks/'  # block pictures (General/design/makecode-blocks/render.js)
 TAGS = {  # CFDA's AI tags, shown above each question when a guide is made with ai=True (Grade 8)
     'think': '🧠 YOUR OWN THINKING — no AI',
     'gem':   '🤖 USE THE GEM',
@@ -77,6 +81,15 @@ class Guide:
         # start: keep counting after a question that splits one set of steps.
         for n, i in enumerate(items, start):
             self.p(f'<b>Step {n}.</b> {i}')
+
+    def img(self, name, width=300):
+        """A picture from the website's img/blocks folder (name without .png). Drive fetches it on upload."""
+        self.out.append(f'<p><img src="{BLOCKS}{name}.png" width="{width}"></p>')
+
+    def block(self, drawer, text, name, width=None):
+        """'From <drawer>, drag this block:' and its picture. width in px (default from the picture)."""
+        self.p(f'From <b>{drawer}</b>, {text}')
+        self.img(name, width or 220)
 
     # Boxes
     def callout(self, label, lines=(), big=None, bullets=(), checklist=()):

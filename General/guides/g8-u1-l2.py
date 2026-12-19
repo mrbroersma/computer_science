@@ -19,7 +19,7 @@ def code(*lines):
 
 
 g.callout('HOW THIS WORKS', [
-    'Work with your partner, in order. Keep the <b>Lesson 2</b> page of cs.dmcsemail.org open in another tab.',
+    'Work with your partner, in order. Keep the <b>Lesson 2</b> page of bro.dmcsemail.org open in another tab.',
     'Partner A reads out loud. Switch readers each Part. You each build on your own Chromebook and type in your own guide. You share one micro:bit.',
     'Stuck? Reread the step. Ask your partner. Ask the <b>Code Coach</b> Gem (link on the lesson page). Then raise your hand.'])
 

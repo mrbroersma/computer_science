@@ -7,7 +7,7 @@ g = Guide('Draw the Decision', 6, 2, 'Algorithms and Flowcharts', 2,
           'How can a diagram show a choice in an algorithm?', 'green')
 
 g.callout('HOW THIS WORKS', [
-    'You and your partner work through this guide in order. Keep the <b>Lesson 2</b> page of cs.dmcsemail.org open in another tab. It tells you when to check your answers.',
+    'You and your partner work through this guide in order. Keep the <b>Lesson 2</b> page of bro.dmcsemail.org open in another tab. It tells you when to check your answers.',
     'Partner A reads each step out loud. Switch readers at the start of each Part. Each of you makes your own flowchart and types your own answers in your own copy of this guide.',
     'Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
     'Stuck? 1) Reread the step. 2) Ask your partner. 3) Check the Lesson 2 page. 4) Raise your hand.'])
@@ -46,7 +46,7 @@ g.callout('THE BIG IDEA', big='A decision splits one path into two. Label both.'
 g.banner('Part 1 — Draw the Recess Decision')
 g.p('Build your recess flowchart in this guide. Use the two activities from Question 1.')
 g.steps([
-    '<b>Open the drawing tool.</b> Click inside the green box under Question 2. Choose <b>Insert → Drawing → + New</b>.',
+    '<b>Open the drawing tool.</b> The drawing window will cover this guide, so Steps 2 to 6 are also on the Lesson 2 page. Open that page in another tab first, and switch to it when you need the next step. Then click inside the green box under Question 2. Choose <b>Insert → Drawing → + New</b>.',
     '<b>Add Start and End.</b> Click the <b>Shape</b> tool, then <b>Shapes → Oval</b>. Drag on the canvas to draw an oval. Double-click inside it and type <b>Start</b>. Add another oval labeled <b>End</b> near the bottom.',
     '<b>Add the decision and two activities.</b> Choose <b>Shape → Shapes → Diamond</b> and place it below Start. Type <b>Is it raining?</b> Add two rectangles below the diamond, side by side. Type your rainy-day activity in one and your dry-day activity in the other.',
     '<b>Connect the shapes.</b> Open the menu next to the <b>Line</b> tool and choose <b>Arrow</b>. Drag from Start to the diamond, from the diamond to each activity, and from each activity to End.',

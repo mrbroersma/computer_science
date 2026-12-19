@@ -1,8 +1,10 @@
 # Slide decks for cs.dmcsemail.org units, in the CFDA unit-slides pattern:
 # one deck per unit, three slides per lesson (title, today's goal, wrap up), and a quiz slide.
+# A lesson with new MakeCode blocks gets a fourth slide, "New blocks today", after its goal slide.
 # A unit file (like g8-u1.py) calls Deck(...), then lesson(...) and quiz(...), then save(path).
 # The .pptx goes to a scratch folder (never into this repo) and is uploaded to Drive,
 # which converts it to Google Slides.
+import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -30,6 +32,11 @@ GRID_COLORS = {'1': 'FF5A4E', '2': 'B8434A', '3': '6E3448',
 def leds(pattern):
     """A micro:bit picture: 5 strings of '1' (on), '2' (dim), '3' (dimmer) or '.' (off)."""
     return lambda d, s, x, y: d.grid(s, x, y, [row.replace('.', '-') for row in pattern])
+
+
+# MakeCode drawer colors, for the drawer chip on the block slide.
+DRAWERS = {'Basic': '1E90FF', 'Input': 'D400D4', 'Led': '5C2D91', 'Loops': '00AA00', 'Logic': '00A4A6',
+           'Variables': 'DC143C', 'Math': '9400D3', 'Advanced': '3455DB', 'Functions': '3455DB', 'Radio': 'E3008C'}
 
 
 def rgb(h):
@@ -134,8 +141,9 @@ class Deck:
 
         # --- slides ---------------------------------------------------------------------------
     def lesson(self, n, title, question, setup, build_caption, picture, goal, standards, words,
-               wrap, coming_up, build_label='TODAY YOU’LL BUILD'):
-        """picture: a function (deck, slide, x, y) that draws a 2.5 inch square picture."""
+               wrap, coming_up, build_label='TODAY YOU’LL BUILD', blocks=()):
+        """picture: a function (deck, slide, x, y) that draws a 2.5 inch square picture.
+        blocks: (png path, name, drawer, what it does) for each new block; adds a "New blocks today" slide."""
         c, foot = self.c, f'{self.unit_foot} · Lesson {n}'
 
         # 1. Title: lesson question, get set up, today you'll build
@@ -159,11 +167,13 @@ class Deck:
                   anchor=MSO_ANCHOR.BOTTOM)
         self.text(s, 0.6, 1.2, 4.4, 0.3, 'TODAY’S GOAL', 13, c['label'], bold=True)
         self.text(s, 0.6, 1.5, 4.4, 1.35, goal, 22, c['ink'], bold=True, font=HEAD)
-        self.text(s, 0.6, 3.0, 4.4, 0.3, 'STANDARDS', 13, c['label'], bold=True)
+        # three standards: start higher and pack tighter (keep the goal to 3 lines then)
+        top, step, sz = (3.0, 0.82, 13) if len(standards) < 3 else (2.78, 0.6, 12)
+        self.text(s, 0.6, top, 4.4, 0.3, 'STANDARDS', 13, c['label'], bold=True)
         for i, (code, what) in enumerate(standards):
-            y = 3.35 + i * 0.82
-            self.box(s, 0.6, y + 0.04, 0.05, 0.68, c['label'], shape=MSO_SHAPE.RECTANGLE)
-            self.text(s, 0.78, y, 4.2, 0.78, [[(code, 14, c['label'], True)], [(what, 13, GREY, False)]], 13, GREY)
+            y = top + 0.35 + i * step
+            self.box(s, 0.6, y + 0.04, 0.05, step - 0.14, c['label'], shape=MSO_SHAPE.RECTANGLE)
+            self.text(s, 0.78, y, 4.4, step - 0.04, [[(code, 13, c['label'], True)], [(what, sz, GREY, False)]], sz, GREY)
         self.box(s, 5.35, 1.15, 4.1, 3.75, c['card'], radius=0.05)
         self.text(s, 5.6, 1.32, 3.7, 0.3, 'KEY WORDS', 13, c['label'], bold=True)
         paras = []
@@ -175,6 +185,9 @@ class Deck:
             p.space_after = Pt(9 if i % 2 else 0)
         self.text(s, 0.6, 5.0, 6, 0.3, foot, 10, c['label'])
 
+        if blocks:
+            self.blocks_slide(n, title, blocks)
+
         # 3. Wrap up
         s = self._slide(c['dark'])
         self.text(s, 0.6, 1.3, 8.5, 0.35, f'WRAP UP · LESSON {n}', 14, YELLOW, bold=True)
@@ -182,6 +195,38 @@ class Deck:
         self.text(s, 0.6, 3.2, 8.6, 0.45, 'Talk it over with your partner, then be ready to share.', 18, c['soft'])
         self.text(s, 0.6, 4.15, 8.6, 0.4, [[('COMING UP   ', 14, YELLOW, True), (coming_up, 14, YELLOW, True)]], 14, YELLOW)
         self.text(s, 0.6, 5.0, 6, 0.3, foot, 10, c['foot'])
+
+    def blocks_slide(self, n, title, blocks):
+        """A picture of each new block (made with General/design/makecode-blocks/render.js), its name, its
+        drawer and what it does. One column, at most 2 blocks a slide (big enough to read projected); more go on more slides."""
+        from PIL import Image
+        c, foot = self.c, f'{self.unit_foot} · Lesson {n}'
+        groups = [blocks[i:i + 2] for i in range(0, len(blocks), 2)]
+        for g, group in enumerate(groups):
+            s = self._slide('FFFFFF')
+            more = f' ({g + 1} of {len(groups)})' if len(groups) > 1 else ''
+            self.text(s, 0.6, 0.35, 8.8, 0.6, [[(f'LESSON {n}   ', 14, c['label'], True, BODY),
+                                                 ('New blocks today' + more, 28, c['ink'], True, HEAD)]], 28, c['ink'],
+                      anchor=MSO_ANCHOR.BOTTOM)
+            top, bottom = 1.15, 4.85
+            ch = (bottom - top) / len(group)
+            pic_w = 3.6 if len(group) > 1 else 5.0   # a block alone on its slide can be bigger
+            for r, (png, name, drawer, does) in enumerate(group):
+                x, y = 0.6, top + r * ch
+                if r:
+                    self.box(s, x, y - 0.08, 8.8, 0.02, 'DFE2EA', shape=MSO_SHAPE.RECTANGLE)
+                # fit inside pic_w x (ch - 0.25), keep its shape, at most 2.2x its size on screen
+                w, h = Image.open(png).size
+                scale = min(pic_w / w, (ch - 0.25) / h, 2.2 / 4 / 96)
+                s.shapes.add_picture(png, Inches(x), Inches(y + (ch - 0.16 - h * scale) / 2),
+                                     Inches(w * scale), Inches(h * scale))
+                tx, tw = x + pic_w + 0.3, 8.8 - pic_w - 0.3
+                self.text(s, tx, y + 0.02, tw, 0.4, name, 18, c['ink'], bold=True, font=HEAD)
+                chip_w = 0.2 + 0.085 * len(drawer)
+                chip = self.box(s, tx, y + 0.45, chip_w, 0.28, DRAWERS.get(drawer.split(' ')[0], GREY), radius=0.4)
+                self._fill(chip.text_frame, drawer, 11, 'FFFFFF', True, BODY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, 0, 0.02)
+                self.text(s, tx, y + 0.8, tw, ch - 0.85, does, 14, GREY)
+            self.text(s, 0.6, 5.0, 6, 0.3, foot, 10, c['label'])
 
     def quiz(self, title, covers, how):
         c = self.c

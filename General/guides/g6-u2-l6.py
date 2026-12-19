@@ -7,7 +7,7 @@ g = Guide('More Than One Choice', 6, 2, 'Algorithms and Flowcharts', 6,
           'What happens when an algorithm has to make several decisions?', 'green')
 
 g.callout('HOW THIS WORKS', [
-    'You and your partner work through this guide in order. Keep the <b>Lesson 6</b> page of cs.dmcsemail.org open in another tab. It tells you when to check your answers.',
+    'You and your partner work through this guide in order. Keep the <b>Lesson 6</b> page of bro.dmcsemail.org open in another tab. It tells you when to check your answers.',
     'Partner A reads each step out loud. Switch readers at the start of each Part. Each of you makes your own flowchart and types your own answers in your own copy of this guide.',
     'Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
     'Stuck? 1) Reread the step. 2) Ask your partner. 3) Check the Lesson 6 page. 4) Raise your hand.'])

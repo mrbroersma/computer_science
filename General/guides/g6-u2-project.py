@@ -18,7 +18,7 @@ def day(text):
 g.callout('HOW THIS WORKS', [
     '<b>Your job:</b> pick one common Chromebook problem and draw a <b>troubleshooting flowchart</b> that walks a stuck classmate to a fix. Someone should be able to fix the problem using <b>only your flowchart</b>.',
     'This is your own project, over three class meetings: <b>Day 1</b> plan and draw, <b>Day 2</b> test and fix, <b>Day 3</b> showcase. On Day 2 a classmate tests your flowchart, and you test theirs.',
-    'Keep the <b>Unit 2</b> page of cs.dmcsemail.org open in another tab. Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
+    'Keep the <b>Unit 2</b> page of bro.dmcsemail.org open in another tab. Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
     'Stuck? 1) Reread the step. 2) Look back at your Lesson 2 flowchart. 3) Ask a classmate. 4) Raise your hand.'])
 
 g.callout('📌 QUICK REVIEW — study this page for the quiz',

@@ -7,7 +7,7 @@ g = Guide('Hello, micro:bit', 8, 1, 'Code Studio', 1,
           'How does a micro:bit know which light to turn on?', 'blue', ai=True)
 
 g.callout('HOW THIS WORKS', [
-    'You and your partner work through this guide in order. Keep the <b>Lesson 1</b> page of cs.dmcsemail.org open in another tab. It has the links you need, and it tells you when to check your answers.',
+    'You and your partner work through this guide in order. Keep the <b>Lesson 1</b> page of bro.dmcsemail.org open in another tab. It has the links you need, and it tells you when to check your answers.',
     'Partner A reads each step out loud. Switch readers at the start of each Part. Your pair shares one micro:bit and a USB cable. You each build your own program on your own Chromebook and test it in the simulator, then take turns downloading it to your micro:bit. You each type your own answers in your own copy of this guide.',
     'Your teacher can see this guide while you work. It saves by itself, so there is nothing to turn in.',
     'Stuck? 1) Reread the step. 2) Ask your partner. 3) Ask the <b>Code Coach</b> Gem for a hint (link on the Lesson 1 page). 4) Raise your hand.'])
